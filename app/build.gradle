@@ -73,6 +73,10 @@ android {
         signingConfigs.signedRelease.keyPassword = project.property("signingKeyPassword")
     }
 
+    androidResources {
+        localeFilters += ["en", "bn"]
+    }
+
     buildTypes {
         debug {
             //minifyEnabled true
@@ -80,6 +84,7 @@ android {
         }
         release {
             minifyEnabled true
+            shrinkResources true
 
             proguardFiles(getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro')
         }
