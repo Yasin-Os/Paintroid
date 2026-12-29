@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+ *  My Painter: A graphic design and paint application for Android.
+ *  Copyright (C) 2026 Yasin Adnan
+ *
+ *  This program is free software: you can redistribute it and/or modify
+ *  it under the terms of the GNU Affero General Public License as
+ *  published by the Free Software Foundation, either version 3 of the
+ *  License, or (at your option) any later version.
+ *
+ *  This program is distributed in the hope that it will be useful,
+ *  but WITHOUT ANY WARRANTY; without even the implied warranty of
+ *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+ *  GNU Affero General Public License for more details.
+ *
+ *  You should have received a copy of the GNU Affero General Public License
+ *  along with this program.  If not, see <http://www.gnu.org/licenses/>.
+ -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="96dp"
+    android:height="96dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path android:pathData="M24,6L84,6A18,18 0 0,1 102,24L102,84A18,18 0 0,1 84,102L24,102A18,18 0 0,1 6,84L6,24A18,18 0 0,1 24,6Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:type="linear"
+                android:startX="6"
+                android:startY="102"
+                android:endX="102"
+                android:endY="6">
+                <item android:offset="0" android:color="#0154F5" />
+                <item android:offset="0.55" android:color="#0086FB" />
+                <item android:offset="1" android:color="#02C2EC" />
+            </gradient>
+        </aapt:attr>
+    </path>
+    <group
+        android:translateX="9.2"
+        android:translateY="16.9"
+        android:scaleX="0.08"
+        android:scaleY="0.08">
+        <group
+            android:translateX="470"
+            android:translateY="554"
+            android:rotation="45">
+            <path
+                android:pathData="M0 -300C40 -200 170 -80 170 30C170 80 130 120 105 150L-105 150C-130 120 -170 80 -170 30C-170 -80 -40 -200 0 -300Z"
+                android:fillColor="#FFFFFF" />
+            <path
+                android:pathData="M0 -300L0 0"
+                android:strokeColor="#0086FB"
+                android:strokeWidth="22"
+                android:strokeLineCap="round" />
+            <path
+                android:pathData="M-44 20a44 44 0 1 0 88 0a44 44 0 1 0 -88 0Z"
+                android:fillColor="#0154F5" />
+            <path
+                android:pathData="M-91 178H91a24 24 0 0 1 24 24v22a24 24 0 0 1 -24 24H-91a24 24 0 0 1 -24 -24v-22a24 24 0 0 1 24 -24Z"
+                android:fillColor="#B8E6FB" />
+        </group>
+        <path
+            android:pathData="M710 228A86 86 0 0 1 796 314"
+            android:strokeColor="#FFFFFF"
+            android:strokeWidth="46"
+            android:strokeLineCap="round" />
+        <path
+            android:pathData="M710 140A174 174 0 0 1 884 314"
+            android:strokeColor="#FFFFFF"
+            android:strokeWidth="46"
+            android:strokeLineCap="round" />
+    </group>
+</vector>
