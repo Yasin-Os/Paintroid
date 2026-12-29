@@ -22,7 +22,7 @@ import io.gitlab.arturbosch.detekt.Detekt
 apply plugin: 'com.android.application'
 
 ext {
-    appId = 'org.catrobat.paintroid'
+    appId = 'com.yasin.mypainter'
     appName = '@string/pocketpaint_app_name'
 }
 
