@@ -38,8 +38,6 @@
     <color name="pocketpaint_main_rectangle_tool_highlight_color">#99D9A62E</color>
     <color name="pocketpaint_main_cursor_tool_inactive_primary_color">#555555</color>
 
-    <color name="pocketpaint_welcome_dot_active">#ffffffff</color>
-    <color name="pocketpaint_welcome_dot_inactive">#64ffffff</color>
     <!-- Toggle Button -->
     <color name="pocketpaint_lighter_gray">#DFDADA</color>
     <!-- Highlight Merge Layer -->

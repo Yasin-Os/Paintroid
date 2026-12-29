@@ -98,13 +98,11 @@ class MoreOptionsIntegrationTest {
         OptionsMenuViewInteraction.onOptionsMenu()
             .checkItemExists(R.string.menu_load_image)
             .checkItemExists(R.string.menu_hide_menu)
-            .checkItemExists(R.string.help_title)
             .checkItemExists(R.string.pocketpaint_menu_about)
-            .checkItemExists(R.string.menu_rate_us)
+            .checkItemExists(R.string.mypainter_licences_title)
             .checkItemExists(R.string.menu_save_image)
             .checkItemExists(R.string.menu_save_copy)
             .checkItemExists(R.string.menu_new_image)
-            .checkItemExists(R.string.menu_feedback)
             .checkItemExists(R.string.share_image_menu)
             .checkItemExists(R.string.menu_advanced)
             .checkItemDoesNotExist(R.string.menu_discard_image)
@@ -112,13 +110,13 @@ class MoreOptionsIntegrationTest {
     }
 
     @Test
-    fun testMoreOptionsItemHelpClick() {
-        Espresso.onView(withText(R.string.help_title)).perform(ViewActions.click())
+    fun testMoreOptionsItemAboutClick() {
+        Espresso.onView(withText(R.string.pocketpaint_about_title)).perform(ViewActions.click())
     }
 
     @Test
-    fun testMoreOptionsItemAboutClick() {
-        Espresso.onView(withText(R.string.pocketpaint_about_title)).perform(ViewActions.click())
+    fun testMoreOptionsItemLicencesClick() {
+        Espresso.onView(withText(R.string.mypainter_licences_title)).perform(ViewActions.click())
     }
 
     @Test
@@ -143,28 +141,6 @@ class MoreOptionsIntegrationTest {
     @Test
     fun testMoreOptionsItemMenuCopyClick() {
         Espresso.onView(withText(R.string.menu_save_copy)).perform(ViewActions.click())
-    }
-
-    @Test
-    fun testMoreOptionsFeedbackClick() {
-        val intent = Intent()
-        Intents.init()
-        val intentResult = ActivityResult(Activity.RESULT_OK, intent)
-        Intents.intending(IntentMatchers.anyIntent()).respondWith(intentResult)
-        Espresso.onView(withText(R.string.menu_feedback)).perform(ViewActions.click())
-        Intents.intended(IntentMatchers.hasAction(Intent.ACTION_SENDTO))
-        Intents.release()
-    }
-
-    @Test
-    fun testShowLikeUsDialogOnFirstSave() {
-        Espresso.onView(withText(R.string.menu_save_image)).perform(ViewActions.click())
-        Espresso.onView(withId(R.id.pocketpaint_image_name_save_text))
-            .perform(ViewActions.replaceText("likeus"))
-        Espresso.onView(withText(R.string.save_button_text)).perform(ViewActions.click())
-        Espresso.onView(ViewMatchers.isRoot()).perform(UiInteractions.waitFor(100))
-        Espresso.onView(withText(R.string.pocketpaint_like_us))
-            .check(ViewAssertions.matches(ViewMatchers.isDisplayed()))
     }
 
     @Test
@@ -206,7 +182,6 @@ class MoreOptionsIntegrationTest {
             .perform(ViewActions.replaceText(defaultPictureName))
         Espresso.onView(withText(R.string.save_button_text))
             .perform(ViewActions.click())
-        Espresso.pressBack()
         TopBarViewInteraction.onTopBarView()
             .performOpenMoreOptions()
         Espresso.onView(withText(R.string.menu_save_image)).perform(ViewActions.click())
@@ -214,44 +189,6 @@ class MoreOptionsIntegrationTest {
             .check(ViewAssertions.matches(ViewMatchers.isDisplayed()))
         Espresso.onView(withText(defaultPictureName))
             .check(ViewAssertions.matches(ViewMatchers.isDisplayed()))
-    }
-
-    @Test
-    fun testShowRateUsDialogOnLikeUsDialogPositiveButtonPressed() {
-        Espresso.onView(withText(R.string.menu_save_image)).perform(ViewActions.click())
-        Espresso.onView(withId(R.id.pocketpaint_image_name_save_text))
-            .perform(ViewActions.replaceText("1"))
-        Espresso.onView(withText(R.string.save_button_text)).perform(ViewActions.click())
-        Espresso.onView(withText(R.string.pocketpaint_yes)).perform(ViewActions.click())
-        Espresso.onView(withText(R.string.pocketpaint_rate_us))
-            .check(ViewAssertions.matches(ViewMatchers.isDisplayed()))
-    }
-
-    @Test
-    fun testShowFeedbackDialogOnLikeUsDialogNegativeButtonPressed() {
-        Espresso.onView(withText(R.string.menu_save_image)).perform(ViewActions.click())
-        Espresso.onView(withId(R.id.pocketpaint_image_name_save_text))
-            .perform(ViewActions.replaceText("12"))
-        Espresso.onView(withText(R.string.save_button_text)).perform(ViewActions.click())
-        Espresso.onView(withText(R.string.pocketpaint_no)).perform(ViewActions.click())
-        Espresso.onView(withText(R.string.pocketpaint_feedback))
-            .check(ViewAssertions.matches(ViewMatchers.isDisplayed()))
-    }
-
-    @Test
-    fun testLikeUsDialogNotShownOnSecondSave() {
-        Espresso.onView(withText(R.string.menu_save_image)).perform(ViewActions.click())
-        Espresso.onView(withId(R.id.pocketpaint_image_name_save_text))
-            .perform(ViewActions.replaceText("123"))
-        Espresso.onView(withText(R.string.save_button_text)).perform(ViewActions.click())
-        Espresso.onView(withText(R.string.pocketpaint_like_us))
-            .check(ViewAssertions.matches(ViewMatchers.isDisplayed()))
-        Espresso.pressBack()
-        TopBarViewInteraction.onTopBarView()
-            .performOpenMoreOptions()
-        Espresso.onView(withText(R.string.menu_save_image)).perform(ViewActions.click())
-        Espresso.onView(withText(R.string.pocketpaint_like_us)).check(ViewAssertions.doesNotExist())
-        Espresso.onView(withText(R.string.save_button_text)).perform(ViewActions.click())
     }
 
     @Test

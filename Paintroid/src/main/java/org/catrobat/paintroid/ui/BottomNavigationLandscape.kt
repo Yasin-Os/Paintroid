@@ -51,7 +51,7 @@ class BottomNavigationLandscape(context: Context, private val bottomNavigationVi
             val icon = itemBottomNavigation.findViewById<ImageView>(R.id.icon)
             val text = itemBottomNavigation.findViewById<TextView>(R.id.title)
             icon.setImageDrawable(item.icon)
-            icon.setColorFilter(ContextCompat.getColor(context, R.color.pocketpaint_welcome_dot_active))
+            icon.setColorFilter(ContextCompat.getColor(context, android.R.color.white))
             text.text = item.title
             if (item.actionView != null) {
                 bottomNavigationView.removeView(item.actionView)

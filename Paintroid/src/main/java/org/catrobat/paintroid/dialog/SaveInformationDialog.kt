@@ -39,7 +39,6 @@ import org.catrobat.paintroid.FileIO
 import org.catrobat.paintroid.FileIO.FileType
 import org.catrobat.paintroid.FileIO.FileType.PNG
 import org.catrobat.paintroid.FileIO.FileType.JPG
-import org.catrobat.paintroid.FileIO.FileType.CATROBAT
 import org.catrobat.paintroid.FileIO.FileType.ORA
 import org.catrobat.paintroid.R
 import java.util.Locale
@@ -167,7 +166,6 @@ class SaveInformationDialog :
             when (FileIO.fileType) {
                 JPG -> presenter.showJpgInformationDialog()
                 ORA -> presenter.showOraInformationDialog()
-                CATROBAT -> presenter.showCatrobatInformationDialog()
                 else -> presenter.showPngInformationDialog()
             }
         }
@@ -203,7 +201,6 @@ class SaveInformationDialog :
         when (FileIO.fileType) {
             JPG -> spinner.setSelection(JPG.ordinal)
             ORA -> spinner.setSelection(ORA.ordinal)
-            CATROBAT -> spinner.setSelection(CATROBAT.ordinal)
             else -> spinner.setSelection(PNG.ordinal)
         }
     }
@@ -213,7 +210,6 @@ class SaveInformationDialog :
             JPG.value -> setFileDetails(Bitmap.CompressFormat.JPEG, JPG)
             PNG.value -> setFileDetails(Bitmap.CompressFormat.PNG, PNG)
             ORA.value -> setFileDetails(Bitmap.CompressFormat.PNG, ORA)
-            CATROBAT.value -> setFileDetails(Bitmap.CompressFormat.PNG, CATROBAT)
         }
     }
 

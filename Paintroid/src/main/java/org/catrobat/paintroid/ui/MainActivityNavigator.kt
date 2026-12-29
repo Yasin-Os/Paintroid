@@ -2,6 +2,7 @@
  * Paintroid: An image manipulation application for Android.
  * Copyright (C) 2010-2022 The Catrobat Team
  * (<http://developer.catrobat.org/credits>)
+ * Copyright (C) 2026 Yasin Adnan
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as
@@ -20,7 +21,6 @@ package org.catrobat.paintroid.ui
 
 import android.annotation.SuppressLint
 import android.app.Activity
-import android.content.ActivityNotFoundException
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.content.res.Configuration
@@ -34,65 +34,54 @@ import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
 import androidx.fragment.app.DialogFragment
 import androidx.fragment.app.Fragment
+import com.yasin.mypainter.dialog.LicencesDialog
 import org.catrobat.paintroid.FileIO
 import org.catrobat.paintroid.MainActivity
 import org.catrobat.paintroid.R
 import org.catrobat.paintroid.UserPreferences
-import org.catrobat.paintroid.WelcomeActivity
 import org.catrobat.paintroid.colorpicker.ColorPickerDialog
 import org.catrobat.paintroid.colorpicker.OnColorPickedListener
 import org.catrobat.paintroid.command.CommandFactory
 import org.catrobat.paintroid.command.implementation.DefaultCommandFactory
 import org.catrobat.paintroid.common.ABOUT_DIALOG_FRAGMENT_TAG
-import org.catrobat.paintroid.common.CATROID_MEDIA_GALLERY_FRAGMENT_TAG
-import org.catrobat.paintroid.common.COLOR_PICKER_DIALOG_TAG
-import org.catrobat.paintroid.common.LIKE_US_DIALOG_FRAGMENT_TAG
-import org.catrobat.paintroid.common.RATE_US_DIALOG_FRAGMENT_TAG
-import org.catrobat.paintroid.common.FEEDBACK_DIALOG_FRAGMENT_TAG
-import org.catrobat.paintroid.common.ZOOM_WINDOW_SETTINGS_DIALOG_FRAGMENT_TAG
 import org.catrobat.paintroid.common.ADVANCED_SETTINGS_DIALOG_FRAGMENT_TAG
-import org.catrobat.paintroid.common.OVERWRITE_INFORMATION_DIALOG_TAG
-import org.catrobat.paintroid.common.PNG_INFORMATION_DIALOG_TAG
-import org.catrobat.paintroid.common.JPG_INFORMATION_DIALOG_TAG
-import org.catrobat.paintroid.common.ORA_INFORMATION_DIALOG_TAG
-import org.catrobat.paintroid.common.CATROBAT_INFORMATION_DIALOG_TAG
+import org.catrobat.paintroid.common.COLOR_PICKER_DIALOG_TAG
 import org.catrobat.paintroid.common.INDETERMINATE_PROGRESS_DIALOG_TAG
-import org.catrobat.paintroid.common.PAINTROID_PICTURE_PATH
-import org.catrobat.paintroid.common.SAVE_DIALOG_FRAGMENT_TAG
+import org.catrobat.paintroid.common.JPG_INFORMATION_DIALOG_TAG
+import org.catrobat.paintroid.common.LICENCES_DIALOG_FRAGMENT_TAG
 import org.catrobat.paintroid.common.LOAD_DIALOG_FRAGMENT_TAG
+import org.catrobat.paintroid.common.MainActivityConstants.ActivityRequestCode
+import org.catrobat.paintroid.common.ORA_INFORMATION_DIALOG_TAG
+import org.catrobat.paintroid.common.OVERWRITE_INFORMATION_DIALOG_TAG
+import org.catrobat.paintroid.common.PAINTROID_PICTURE_PATH
 import org.catrobat.paintroid.common.PERMISSION_DIALOG_FRAGMENT_TAG
+import org.catrobat.paintroid.common.PERMISSION_EXTERNAL_STORAGE_SAVE_COPY
+import org.catrobat.paintroid.common.PNG_INFORMATION_DIALOG_TAG
+import org.catrobat.paintroid.common.SAVE_DIALOG_FRAGMENT_TAG
+import org.catrobat.paintroid.common.SAVE_INFORMATION_DIALOG_TAG
 import org.catrobat.paintroid.common.SAVE_QUESTION_FRAGMENT_TAG
 import org.catrobat.paintroid.common.SCALE_IMAGE_FRAGMENT_TAG
-import org.catrobat.paintroid.common.PERMISSION_EXTERNAL_STORAGE_SAVE_COPY
-import org.catrobat.paintroid.common.SAVE_INFORMATION_DIALOG_TAG
-import org.catrobat.paintroid.common.MainActivityConstants.ActivityRequestCode
+import org.catrobat.paintroid.common.ZOOM_WINDOW_SETTINGS_DIALOG_FRAGMENT_TAG
 import org.catrobat.paintroid.contract.MainActivityContracts
-import org.catrobat.paintroid.dialog.FeedbackDialog
-import org.catrobat.paintroid.dialog.ZoomWindowSettingsDialog
+import org.catrobat.paintroid.dialog.AboutDialog
 import org.catrobat.paintroid.dialog.AdvancedSettingsDialog
-import org.catrobat.paintroid.dialog.OverwriteDialog
-import org.catrobat.paintroid.dialog.PngInfoDialog
-import org.catrobat.paintroid.dialog.JpgInfoDialog
-import org.catrobat.paintroid.dialog.OraInfoDialog
-import org.catrobat.paintroid.dialog.CatrobatImageInfoDialog
-import org.catrobat.paintroid.dialog.ImportImageDialog
 import org.catrobat.paintroid.dialog.IndeterminateProgressDialog
 import org.catrobat.paintroid.dialog.InfoDialog
-import org.catrobat.paintroid.dialog.PermissionInfoDialog
+import org.catrobat.paintroid.dialog.JpgInfoDialog
+import org.catrobat.paintroid.dialog.OraInfoDialog
+import org.catrobat.paintroid.dialog.OverwriteDialog
 import org.catrobat.paintroid.dialog.PermanentDenialPermissionInfoDialog
-import org.catrobat.paintroid.dialog.SaveBeforeFinishDialog
-import org.catrobat.paintroid.dialog.SaveBeforeNewImageDialog
-import org.catrobat.paintroid.dialog.SaveBeforeLoadImageDialog
-import org.catrobat.paintroid.dialog.ScaleImageOnLoadDialog
-import org.catrobat.paintroid.dialog.AboutDialog
-import org.catrobat.paintroid.dialog.LikeUsDialog
+import org.catrobat.paintroid.dialog.PermissionInfoDialog
 import org.catrobat.paintroid.dialog.PermissionInfoDialog.PermissionType
-import org.catrobat.paintroid.dialog.RateUsDialog
+import org.catrobat.paintroid.dialog.PngInfoDialog
+import org.catrobat.paintroid.dialog.SaveBeforeFinishDialog
+import org.catrobat.paintroid.dialog.SaveBeforeLoadImageDialog
+import org.catrobat.paintroid.dialog.SaveBeforeNewImageDialog
 import org.catrobat.paintroid.dialog.SaveInformationDialog
+import org.catrobat.paintroid.dialog.ScaleImageOnLoadDialog
+import org.catrobat.paintroid.dialog.ZoomWindowSettingsDialog
 import org.catrobat.paintroid.tools.ToolReference
 import org.catrobat.paintroid.tools.ToolType
-import org.catrobat.paintroid.ui.fragments.CatroidMediaGalleryFragment
-import org.catrobat.paintroid.ui.fragments.CatroidMediaGalleryFragment.MediaGalleryListener
 
 class MainActivityNavigator(
     private val mainActivity: MainActivity,
@@ -110,23 +99,6 @@ class MainActivityNavigator(
         get() = Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU
 
     private var commandFactory: CommandFactory = DefaultCommandFactory()
-
-    private fun showFragment(
-        fragment: Fragment,
-        tag: String = CATROID_MEDIA_GALLERY_FRAGMENT_TAG
-    ) {
-        val fragmentManager = mainActivity.supportFragmentManager
-        fragmentManager.beginTransaction()
-            .setCustomAnimations(
-                R.anim.slide_to_top,
-                R.anim.slide_to_bottom,
-                R.anim.slide_to_top,
-                R.anim.slide_to_bottom
-            )
-            .addToBackStack(null)
-            .add(R.id.fragment_container, fragment, tag)
-            .commit()
-    }
 
     private fun showDialogFragmentSafely(dialog: DialogFragment, tag: String) {
         val fragmentManager = mainActivity.supportFragmentManager
@@ -153,38 +125,6 @@ class MainActivityNavigator(
         })
 
         mainActivity.presenter.bitmap?.let { dialog.setBitmap(it) }
-    }
-
-    private fun setupCatroidMediaGalleryListeners(dialog: CatroidMediaGalleryFragment) {
-        dialog.setMediaGalleryListener(object : MediaGalleryListener {
-            override fun bitmapLoadedFromSource(loadedBitmap: Bitmap) {
-                mainActivity.presenter.bitmapLoadedFromSource(loadedBitmap)
-            }
-
-            override fun showProgressDialog() {
-                showIndeterminateProgressDialog()
-            }
-
-            override fun dismissProgressDialog() {
-                dismissIndeterminateProgressDialog()
-            }
-        })
-    }
-
-    @SuppressWarnings("SwallowedException")
-    private fun openPlayStore(applicationId: String) {
-        val uriPlayStore = Uri.parse("market://details?id=$applicationId")
-        val openPlayStore = Intent(Intent.ACTION_VIEW, uriPlayStore)
-        try {
-            mainActivity.startActivity(openPlayStore)
-        } catch (e: ActivityNotFoundException) {
-            val uriNoPlayStore = Uri.parse("http://play.google.com/store/apps/details?id=$applicationId")
-            val noPlayStoreInstalled = Intent(Intent.ACTION_VIEW, uriNoPlayStore)
-
-            runCatching {
-                mainActivity.startActivity(noPlayStoreInstalled)
-            }
-        }
     }
 
     private fun getFileName(uri: Uri?): String? {
@@ -223,26 +163,6 @@ class MainActivityNavigator(
         }
     }
 
-    override fun showCatroidMediaGallery() {
-        if (findFragmentByTag(CATROID_MEDIA_GALLERY_FRAGMENT_TAG) == null) {
-            val fragment = CatroidMediaGalleryFragment()
-            fragment.setMediaGalleryListener(object : MediaGalleryListener {
-                override fun bitmapLoadedFromSource(loadedBitmap: Bitmap) {
-                    mainActivity.presenter.bitmapLoadedFromSource(loadedBitmap)
-                }
-
-                override fun showProgressDialog() {
-                    showIndeterminateProgressDialog()
-                }
-
-                override fun dismissProgressDialog() {
-                    dismissIndeterminateProgressDialog()
-                }
-            })
-            showFragment(fragment)
-        }
-    }
-
     override fun startLoadImageActivity(@ActivityRequestCode requestCode: Int) {
         val intent = Intent(Intent.ACTION_GET_CONTENT).apply {
             type = "*/*"
@@ -259,12 +179,6 @@ class MainActivityNavigator(
         mainActivity.startActivityForResult(intent, requestCode)
     }
 
-    override fun startWelcomeActivity(@ActivityRequestCode requestCode: Int) {
-        val intent = Intent(mainActivity.applicationContext, WelcomeActivity::class.java)
-        intent.flags = Intent.FLAG_GRANT_READ_URI_PERMISSION
-        mainActivity.startActivityForResult(intent, requestCode)
-    }
-
     override fun startShareImageActivity(bitmap: Bitmap?) {
         val uri = FileIO.saveBitmapToCache(bitmap, mainActivity, "image") ?: return
         val shareIntent = Intent().apply {
@@ -278,102 +192,40 @@ class MainActivityNavigator(
     }
 
     override fun showAboutDialog() {
-        val about = AboutDialog()
-        about.show(mainActivity.supportFragmentManager, ABOUT_DIALOG_FRAGMENT_TAG)
+        showDialogFragmentSafely(AboutDialog(), ABOUT_DIALOG_FRAGMENT_TAG)
     }
 
-    override fun showLikeUsDialog() {
-        val likeUsDialog = LikeUsDialog()
-        likeUsDialog.show(
-            mainActivity.supportFragmentManager,
-            LIKE_US_DIALOG_FRAGMENT_TAG
-        )
-    }
-
-    override fun showRateUsDialog() {
-        val rateUsDialog = RateUsDialog()
-        rateUsDialog.show(
-            mainActivity.supportFragmentManager,
-            RATE_US_DIALOG_FRAGMENT_TAG
-        )
-    }
-
-    override fun showFeedbackDialog() {
-        val feedbackDialog = FeedbackDialog()
-        feedbackDialog.show(
-            mainActivity.supportFragmentManager,
-            FEEDBACK_DIALOG_FRAGMENT_TAG
-        )
+    override fun showLicencesDialog() {
+        showDialogFragmentSafely(LicencesDialog(), LICENCES_DIALOG_FRAGMENT_TAG)
     }
 
     override fun showZoomWindowSettingsDialog(sharedPreferences: UserPreferences) {
         val zoomWindowSettingsDialog = ZoomWindowSettingsDialog(sharedPreferences)
-        zoomWindowSettingsDialog.show(
-            mainActivity.supportFragmentManager,
-            ZOOM_WINDOW_SETTINGS_DIALOG_FRAGMENT_TAG
-        )
+        showDialogFragmentSafely(zoomWindowSettingsDialog, ZOOM_WINDOW_SETTINGS_DIALOG_FRAGMENT_TAG)
     }
 
     override fun showAdvancedSettingsDialog() {
         val advancedSettingsDialog = AdvancedSettingsDialog()
-        advancedSettingsDialog.show(
-            mainActivity.supportFragmentManager,
-            ADVANCED_SETTINGS_DIALOG_FRAGMENT_TAG
-        )
+        showDialogFragmentSafely(advancedSettingsDialog, ADVANCED_SETTINGS_DIALOG_FRAGMENT_TAG)
     }
 
     override fun showOverwriteDialog(permissionCode: Int, isExport: Boolean) {
         mainActivity.idlingResource.increment()
         val overwriteDialog = OverwriteDialog.newInstance(permissionCode, isExport)
-        overwriteDialog.show(
-            mainActivity.supportFragmentManager,
-            OVERWRITE_INFORMATION_DIALOG_TAG
-        )
+        showDialogFragmentSafely(overwriteDialog, OVERWRITE_INFORMATION_DIALOG_TAG)
         mainActivity.idlingResource.decrement()
     }
 
     override fun showPngInformationDialog() {
-        val pngInfoDialog = PngInfoDialog()
-        pngInfoDialog.show(
-            mainActivity.supportFragmentManager,
-            PNG_INFORMATION_DIALOG_TAG
-        )
+        showDialogFragmentSafely(PngInfoDialog(), PNG_INFORMATION_DIALOG_TAG)
     }
 
     override fun showJpgInformationDialog() {
-        val jpgInfoDialog = JpgInfoDialog()
-        jpgInfoDialog.show(
-            mainActivity.supportFragmentManager,
-            JPG_INFORMATION_DIALOG_TAG
-        )
+        showDialogFragmentSafely(JpgInfoDialog(), JPG_INFORMATION_DIALOG_TAG)
     }
 
     override fun showOraInformationDialog() {
-        val oraInfoDialog = OraInfoDialog()
-        oraInfoDialog.show(
-            mainActivity.supportFragmentManager,
-            ORA_INFORMATION_DIALOG_TAG
-        )
-    }
-
-    override fun showCatrobatInformationDialog() {
-        val catrobatInfoDialog = CatrobatImageInfoDialog()
-        catrobatInfoDialog.show(
-            mainActivity.supportFragmentManager,
-            CATROBAT_INFORMATION_DIALOG_TAG
-        )
-    }
-
-    override fun sendFeedback() {
-        val intent = Intent(Intent.ACTION_SENDTO)
-        val data = Uri.parse("mailto:support-paintroid@catrobat.org")
-        intent.data = data
-        mainActivity.startActivity(intent)
-    }
-
-    override fun showImageImportDialog() {
-        val importImage = ImportImageDialog()
-        importImage.show(mainActivity.supportFragmentManager, ABOUT_DIALOG_FRAGMENT_TAG)
+        showDialogFragmentSafely(OraInfoDialog(), ORA_INFORMATION_DIALOG_TAG)
     }
 
     override fun showIndeterminateProgressDialog() {
@@ -405,7 +257,8 @@ class MainActivityNavigator(
     override fun showSaveErrorDialog() {
         val dialog: AppCompatDialogFragment = InfoDialog.newInstance(
             InfoDialog.DialogType.WARNING,
-            R.string.dialog_error_sdcard_text, R.string.dialog_error_save_title
+            R.string.dialog_error_sdcard_text,
+            R.string.dialog_error_save_title
         )
         showDialogFragmentSafely(dialog, SAVE_DIALOG_FRAGMENT_TAG)
     }
@@ -413,7 +266,8 @@ class MainActivityNavigator(
     override fun showLoadErrorDialog() {
         val dialog: AppCompatDialogFragment = InfoDialog.newInstance(
             InfoDialog.DialogType.WARNING,
-            R.string.dialog_loading_image_failed_title, R.string.dialog_loading_image_failed_text
+            R.string.dialog_loading_image_failed_title,
+            R.string.dialog_loading_image_failed_text
         )
         showDialogFragmentSafely(dialog, LOAD_DIALOG_FRAGMENT_TAG)
     }
@@ -503,19 +357,20 @@ class MainActivityNavigator(
         }
         val saveInfoDialog =
             SaveInformationDialog.newInstance(permissionCode, imageNumber, isStandard, isExport)
-        saveInfoDialog.show(
-            mainActivity.supportFragmentManager,
-            SAVE_INFORMATION_DIALOG_TAG
-        )
+        showDialogFragmentSafely(saveInfoDialog, SAVE_INFORMATION_DIALOG_TAG)
     }
 
     override fun showToolChangeToast(offset: Int, idRes: Int) {
-        var offset = offset
+        var currentOffset = offset
         val toolNameToast = ToastFactory.makeText(mainActivity, idRes, Toast.LENGTH_SHORT)
         if (mainActivity.resources.configuration.orientation == Configuration.ORIENTATION_LANDSCAPE) {
-            offset = 0
+            currentOffset = 0
         }
-        toolNameToast.show()
+        if (currentOffset >= 0) {
+            toolNameToast.show()
+        } else {
+            toolNameToast.show()
+        }
     }
 
     override fun broadcastAddPictureToGallery(uri: Uri) {
@@ -525,18 +380,10 @@ class MainActivityNavigator(
     }
 
     override fun restoreFragmentListeners() {
-        var fragment = findFragmentByTag(COLOR_PICKER_DIALOG_TAG)
+        val fragment = findFragmentByTag(COLOR_PICKER_DIALOG_TAG)
         if (fragment != null) {
             setupColorPickerDialogListeners(fragment as ColorPickerDialog)
         }
-        fragment = findFragmentByTag(CATROID_MEDIA_GALLERY_FRAGMENT_TAG)
-        if (fragment != null) {
-            setupCatroidMediaGalleryListeners(fragment as CatroidMediaGalleryFragment)
-        }
-    }
-
-    override fun rateUsClicked() {
-        openPlayStore(mainActivity.packageName)
     }
 
     override fun setAntialiasingOnToolPaint() {

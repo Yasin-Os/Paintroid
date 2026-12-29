@@ -1,7 +1,6 @@
 /*
- * Paintroid: An image manipulation application for Android.
- *  Copyright (C) 2010-2022 The Catrobat Team
- * (<http://developer.catrobat.org/credits>)
+ * My Painter: A graphic design and paint application for Android.
+ * Copyright (C) 2026 Yasin Adnan
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as
@@ -16,41 +15,49 @@
  * You should have received a copy of the GNU Affero General Public License
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
-package org.catrobat.paintroid.dialog
+package com.yasin.mypainter.dialog
 
 import android.annotation.SuppressLint
 import android.app.Dialog
 import android.os.Bundle
+import android.view.LayoutInflater
 import android.view.View
-import android.widget.LinearLayout
+import android.view.ViewGroup
+import android.widget.TextView
 import androidx.appcompat.app.AlertDialog
+import androidx.appcompat.app.AppCompatDialogFragment
 import org.catrobat.paintroid.R
 
-class ImportImageDialog : MainActivityDialogFragment() {
+class LicencesDialog : AppCompatDialogFragment() {
+    override fun onCreateView(
+        inflater: LayoutInflater,
+        container: ViewGroup?,
+        savedInstanceState: Bundle?
+    ): View? = if (showsDialog) {
+        super.onCreateView(inflater, container, savedInstanceState)
+    } else {
+        inflater.inflate(R.layout.dialog_mypainter_licences, container, false)
+    }
+
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-        val importGallery = view.findViewById<LinearLayout>(R.id.pocketpaint_dialog_import_gallery)
-        val importStickers =
-            view.findViewById<LinearLayout>(R.id.pocketpaint_dialog_import_stickers)
-        importGallery.setOnClickListener {
-            presenter.importFromGalleryClicked()
-            dismiss()
-        }
-        importStickers.setOnClickListener {
-            presenter.importStickersClicked()
-            dismiss()
-        }
+        val attributionView = view.findViewById<TextView>(R.id.mypainter_licences_attribution)
+        val fullTextView = view.findViewById<TextView>(R.id.mypainter_licences_full_text)
+        attributionView.text = getString(R.string.mypainter_licences_attribution)
+        fullTextView.text = resources.openRawResource(R.raw.agpl_3_0)
+            .bufferedReader(Charsets.UTF_8)
+            .use { reader -> reader.readText() }
     }
 
     @SuppressLint("InflateParams")
     override fun onCreateDialog(savedInstanceState: Bundle?): Dialog {
         val inflater = requireActivity().layoutInflater
-        val layout = inflater.inflate(R.layout.dialog_pocketpaint_import_image, null)
+        val layout = inflater.inflate(R.layout.dialog_mypainter_licences, null)
         onViewCreated(layout, savedInstanceState)
         return AlertDialog.Builder(requireContext(), R.style.PocketPaintAlertDialog)
-            .setTitle(R.string.dialog_import_image_title)
+            .setTitle(R.string.mypainter_licences_title)
             .setView(layout)
-            .setNegativeButton(R.string.pocketpaint_cancel) { _, _ -> dismiss() }
+            .setPositiveButton(R.string.done) { _, _ -> dismiss() }
             .create()
     }
 }

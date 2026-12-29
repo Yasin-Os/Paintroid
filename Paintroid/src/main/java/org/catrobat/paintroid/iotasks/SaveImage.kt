@@ -125,14 +125,6 @@ class SaveImage(
                         val imageUri = exportOraFile(layers, filename, bitmap, callback.contentResolver)
                         imageUri
                     }
-                } else if (FileIO.fileType == FileIO.FileType.CATROBAT) {
-                    if (uri != null) {
-                        uri?.let {
-                            commandSerializer.overWriteFile(filename, it, callback.contentResolver)
-                        }
-                    } else {
-                        commandSerializer.writeToFile(filename)
-                    }
                 } else {
                     getImageUri(callback, bitmap)
                 }

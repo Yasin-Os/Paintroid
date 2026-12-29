@@ -20,14 +20,11 @@ package org.catrobat.paintroid
 
 import android.content.SharedPreferences
 import org.catrobat.paintroid.common.IMAGE_NUMBER_SHARED_PREFERENCES_TAG
-import org.catrobat.paintroid.common.SHOW_LIKE_US_DIALOG_SHARED_PREFERENCES_TAG
 import org.catrobat.paintroid.common.ZOOM_WINDOW_ENABLED_SHARED_PREFERENCES_TAG
 import org.catrobat.paintroid.common.ZOOM_WINDOW_ZOOM_PERCENTAGE_SHARED_PREFERENCES_TAG
 
 open class UserPreferences(var preferences: SharedPreferences) {
 
-    open val preferenceLikeUsDialogValue: Boolean
-        get() = preferences.getBoolean(SHOW_LIKE_US_DIALOG_SHARED_PREFERENCES_TAG, false)
     open var preferenceImageNumber: Int
         get() = preferences.getInt(IMAGE_NUMBER_SHARED_PREFERENCES_TAG, 0)
         set(value) {
@@ -56,13 +53,6 @@ open class UserPreferences(var preferences: SharedPreferences) {
                 .putInt(ZOOM_WINDOW_ZOOM_PERCENTAGE_SHARED_PREFERENCES_TAG, value)
                 .apply()
         }
-
-    open fun setPreferenceLikeUsDialogValue() {
-        preferences
-            .edit()
-            .putBoolean(SHOW_LIKE_US_DIALOG_SHARED_PREFERENCES_TAG, true)
-            .apply()
-    }
 
     companion object {
         const val initialZoomPercent: Int = 100

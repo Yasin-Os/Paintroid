@@ -2,6 +2,7 @@
  * Paintroid: An image manipulation application for Android.
  *  Copyright (C) 2010-2022 The Catrobat Team
  * (<http://developer.catrobat.org/credits>)
+ *  Copyright (C) 2026 Yasin Adnan
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as
@@ -21,14 +22,12 @@ package org.catrobat.paintroid.dialog
 import android.annotation.SuppressLint
 import android.app.Dialog
 import android.os.Bundle
-import android.text.method.LinkMovementMethod
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.TextView
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatDialogFragment
-import androidx.core.text.HtmlCompat
 import org.catrobat.paintroid.MainActivity
 import org.catrobat.paintroid.R
 
@@ -37,50 +36,35 @@ class AboutDialog : AppCompatDialogFragment() {
         inflater: LayoutInflater,
         container: ViewGroup?,
         savedInstanceState: Bundle?
-    ): View? {
-        return if (showsDialog) {
-            super.onCreateView(inflater, container, savedInstanceState)
-        } else {
-            inflater.inflate(R.layout.dialog_pocketpaint_about, container, false)
-        }
+    ): View? = if (showsDialog) {
+        super.onCreateView(inflater, container, savedInstanceState)
+    } else {
+        inflater.inflate(R.layout.dialog_pocketpaint_about, container, false)
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
+        val aboutAuthorView = view.findViewById<TextView>(R.id.pocketpaint_about_author)
         val aboutVersionView = view.findViewById<TextView>(R.id.pocketpaint_about_version)
         val aboutContentView = view.findViewById<TextView>(R.id.pocketpaint_about_content)
-        val aboutLicenseView = view.findViewById<TextView>(R.id.pocketpaint_about_license_url)
-        val aboutCatrobatView = view.findViewById<TextView>(R.id.pocketpaint_about_catrobat_url)
         val activity = requireActivity() as MainActivity
-        val aboutVersion = getString(R.string.pocketpaint_about_version, activity.getVersionName())
-        aboutVersionView.text = aboutVersion
-        val aboutContent = getString(
-            R.string.pocketpaint_about_content,
-            getString(R.string.pocketpaint_about_license)
-        )
-        aboutContentView.text = aboutContent
-        val licenseUrl = getString(
-            R.string.pocketpaint_about_url_license,
-            getString(R.string.pocketpaint_about_url_license_description)
-        )
-        aboutLicenseView.text = HtmlCompat.fromHtml(licenseUrl, HtmlCompat.FROM_HTML_MODE_LEGACY)
-        aboutLicenseView.movementMethod = LinkMovementMethod.getInstance()
-        val catrobatUrl = getString(
-            R.string.pocketpaint_about_url_catrobat,
-            getString(R.string.pocketpaint_about_url_catrobat_description)
-        )
-        aboutCatrobatView.text = HtmlCompat.fromHtml(catrobatUrl, HtmlCompat.FROM_HTML_MODE_LEGACY)
-        aboutCatrobatView.movementMethod = LinkMovementMethod.getInstance()
+        aboutAuthorView.text = getString(R.string.pocketpaint_about_author)
+        aboutVersionView.text = getString(R.string.pocketpaint_about_version, activity.getVersionName())
+        aboutContentView.text = getString(R.string.pocketpaint_about_content)
     }
 
     @SuppressLint("InflateParams")
     override fun onCreateDialog(savedInstanceState: Bundle?): Dialog {
-        val inflater = requireActivity().layoutInflater
+        val activity = requireActivity() as MainActivity
+        val inflater = activity.layoutInflater
         val layout = inflater.inflate(R.layout.dialog_pocketpaint_about, null)
         onViewCreated(layout, savedInstanceState)
         return AlertDialog.Builder(requireContext(), R.style.PocketPaintAlertDialog)
             .setTitle(R.string.pocketpaint_about_title)
             .setView(layout)
+            .setNeutralButton(R.string.mypainter_licences_title) { _, _ ->
+                activity.presenter.showLicencesClicked()
+            }
             .setPositiveButton(R.string.done) { _, _ -> dismiss() }
             .create()
     }

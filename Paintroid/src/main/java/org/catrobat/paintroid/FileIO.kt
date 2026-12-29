@@ -40,11 +40,11 @@ import androidx.core.content.FileProvider
 import androidx.exifinterface.media.ExifInterface
 import id.zelory.compressor.Compressor
 import org.catrobat.paintroid.command.serialization.CommandSerializer
-import org.catrobat.paintroid.common.CATROBAT_IMAGE_ENDING
 import org.catrobat.paintroid.common.Constants.DOWNLOADS_DIRECTORY
 import org.catrobat.paintroid.common.Constants.PICTURES_DIRECTORY
 import org.catrobat.paintroid.common.MAX_LAYERS
 import org.catrobat.paintroid.common.TEMP_IMAGE_DIRECTORY_NAME
+import org.catrobat.paintroid.common.TEMP_IMAGE_ENDING
 import org.catrobat.paintroid.common.TEMP_IMAGE_NAME
 import org.catrobat.paintroid.common.TEMP_IMAGE_PATH
 import org.catrobat.paintroid.common.TEMP_IMAGE_TEMP_PATH
@@ -103,8 +103,7 @@ object FileIO {
     enum class FileType(val value: String) {
         PNG("png"),
         JPG("jpg"),
-        ORA("ora"),
-        CATROBAT("catrobat-image");
+        ORA("ora");
 
         fun toExtension(): String = ".$value"
     }
@@ -449,7 +448,7 @@ object FileIO {
     fun checkFileExists(fileType: FileType, filename: String, resolver: ContentResolver): Boolean {
         return when (fileType) {
             FileType.JPG, FileType.PNG -> checkFileExistsInPicturesFolder(filename, resolver)
-            FileType.ORA, FileType.CATROBAT -> checkFileExistsInDownloadsFolder(filename, resolver)
+            FileType.ORA -> checkFileExistsInDownloadsFolder(filename, resolver)
         }
     }
 
@@ -589,7 +588,7 @@ object FileIO {
     }
 
     fun saveTemporaryPictureFile(internalMemoryPath: File, commandSerializer: CommandSerializer) {
-        val newFileName = "${TEMP_IMAGE_NAME}1.$CATROBAT_IMAGE_ENDING"
+        val newFileName = "${TEMP_IMAGE_NAME}1.$TEMP_IMAGE_ENDING"
         val tempPath = File(internalMemoryPath, TEMP_IMAGE_DIRECTORY_NAME)
         try {
             tempPath.mkdirs()

@@ -21,14 +21,11 @@ package org.catrobat.paintroid.common
 import android.os.Environment
 import java.io.File
 
-const val PAINTROID_PICTURE_PATH = "org.catrobat.extra.PAINTROID_PICTURE_PATH"
-const val PAINTROID_PICTURE_NAME = "org.catrobat.extra.PAINTROID_PICTURE_NAME"
-const val TEMP_PICTURE_NAME = "catroidTemp"
-const val MEDIA_GALLEY_URL = "https://catrobat.org/figures-download/"
+const val PAINTROID_PICTURE_PATH = "com.yasin.mypainter.extra.PICTURE_PATH"
+const val PAINTROID_PICTURE_NAME = "com.yasin.mypainter.extra.PICTURE_NAME"
+const val TEMP_PICTURE_NAME = "mypainterTemp"
 const val ABOUT_DIALOG_FRAGMENT_TAG = "aboutdialogfragment"
-const val LIKE_US_DIALOG_FRAGMENT_TAG = "likeusdialogfragment"
-const val RATE_US_DIALOG_FRAGMENT_TAG = "rateusdialogfragment"
-const val FEEDBACK_DIALOG_FRAGMENT_TAG = "feedbackdialogfragment"
+const val LICENCES_DIALOG_FRAGMENT_TAG = "licencesdialogfragment"
 const val ZOOM_WINDOW_SETTINGS_DIALOG_FRAGMENT_TAG = "zoomwindowsettingsdialogfragment"
 const val ADVANCED_SETTINGS_DIALOG_FRAGMENT_TAG = "advancedsettingsdialogfragment"
 const val SAVE_DIALOG_FRAGMENT_TAG = "savedialogerror"
@@ -40,10 +37,7 @@ const val OVERWRITE_INFORMATION_DIALOG_TAG = "saveinformationdialogfragment"
 const val PNG_INFORMATION_DIALOG_TAG = "pnginformationdialogfragment"
 const val JPG_INFORMATION_DIALOG_TAG = "jpginformationdialogfragment"
 const val ORA_INFORMATION_DIALOG_TAG = "orainformationdialogfragment"
-const val CATROBAT_INFORMATION_DIALOG_TAG = "catrobatinformationdialogfragment"
-const val CATROID_MEDIA_GALLERY_FRAGMENT_TAG = "catroidmediagalleryfragment"
 const val PERMISSION_DIALOG_FRAGMENT_TAG = "permissiondialogfragment"
-const val SHOW_LIKE_US_DIALOG_SHARED_PREFERENCES_TAG = "showlikeusdialog"
 const val ZOOM_WINDOW_ENABLED_SHARED_PREFERENCES_TAG = "zoomwindowenabled"
 const val ZOOM_WINDOW_ZOOM_PERCENTAGE_SHARED_PREFERENCES_TAG = "zoomwindowzoompercentage"
 const val IMAGE_NUMBER_SHARED_PREFERENCES_TAG = "imagenumbertag"
@@ -53,12 +47,12 @@ const val INVALID_RESOURCE_ID = 0
 const val MAX_LAYERS = 100
 const val MEGABYTE_IN_BYTE = 1_048_576L
 const val MINIMUM_HEAP_SPACE_FOR_NEW_LAYER = 40
-const val CATROBAT_IMAGE_ENDING = "catrobat-image"
+const val TEMP_IMAGE_ENDING = "myp-temp"
 const val TEMP_IMAGE_DIRECTORY_NAME = "TemporaryImages"
 const val TEMP_IMAGE_NAME = "temporaryImage"
 const val ITALIC_FONT_BOX_ADJUSTMENT = 1.2f
-const val TEMP_IMAGE_PATH = "$TEMP_IMAGE_DIRECTORY_NAME/$TEMP_IMAGE_NAME.$CATROBAT_IMAGE_ENDING"
-const val TEMP_IMAGE_TEMP_PATH = "$TEMP_IMAGE_DIRECTORY_NAME/${TEMP_IMAGE_NAME}1.$CATROBAT_IMAGE_ENDING"
+const val TEMP_IMAGE_PATH = "$TEMP_IMAGE_DIRECTORY_NAME/$TEMP_IMAGE_NAME.$TEMP_IMAGE_ENDING"
+const val TEMP_IMAGE_TEMP_PATH = "$TEMP_IMAGE_DIRECTORY_NAME/${TEMP_IMAGE_NAME}1.$TEMP_IMAGE_ENDING"
 const val SPECIFIC_FILETYPE_SHARED_PREFERENCES_NAME = "Ownfiletypepreferences"
 const val ANIMATION_DURATION: Long = 250
 

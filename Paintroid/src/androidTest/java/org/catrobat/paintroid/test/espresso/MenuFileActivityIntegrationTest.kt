@@ -193,12 +193,6 @@ class MenuFileActivityIntegrationTest {
     }
 
     @Test
-    fun testOnHelpDisabled() {
-        onTopBarView().performOpenMoreOptions()
-        onView(withText(R.string.help_title)).check(matches(IsNot.not(isClickable())))
-    }
-
-    @Test
     fun testWarningDialogOnNewImage() {
         onDrawingSurfaceView().perform(touchAt(MIDDLE))
         onTopBarView().performOpenMoreOptions()
@@ -620,40 +614,6 @@ class MenuFileActivityIntegrationTest {
 
         assertEquals(newFileName, "testORA.ora")
         addUriToDeletionFileList(activity.model.savedPictureUri)
-    }
-
-    @Test
-    fun testSameFileNameAfterOverwriteCatrobatImage() {
-        val name = "testCI"
-        FileIO.filename = name
-        FileIO.fileType = FileIO.FileType.CATROBAT
-        FileIO.compressFormat = Bitmap.CompressFormat.PNG
-        onTopBarView().performOpenMoreOptions()
-        onView(withText(R.string.menu_save_image)).perform(click())
-        onView(withId(R.id.pocketpaint_image_name_save_text))
-            .perform(replaceText(name))
-        onView(withText(R.string.save_button_text)).perform(click())
-        onView(isRoot()).perform(waitFor(500))
-        onDrawingSurfaceView().perform(touchAt(MIDDLE))
-        onTopBarView().performOpenMoreOptions()
-        onView(withText(R.string.menu_save_image)).perform(click())
-        onView(withText(R.string.save_button_text)).perform(click())
-        onView(isRoot()).perform(waitFor(500))
-        onView(withText(R.string.overwrite_button_text)).check(matches(isDisplayed()))
-        onView(withText(R.string.overwrite_button_text)).perform(click())
-        onView(isRoot()).perform(waitFor(500))
-
-        val uri = activity.model.savedPictureUri
-        val oldFileName = uri?.path?.let { File(it).name }
-        val newFileName = activity.model.savedPictureUri?.path?.let { File(it).name }
-
-        assertEquals(oldFileName, newFileName)
-
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-            addFileToDeletionFileList(name, FileIO.fileType.value, Environment.DIRECTORY_DOWNLOADS)
-        } else {
-            addUriToDeletionFileList(activity.model.savedPictureUri)
-        }
     }
 
     private fun addUriToDeletionFileList(uri: Uri?) {

@@ -41,11 +41,6 @@
         </provider>
 
         <activity
-            android:exported="false"
-            android:name=".WelcomeActivity"
-            android:screenOrientation="portrait"
-            android:theme="@style/PocketPaintSplashTheme" />
-        <activity
             android:name=".MainActivity"
             android:theme="@style/PocketPaintSplashTheme"
             android:exported="true">

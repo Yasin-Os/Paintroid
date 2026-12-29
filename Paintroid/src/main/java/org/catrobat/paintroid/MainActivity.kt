@@ -187,8 +187,6 @@ class MainActivity : AppCompatActivity(), MainView, CommandListener {
         private const val SAVED_PICTURE_URI_KEY = "savedPictureUri"
         private const val CAMERA_IMAGE_URI_KEY = "cameraImageUri"
         private const val APP_FRAGMENT_KEY = "customActivityState"
-        private const val SHARED_PREFS_NAME = "preferences"
-        private const val FIRST_LAUNCH_AFTER_INSTALL = "firstLaunchAfterInstall"
     }
 
     override val presenter: MainActivityContracts.Presenter
@@ -225,38 +223,34 @@ class MainActivity : AppCompatActivity(), MainView, CommandListener {
             myContentResolver.getType(receivedUri)
         } else {
             val fileExtension = MimeTypeMap.getFileExtensionFromUrl(receivedUri?.toString())
-            MimeTypeMap.getSingleton()
-                .getMimeTypeFromExtension(fileExtension.toLowerCase(Locale.US))
+            if (fileExtension.equals("ora", ignoreCase = true)) {
+                "application/zip"
+            } else {
+                MimeTypeMap.getSingleton()
+                    .getMimeTypeFromExtension(fileExtension.toLowerCase(Locale.US))
+            }
         }
 
         receivedUri ?: return true
         try {
-            if (mimeType.equals("application/zip") || mimeType.equals("application/octet-stream")) {
-                try {
-                    val fileContent = commandSerializer.readFromFile(receivedUri)
-                    commandManager.loadCommandsCatrobatImage(fileContent.commandModel)
-                    presenterMain.setColorHistoryAfterLoadImage(fileContent.colorHistory)
-                    return false
-                } catch (e: CommandSerializer.NotCatrobatImageException) {
-                    Log.e(TAG, "Image might be an ora file instead")
-                    OpenRasterFileFormatConversion.mainActivity = this
-                    OpenRasterFileFormatConversion.importOraFile(
-                        myContentResolver,
-                        receivedUri
-                    ).layerList?.let { layerList ->
-                        commandManager.setInitialStateCommand(
-                            commandFactory.createInitCommand(
-                                layerList
-                            )
+            if (mimeType.equals("application/zip") || mimeType.equals("application/octet-stream") || mimeType.equals("image/openraster")) {
+                OpenRasterFileFormatConversion.mainActivity = this
+                OpenRasterFileFormatConversion.importOraFile(
+                    myContentResolver,
+                    receivedUri
+                ).layerList?.let { layerList ->
+                    commandManager.setInitialStateCommand(
+                        commandFactory.createInitCommand(
+                            layerList
                         )
-                    }
-                    val paint = Paint()
-                    val coordinate = PointF(0.0f, 0.0f)
-                    paint.color = Color.TRANSPARENT
-                    commandManager.addCommand(commandFactory.createPointCommand(paint, coordinate))
-                    commandManager.undo()
-                    commandManager.reset()
+                    )
                 }
+                val paint = Paint()
+                val coordinate = PointF(0.0f, 0.0f)
+                paint.color = Color.TRANSPARENT
+                commandManager.addCommand(commandFactory.createPointCommand(paint, coordinate))
+                commandManager.undo()
+                commandManager.reset()
             } else {
                 FileIO.filename = "image"
                 FileIO.getBitmapFromUri(myContentResolver, receivedUri, applicationContext)
@@ -349,15 +343,6 @@ class MainActivity : AppCompatActivity(), MainView, CommandListener {
             startAutoSaveCoroutine()
         }
         presenterMain.finishInitialize()
-
-        if (!BuildConfig.DEBUG) {
-            val prefs = getSharedPreferences(SHARED_PREFS_NAME, 0)
-
-            if (prefs.getBoolean(FIRST_LAUNCH_AFTER_INSTALL, true)) {
-                prefs.edit().putBoolean(FIRST_LAUNCH_AFTER_INSTALL, false).apply()
-                presenterMain.showHelpClicked()
-            }
-        }
     }
 
     override fun onWindowFocusChanged(hasFocus: Boolean) {
@@ -391,11 +376,9 @@ class MainActivity : AppCompatActivity(), MainView, CommandListener {
                 perspective.mainActivity = this
                 presenterMain.enterHideButtonsClicked()
             }
-            R.id.pocketpaint_options_rate_us -> presenterMain.rateUsClicked()
-            R.id.pocketpaint_options_help -> presenterMain.showHelpClicked()
             R.id.pocketpaint_options_about -> presenterMain.showAboutClicked()
+            R.id.pocketpaint_options_licences -> presenterMain.showLicencesClicked()
             R.id.pocketpaint_share_image_button -> presenterMain.shareImageClicked()
-            R.id.pocketpaint_options_feedback -> presenterMain.sendFeedback()
             R.id.pocketpaint_zoom_window_settings ->
                 presenterMain.showZoomWindowSettingsClicked(
                     UserPreferences(getPreferences(MODE_PRIVATE))
