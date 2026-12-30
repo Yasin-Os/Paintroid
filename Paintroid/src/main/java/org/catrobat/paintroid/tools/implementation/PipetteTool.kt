@@ -21,7 +21,7 @@ package org.catrobat.paintroid.tools.implementation
 import android.graphics.Bitmap
 import android.graphics.Canvas
 import android.graphics.PointF
-import androidx.test.espresso.idling.CountingIdlingResource
+import com.yasin.mypainter.util.CountingIdlingResource
 import org.catrobat.paintroid.MainActivity
 import org.catrobat.paintroid.colorpicker.OnColorPickedListener
 import org.catrobat.paintroid.command.CommandManager

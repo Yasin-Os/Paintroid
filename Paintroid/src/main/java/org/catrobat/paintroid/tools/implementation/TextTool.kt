@@ -23,11 +23,9 @@ import android.graphics.Paint
 import android.graphics.PointF
 import android.graphics.Typeface
 import android.os.Bundle
-import android.util.Log
 import android.view.View
 import androidx.annotation.VisibleForTesting
-import androidx.test.espresso.idling.CountingIdlingResource
-import org.catrobat.paintroid.R
+import com.yasin.mypainter.util.CountingIdlingResource
 import org.catrobat.paintroid.command.CommandManager
 import org.catrobat.paintroid.command.serialization.SerializableTypeface
 import org.catrobat.paintroid.common.ITALIC_FONT_BOX_ADJUSTMENT
@@ -38,7 +36,6 @@ import org.catrobat.paintroid.tools.ToolType
 import org.catrobat.paintroid.tools.Workspace
 import org.catrobat.paintroid.tools.options.TextToolOptionsView
 import org.catrobat.paintroid.tools.options.ToolOptionsViewController
-import kotlin.Exception
 import kotlin.math.abs
 
 @VisibleForTesting
@@ -61,7 +58,6 @@ private const val BUNDLE_TOOL_BOLD = "BUNDLE_TOOL_BOLD"
 private const val BUNDLE_TOOL_TEXT = "BUNDLE_TOOL_TEXT"
 private const val BUNDLE_TOOL_TEXT_SIZE = "BUNDLE_TOOL_TEXT_SIZE"
 private const val BUNDLE_TOOL_FONT = "BUNDLE_TOOL_FONT"
-private const val TAG = "Can't set custom font"
 
 class TextTool(
     private val textToolOptionsView: TextToolOptionsView,
@@ -105,8 +101,6 @@ class TextTool(
     var bold = false
 
     private var textSize = DEFAULT_TEXT_SIZE
-    private val stc: Typeface?
-    private val dubai: Typeface?
     private var oldBoxWidth = 0f
     private var oldBoxHeight = 0f
     private var oldToolPosition: PointF? = null
@@ -132,8 +126,6 @@ class TextTool(
     init {
         rotationEnabled = ROTATION_ENABLED
         resizePointsVisible = RESIZE_POINTS_VISIBLE
-        stc = contextCallback.getFont(R.font.stc_regular)
-        dubai = contextCallback.getFont(R.font.dubai)
         setShapeSizeChangedListener(this)
         textPaint = Paint()
         initializePaint()
@@ -367,7 +359,8 @@ class TextTool(
             bold = getBoolean(BUNDLE_TOOL_BOLD, bold)
             text = getString(BUNDLE_TOOL_TEXT, text)
             textSize = getInt(BUNDLE_TOOL_TEXT_SIZE, textSize)
-            font = FontType.valueOf(getString(BUNDLE_TOOL_FONT, font.name))
+            val savedFont = getString(BUNDLE_TOOL_FONT, font.name)
+            font = runCatching { FontType.valueOf(savedFont) }.getOrDefault(FontType.SANS_SERIF)
         }
         textToolOptionsView.setState(bold, italic, underlined, text, textSize, font)
         textPaint.isUnderlineText = underlined
@@ -375,7 +368,6 @@ class TextTool(
         updateTypeface()
     }
 
-    @SuppressWarnings("TooGenericExceptionCaught")
     private fun updateTypeface() {
         val style = if (italic) Typeface.ITALIC else Typeface.NORMAL
         val textSkewX = if (italic) ITALIC_TEXT_SKEW else DEFAULT_TEXT_SKEW
@@ -384,18 +376,6 @@ class TextTool(
             FontType.SANS_SERIF -> textPaint.typeface = Typeface.create(Typeface.SANS_SERIF, style)
             FontType.SERIF -> textPaint.typeface = Typeface.create(Typeface.SERIF, style)
             FontType.MONOSPACE -> textPaint.typeface = Typeface.create(Typeface.MONOSPACE, style)
-            FontType.STC ->
-                try {
-                    textPaint.typeface = stc
-                } catch (e: Exception) {
-                    Log.e(TAG, "stc_regular")
-                }
-            FontType.DUBAI ->
-                try {
-                    textPaint.typeface = dubai
-                } catch (e: Exception) {
-                    Log.e(TAG, "dubai")
-                }
         }
     }
 

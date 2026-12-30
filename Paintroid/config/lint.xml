@@ -20,7 +20,7 @@
 
 <lint>
     <issue id="UnusedResources">
-        <ignore regexp="res/values-(?!de).*/string.xml$" />
+        <ignore regexp="res/values-bn/string.xml$" />
     </issue>
 
     <issue id="ExtraTranslation">

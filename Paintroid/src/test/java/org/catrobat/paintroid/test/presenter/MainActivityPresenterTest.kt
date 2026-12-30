@@ -32,6 +32,7 @@ import android.view.Menu
 import android.widget.Toast
 import androidx.core.view.GravityCompat
 import com.nhaarman.mockitokotlin2.any
+import com.yasin.mypainter.util.CountingIdlingResource
 import org.catrobat.paintroid.FileIO
 import org.catrobat.paintroid.MainActivity
 import org.catrobat.paintroid.R
@@ -50,9 +51,7 @@ import org.catrobat.paintroid.common.PERMISSION_EXTERNAL_STORAGE_SAVE_CONFIRMED_
 import org.catrobat.paintroid.common.PERMISSION_EXTERNAL_STORAGE_SAVE_CONFIRMED_NEW_EMPTY
 import org.catrobat.paintroid.common.PERMISSION_EXTERNAL_STORAGE_SAVE_COPY
 import org.catrobat.paintroid.common.PERMISSION_REQUEST_CODE_REPLACE_PICTURE
-import org.catrobat.paintroid.common.REQUEST_CODE_INTRO
 import org.catrobat.paintroid.common.REQUEST_CODE_LOAD_PICTURE
-import org.catrobat.paintroid.common.RESULT_INTRO_MW_NOT_SUPPORTED
 import org.catrobat.paintroid.common.SAVE_IMAGE_DEFAULT
 import org.catrobat.paintroid.common.SAVE_IMAGE_FINISH
 import org.catrobat.paintroid.common.SAVE_IMAGE_LOAD_NEW
@@ -147,8 +146,8 @@ class MainActivityPresenterTest {
         layerModel.addLayerAt(0, Layer(bitmap!!))
         Mockito.`when`(workspace!!.layerModel)
             .thenReturn(layerModel)
-        val activity = MainActivity()
-        val idlingResource = activity.idlingResource
+        val activity = Mockito.mock(MainActivity::class.java)
+        val idlingResource = CountingIdlingResource("TestIdleResource")
         presenter = MainActivityPresenter(
             activity,
             view!!,
@@ -349,10 +348,9 @@ class MainActivityPresenterTest {
     }
 
     @Test
-    fun testShowHelpClickedThenStartWelcomeActivity() {
-        presenter!!.showHelpClicked()
-        Mockito.verify<MainActivityContracts.Navigator?>(navigator)
-            .startWelcomeActivity(REQUEST_CODE_INTRO)
+    fun testShowLicencesClickedThenShowLicencesDialog() {
+        presenter!!.showLicencesClicked()
+        Mockito.verify(navigator)?.showLicencesDialog()
         Mockito.verifyNoMoreInteractions(navigator)
     }
 
@@ -443,26 +441,6 @@ class MainActivityPresenterTest {
         Mockito.`when`(view!!.displayMetrics).thenReturn(metrics)
         val intent = Mockito.mock(Intent::class.java)
         presenter!!.handleActivityResult(0, Activity.RESULT_CANCELED, intent)
-        Mockito.verifyZeroInteractions(interactor, navigator)
-    }
-
-    @Test
-    fun testHandleActivityResultWhenRequestIntroAndResultOKThenDoNothing() {
-        val metrics = Mockito.mock(DisplayMetrics::class.java)
-        Mockito.`when`(view!!.displayMetrics).thenReturn(metrics)
-        val intent = Mockito.mock(Intent::class.java)
-        presenter!!.handleActivityResult(REQUEST_CODE_INTRO, Activity.RESULT_OK, intent)
-        Mockito.verifyZeroInteractions(interactor, navigator)
-    }
-
-    @Test
-    fun testHandleActivityResultWhenRequestIntroAndResultSplitScreenNotSupportedThenShowToast() {
-        val metrics = Mockito.mock(DisplayMetrics::class.java)
-        Mockito.`when`(view!!.displayMetrics).thenReturn(metrics)
-        val intent = Mockito.mock(Intent::class.java)
-        presenter!!.handleActivityResult(REQUEST_CODE_INTRO, RESULT_INTRO_MW_NOT_SUPPORTED, intent)
-        Mockito.verify(navigator)
-            ?.showToast(R.string.pocketpaint_intro_split_screen_not_supported, Toast.LENGTH_LONG)
         Mockito.verifyZeroInteractions(interactor, navigator)
     }
 
@@ -1605,12 +1583,6 @@ class MainActivityPresenterTest {
     }
 
     @Test
-    fun testOnRateUsClicked() {
-        presenter!!.rateUsClicked()
-        Mockito.verify(navigator)?.rateUsClicked()
-    }
-
-    @Test
     fun testGetContentResolver() {
         val resolver = Mockito.mock(ContentResolver::class.java)
         Mockito.`when`(view!!.myContentResolver).thenReturn(resolver)
@@ -1635,5 +1607,21 @@ class MainActivityPresenterTest {
         presenter!!.onLoadImagePostExecute(LOAD_IMAGE_IMPORT_PNG, null, bmr)
         Mockito.verify<MainActivityContracts.Navigator?>(navigator)
             .showScaleImageRequestDialog(null, LOAD_IMAGE_IMPORT_PNG)
+    }
+
+    @Test
+    fun testScopedStorageOnAndroid10PlusDoesNotAskForStoragePermission() {
+        Mockito.`when`(navigator!!.isSdkAboveOrEqualM).thenReturn(true)
+        Mockito.`when`(navigator.isSdkAboveOrEqualQ).thenReturn(true)
+        presenter!!.switchBetweenVersions(PERMISSION_EXTERNAL_STORAGE_SAVE)
+        Mockito.verify(navigator, Mockito.never()).askForPermission(
+            any(),
+            Mockito.anyInt()
+        )
+        Mockito.verify<Interactor?>(interactor).saveImage(
+            presenter!!, SAVE_IMAGE_DEFAULT, workspace!!.layerModel,
+            commandSerializer!!, FileIO.storeImageUri,
+            context!!
+        )
     }
 }

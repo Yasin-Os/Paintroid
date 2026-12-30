@@ -25,9 +25,11 @@ import android.graphics.Color
 import android.graphics.Paint.Cap
 import androidx.test.espresso.Espresso.onView
 import androidx.test.espresso.IdlingRegistry
+import com.yasin.mypainter.test.register
+import com.yasin.mypainter.test.unregister
 import androidx.test.espresso.action.ViewActions
 import androidx.test.espresso.assertion.ViewAssertions
-import androidx.test.espresso.idling.CountingIdlingResource
+import com.yasin.mypainter.util.CountingIdlingResource
 import androidx.test.espresso.matcher.ViewMatchers
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.rule.ActivityTestRule

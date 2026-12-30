@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+ * My Painter: A graphic design and image manipulation application for Android.
+ * Copyright (C) 2026 Yasin Adnan
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU Affero General Public License as
+ * published by the Free Software Foundation, either version 3 of the
+ * License, or (at your option) any later version.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+ * GNU Affero General Public License for more details.
+ *
+ * You should have received a copy of the GNU Affero General Public License
+ * along with this program. If not, see <https://www.gnu.org/licenses/>.
+-->
+<resources>
+    <string name="mypainter_design_title">My Painter স্টুডিও</string>
+    <string name="mypainter_home_brand">My Painter</string>
+    <string name="mypainter_home_tagline">সহজ ডিজাইন ও পেইন্ট স্টুডিও</string>
+    <string name="mypainter_home_search_hint">টেমপ্লেট বা ডিজাইন খুঁজুন…</string>
+    <string name="mypainter_home_new_design">নতুন ডিজাইন</string>
+    <string name="mypainter_home_open_photo">ছবি খুলুন</string>
+    <string name="mypainter_home_sizes_section">ক্যানভাস মাপ</string>
+    <string name="mypainter_home_templates_section">টেমপ্লেট</string>
+    <string name="mypainter_home_see_all">সব দেখুন</string>
+    <string name="mypainter_home_recent_section">আমার ডিজাইন</string>
+    <string name="mypainter_home_recent_empty_title">এখনও কোনো ডিজাইন নেই</string>
+    <string name="mypainter_home_recent_empty_subtitle">নতুন মাপ বেছে নিন অথবা উপরের যেকোনো টেমপ্লেটে ট্যাপ করে শুরু করুন।</string>
+    <string name="mypainter_home_recent_empty_cta">ডিজাইন শুরু করুন</string>
+    <string name="mypainter_home_inspiration_section">অনুপ্রেরণা</string>
+    <string name="mypainter_home_inspiration_subtitle">অ্যাপের ভেতরেই ডিজাইন আইডিয়া দেখুন</string>
+    <string name="mypainter_home_inspiration_search">আইডিয়া খুঁজুন</string>
+    <string name="mypainter_home_lang_toggle_to_en">EN</string>
+    <string name="mypainter_home_lang_toggle_to_bn">বাংলা</string>
+    <string name="mypainter_home_settings_cd">সেটিংস</string>
+    <string name="mypainter_home_more_cd">আরও অপশন</string>
+    <string name="mypainter_home_no_matches">মিলে যাওয়া কোনো টেমপ্লেট বা ডিজাইন পাওয়া যায়নি।</string>
+
+    <!-- Canvas Presets -->
+    <string name="mypainter_preset_square">বর্গাকার পোস্ট</string>
+    <string name="mypainter_preset_portrait">পোর্ট্রেট পোস্ট</string>
+    <string name="mypainter_preset_story">স্টোরি / স্ট্যাটাস</string>
+    <string name="mypainter_preset_fb_cover">ফেসবুক কভার</string>
+    <string name="mypainter_preset_yt_thumb">ইউটিউব থাম্বনেইল</string>
+    <string name="mypainter_preset_a4">A4 প্রিন্ট</string>
+    <string name="mypainter_preset_custom">কাস্টম মাপ</string>
+    <string name="mypainter_preset_custom_sub">পছন্দমতো মাপ</string>
+
+    <!-- Custom size & New design dialogs -->
+    <string name="mypainter_custom_size_title">কাস্টম ক্যানভাস মাপ</string>
+    <string name="mypainter_custom_size_width">প্রস্থ (px)</string>
+    <string name="mypainter_custom_size_height">উচ্চতা (px)</string>
+    <string name="mypainter_custom_size_title_hint">ডিজাইনের নাম (ঐচ্ছিক)</string>
+    <string name="mypainter_custom_size_create">তৈরি করুন</string>
+    <string name="mypainter_custom_size_invalid">৬৪ থেকে ৪০৯৬ পিক্সেলের মধ্যে প্রস্থ ও উচ্চতা দিন।</string>
+    <string name="mypainter_new_design_sheet_title">ক্যানভাসের মাপ বেছে নিন</string>
+
+    <!-- Template categories & names -->
+    <string name="mypainter_tpl_cat_all">সব</string>
+    <string name="mypainter_tpl_cat_islamic">ইসলামিক</string>
+    <string name="mypainter_tpl_cat_social">সোশ্যাল</string>
+    <string name="mypainter_tpl_cat_business">ব্যবসা</string>
+    <string name="mypainter_tpl_eid">ঈদ মোবারক</string>
+    <string name="mypainter_tpl_ramadan">রমজান মোবারক</string>
+    <string name="mypainter_tpl_jumuah">জুম্মা মোবারক</string>
+    <string name="mypainter_tpl_greeting">শুভেচ্ছা কার্ড</string>
+    <string name="mypainter_tpl_sale">বিশেষ ছাড়</string>
+    <string name="mypainter_tpl_youtube">ইউটিউব থাম্বনেইল</string>
+    <string name="mypainter_tpl_quote">আজকের ভাবনা</string>
+    <string name="mypainter_tpl_event">অনুষ্ঠান ব্যানার</string>
+    <string name="mypainter_tpl_use">ব্যবহার করুন</string>
+    <string name="mypainter_tpl_all_title">সব টেমপ্লেট</string>
+
+    <!-- Recent project actions -->
+    <string name="mypainter_project_open">এডিটরে খুলুন</string>
+    <string name="mypainter_project_rename">নাম পরিবর্তন</string>
+    <string name="mypainter_project_duplicate">ডুপ্লিকেট করুন</string>
+    <string name="mypainter_project_delete">মুছে ফেলুন</string>
+    <string name="mypainter_project_rename_title">ডিজাইনের নাম পরিবর্তন</string>
+    <string name="mypainter_project_delete_title">ডিজাইন মুছে ফেলবেন?</string>
+    <string name="mypainter_project_delete_message">\"%1$s\" স্থায়ীভাবে আমার ডিজাইন তালিকা থেকে মুছে যাবে।</string>
+    <string name="mypainter_project_duplicated">ডিজাইন কপি হয়েছে</string>
+    <string name="mypainter_project_deleted">ডিজাইন মুছে ফেলা হয়েছে</string>
+    <string name="mypainter_project_default_name">নতুন ডিজাইন</string>
+    <string name="mypainter_project_copy_suffix">কপি</string>
+    <string name="mypainter_action_cancel">বাতিল</string>
+    <string name="mypainter_action_save">সংরক্ষণ</string>
+    <string name="mypainter_action_ok">ঠিক আছে</string>
+
+    <!-- Inspiration & In-app WebView -->
+    <string name="mypainter_insp_pinterest_posters">পিন্টারেস্ট পোস্টার</string>
+    <string name="mypainter_insp_pinterest_posters_sub">ট্রেন্ডিং পোস্টার আইডিয়া</string>
+    <string name="mypainter_insp_islamic_art">ইসলামিক আর্ট</string>
+    <string name="mypainter_insp_islamic_art_sub">ক্যালিগ্রাফি ও জ্যামিতিক ফ্রেম</string>
+    <string name="mypainter_insp_bangla_type">বাংলা টাইপোগ্রাফি</string>
+    <string name="mypainter_insp_bangla_type_sub">বাংলা ফন্ট ও লেআউট আইডিয়া</string>
+    <string name="mypainter_insp_behance">বিহ্যান্স</string>
+    <string name="mypainter_insp_behance_sub">গ্রাফিক ডিজাইন গ্যালারি</string>
+    <string name="mypainter_insp_dribbble">ড্রিবল</string>
+    <string name="mypainter_insp_dribbble_sub">ইলাস্ট্রেশন ও ব্র্যান্ডিং</string>
+    <string name="mypainter_insp_search_dialog_title">ডিজাইন অনুপ্রেরণা খুঁজুন</string>
+    <string name="mypainter_insp_search_dialog_hint">যেমন: ঈদ পোস্টার, বাংলা টাইপোগ্রাফি…</string>
+    <string name="mypainter_insp_search_go">দেখুন</string>
+    <string name="mypainter_webview_title">অনুপ্রেরণা</string>
+    <string name="mypainter_webview_back_cd">পেছনে</string>
+    <string name="mypainter_webview_forward_cd">সামনে</string>
+    <string name="mypainter_webview_reload_cd">রিলোড</string>
+    <string name="mypainter_webview_close_cd">বন্ধ করুন</string>
+    <string name="mypainter_webview_error_title">পৃষ্ঠাটি লোড করা যায়নি</string>
+    <string name="mypainter_webview_error_subtitle">ইন্টারনেট সংযোগ পরীক্ষা করে আবার চেষ্টা করুন। মূল এডিটর সম্পূর্ণ অফলাইনে কাজ করে।</string>
+    <string name="mypainter_webview_retry">আবার চেষ্টা করুন</string>
+    <string name="mypainter_webview_blocked_scheme">এখানে শুধুমাত্র ওয়েব পৃষ্ঠা (http/https) খোলা যাবে।</string>
+
+    <!-- Settings / About / Licences -->
+    <string name="mypainter_theme_label">থিম</string>
+    <string name="mypainter_theme_system">সিস্টেম ডিফল্ট</string>
+    <string name="mypainter_theme_light">হালকা</string>
+    <string name="mypainter_theme_dark">গাঢ়</string>
+    <string name="mypainter_language_label">ভাষা</string>
+    <string name="mypainter_language_system">সিস্টেম ডিফল্ট</string>
+    <string name="mypainter_language_english">English</string>
+    <string name="mypainter_language_bengali">বাংলা</string>
+    <string name="mypainter_settings_title">সেটিংস</string>
+    <string name="mypainter_settings_about">My Painter সম্পর্কে</string>
+    <string name="mypainter_settings_licences">লাইসেন্স (GNU AGPL v3)</string>
+    <string name="mypainter_settings_open_editor">খালি পেইন্ট ক্যানভাস খুলুন</string>
+    <string name="mypainter_about_summary">My Painter %1$s\nনির্মাতা: Yasin Adnan\n\nসহজ অফলাইন ডিজাইন ও পেইন্ট স্টুডিও — বাংলা-প্রথম ইন্টারফেস এবং অ্যাপের ভেতরেই অনুপ্রেরণা ব্রাউজারসহ।</string>
+</resources>

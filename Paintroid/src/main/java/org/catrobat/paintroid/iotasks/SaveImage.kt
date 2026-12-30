@@ -23,7 +23,7 @@ import android.content.Context
 import android.graphics.Bitmap
 import android.net.Uri
 import android.util.Log
-import androidx.test.espresso.idling.CountingIdlingResource
+import com.yasin.mypainter.util.CountingIdlingResource
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -124,14 +124,6 @@ class SaveImage(
                     } else {
                         val imageUri = exportOraFile(layers, filename, bitmap, callback.contentResolver)
                         imageUri
-                    }
-                } else if (FileIO.fileType == FileIO.FileType.CATROBAT) {
-                    if (uri != null) {
-                        uri?.let {
-                            commandSerializer.overWriteFile(filename, it, callback.contentResolver)
-                        }
-                    } else {
-                        commandSerializer.writeToFile(filename)
                     }
                 } else {
                     getImageUri(callback, bitmap)

@@ -54,11 +54,7 @@ interface MainActivityContracts {
 
         fun showAboutDialog()
 
-        fun showLikeUsDialog()
-
-        fun showRateUsDialog()
-
-        fun showFeedbackDialog()
+        fun showLicencesDialog()
 
         fun showZoomWindowSettingsDialog(sharedPreferences: UserPreferences)
 
@@ -71,12 +67,6 @@ interface MainActivityContracts {
         fun showJpgInformationDialog()
 
         fun showOraInformationDialog()
-
-        fun showCatrobatInformationDialog()
-
-        fun sendFeedback()
-
-        fun startWelcomeActivity(@ActivityRequestCode requestCode: Int)
 
         fun startShareImageActivity(bitmap: Bitmap?)
 
@@ -128,13 +118,7 @@ interface MainActivityContracts {
 
         fun broadcastAddPictureToGallery(uri: Uri)
 
-        fun rateUsClicked()
-
-        fun showImageImportDialog()
-
         fun setAntialiasingOnToolPaint()
-
-        fun showCatroidMediaGallery()
 
         fun showScaleImageRequestDialog(uri: Uri?, requestCode: Int)
 
@@ -215,17 +199,13 @@ interface MainActivityContracts {
 
         fun backToPocketCodeClicked()
 
-        fun showHelpClicked()
-
         fun showAboutClicked()
+
+        fun showLicencesClicked()
 
         fun showZoomWindowSettingsClicked(sharedPreferences: UserPreferences)
 
         fun showAdvancedSettingsClicked()
-
-        fun showRateUsDialog()
-
-        fun showFeedbackDialog()
 
         fun showOverwriteDialog(permissionCode: Int, isExport: Boolean)
 
@@ -234,10 +214,6 @@ interface MainActivityContracts {
         fun showJpgInformationDialog()
 
         fun showOraInformationDialog()
-
-        fun showCatrobatInformationDialog()
-
-        fun sendFeedback()
 
         fun onNewImage()
 
@@ -285,15 +261,7 @@ interface MainActivityContracts {
 
         fun actionCurrentToolClicked()
 
-        fun rateUsClicked()
-
         fun importFromGalleryClicked()
-
-        fun showImportDialog()
-
-        fun importStickersClicked()
-
-        fun bitmapLoadedFromSource(loadedImage: Bitmap)
 
         fun setLayerAdapter(layerAdapter: LayerAdapter)
 

@@ -22,14 +22,12 @@
 package org.catrobat.paintroid.test.espresso.tools
 
 import android.graphics.Typeface
-import androidx.core.content.res.ResourcesCompat
 import androidx.recyclerview.widget.RecyclerView
 import androidx.test.espresso.Espresso.onView
 import androidx.test.espresso.assertion.ViewAssertions
 import androidx.test.espresso.contrib.RecyclerViewActions
 import androidx.test.espresso.matcher.ViewMatchers
 import androidx.test.ext.junit.runners.AndroidJUnit4
-import androidx.test.platform.app.InstrumentationRegistry
 import androidx.test.rule.ActivityTestRule
 import org.catrobat.paintroid.MainActivity
 import org.catrobat.paintroid.R
@@ -44,12 +42,9 @@ import org.junit.runner.RunWith
 @RunWith(AndroidJUnit4::class)
 class TextToolFontListTest {
     private val normalStyle = Typeface.NORMAL
-    private val context = InstrumentationRegistry.getInstrumentation().targetContext
     private val sansSerifFontFace = Typeface.create(Typeface.SANS_SERIF, normalStyle)
     private val serifFontFace = Typeface.create(Typeface.SERIF, normalStyle)
     private val monospaceFontFace = Typeface.create(Typeface.MONOSPACE, normalStyle)
-    private val stcFontFace = ResourcesCompat.getFont(context, R.font.stc_regular)
-    private val dubaiFontFace = ResourcesCompat.getFont(context, R.font.dubai)
 
     @get:Rule
     var launchActivityRule = ActivityTestRule(MainActivity::class.java)
@@ -82,7 +77,7 @@ class TextToolFontListTest {
                         1,
                         ViewMatchers.hasDescendant(
                             UiMatcher.hasTypeFace(
-                                monospaceFontFace
+                                serifFontFace
                             )
                         )
                     )
@@ -96,34 +91,8 @@ class TextToolFontListTest {
                         2,
                         ViewMatchers.hasDescendant(
                             UiMatcher.hasTypeFace(
-                                serifFontFace
+                                monospaceFontFace
                             )
-                        )
-                    )
-                )
-            )
-        onView(ViewMatchers.withId(R.id.pocketpaint_text_tool_dialog_list_font))
-            .perform(RecyclerViewActions.scrollToPosition<RecyclerView.ViewHolder>(3))
-            .check(
-                ViewAssertions.matches(
-                    UiMatcher.atPosition(
-                        3,
-                        ViewMatchers.hasDescendant(
-                            UiMatcher.hasTypeFace(
-                                dubaiFontFace!!
-                            )
-                        )
-                    )
-                )
-            )
-        onView(ViewMatchers.withId(R.id.pocketpaint_text_tool_dialog_list_font))
-            .perform(RecyclerViewActions.scrollToPosition<RecyclerView.ViewHolder>(4))
-            .check(
-                ViewAssertions.matches(
-                    UiMatcher.atPosition(
-                        4,
-                        ViewMatchers.hasDescendant(
-                            UiMatcher.hasTypeFace(stcFontFace!!)
                         )
                     )
                 )

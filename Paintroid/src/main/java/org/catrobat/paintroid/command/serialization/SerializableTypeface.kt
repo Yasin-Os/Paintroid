@@ -42,7 +42,9 @@ data class SerializableTypeface(val font: FontType, val bold: Boolean, val under
 
         override fun readCurrentVersion(kryo: Kryo, input: Input, type: Class<out SerializableTypeface>): SerializableTypeface {
             return with(input) {
-                SerializableTypeface(FontType.valueOf(readString()), readBoolean(), readBoolean(), readBoolean(), readFloat(), readFloat())
+                val fontName = readString()
+                val fontType = runCatching { FontType.valueOf(fontName) }.getOrDefault(FontType.SANS_SERIF)
+                SerializableTypeface(fontType, readBoolean(), readBoolean(), readBoolean(), readFloat(), readFloat())
             }
         }
     }

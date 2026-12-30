@@ -143,12 +143,9 @@ class MainActivityIntegrationTest {
             .performOpenMoreOptions()
         onView(withText(R.string.pocketpaint_menu_about))
             .perform(click())
-        val context: Context = InstrumentationRegistry.getInstrumentation().targetContext
-        val aboutTextExpected: String = context.getString(
-            R.string.pocketpaint_about_content,
-            context.getString(R.string.pocketpaint_about_license)
-        )
-        onView(withText(aboutTextExpected))
+        onView(withText(R.string.pocketpaint_about_author))
+            .check(matches(isDisplayed()))
+        onView(withText(R.string.pocketpaint_about_content))
             .check(matches(isDisplayed()))
     }
 

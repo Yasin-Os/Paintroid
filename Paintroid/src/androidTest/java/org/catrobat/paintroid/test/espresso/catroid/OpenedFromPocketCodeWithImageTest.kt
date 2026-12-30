@@ -34,7 +34,6 @@ import androidx.test.espresso.intent.matcher.IntentMatchers
 import androidx.test.espresso.intent.rule.IntentsTestRule
 import androidx.test.espresso.matcher.ViewMatchers
 import androidx.test.ext.junit.runners.AndroidJUnit4
-import id.zelory.compressor.Compressor
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.runBlocking
 import org.catrobat.paintroid.FileIO.createNewEmptyPictureFile
@@ -61,6 +60,7 @@ import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 import java.io.File
+import java.io.FileOutputStream
 import java.io.IOException
 import java.lang.AssertionError
 import java.lang.NullPointerException
@@ -211,13 +211,15 @@ class OpenedFromPocketCodeWithImageTest {
         } catch (e: IOException) {
             throw AssertionError("Picture file could not be created.", e)
         }
-        val compressor = Compressor(launchActivityRule.activity)
-        compressor.setCompressFormat(Bitmap.CompressFormat.JPEG)
-        compressor.setQuality(100)
-        compressor.setDestinationDirectoryPath(activity!!.getExternalFilesDir(null)!!.absolutePath + "/Pictures")
         deletionFileList!!.add(uncompressedImageFile)
+        val picturesDir = File(activity!!.getExternalFilesDir(null)!!.absolutePath, "Pictures")
+        picturesDir.mkdirs()
+        val outFile = File(picturesDir, "$IMAGE_NAME.png")
         imageFile = try {
-            compressor.compressToFile(uncompressedImageFile, "$IMAGE_NAME.png")
+            FileOutputStream(outFile).use { stream ->
+                assertTrue(bitmap.compress(Bitmap.CompressFormat.JPEG, 100, stream))
+            }
+            outFile
         } catch (e: IOException) {
             throw AssertionError("Test Picture file could not be created.", e)
         }

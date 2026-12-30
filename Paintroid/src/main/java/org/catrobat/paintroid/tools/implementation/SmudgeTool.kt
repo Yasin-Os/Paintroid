@@ -27,7 +27,7 @@ import android.graphics.Path
 import android.graphics.PointF
 import android.graphics.RectF
 import androidx.annotation.VisibleForTesting
-import androidx.test.espresso.idling.CountingIdlingResource
+import com.yasin.mypainter.util.CountingIdlingResource
 import org.catrobat.paintroid.command.CommandManager
 import org.catrobat.paintroid.tools.ContextCallback
 import org.catrobat.paintroid.tools.ToolPaint

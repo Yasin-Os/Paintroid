@@ -29,10 +29,12 @@ import androidx.annotation.ColorInt
 import androidx.test.espresso.Espresso.onView
 import androidx.test.espresso.Espresso.pressBack
 import androidx.test.espresso.IdlingRegistry
+import com.yasin.mypainter.test.register
+import com.yasin.mypainter.test.unregister
 import androidx.test.espresso.action.ViewActions.click
 import androidx.test.espresso.action.ViewActions.scrollTo
 import androidx.test.espresso.assertion.ViewAssertions.matches
-import androidx.test.espresso.idling.CountingIdlingResource
+import com.yasin.mypainter.util.CountingIdlingResource
 import androidx.test.espresso.matcher.ViewMatchers.isDisplayed
 import androidx.test.espresso.matcher.ViewMatchers.withClassName
 import androidx.test.espresso.matcher.ViewMatchers.withId
@@ -227,9 +229,8 @@ class LandscapeIntegrationTest {
         onOptionsMenu()
             .checkItemExists(R.string.menu_load_image)
             .checkItemExists(R.string.menu_hide_menu)
-            .checkItemExists(R.string.help_title)
             .checkItemExists(R.string.pocketpaint_menu_about)
-            .checkItemExists(R.string.menu_rate_us)
+            .checkItemExists(R.string.mypainter_licences_title)
             .checkItemExists(R.string.menu_save_image)
             .checkItemExists(R.string.menu_save_copy)
             .checkItemExists(R.string.menu_new_image)

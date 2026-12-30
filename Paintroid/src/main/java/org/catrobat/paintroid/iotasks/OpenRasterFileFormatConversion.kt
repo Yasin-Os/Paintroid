@@ -198,16 +198,22 @@ class OpenRasterFileFormatConversion private constructor() {
                              bitmapAllLayers: Bitmap?,
                              resolver: ContentResolver?): Uri? {
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-                val projection = arrayOf(MediaStore.Images.Media._ID)
-                val c = resolver?.query(uri, projection, null, null, null)
-                if (c?.moveToFirst() == true) {
-                    val id = c.getLong(c.getColumnIndexOrThrow(MediaStore.Images.Media._ID))
-                    val deleteUri = ContentUris.withAppendedId(MediaStore.Downloads.EXTERNAL_CONTENT_URI, id)
-                    resolver.delete(deleteUri, null, null)
-                } else {
-                    throw AssertionError("No file to delete was found!")
+                runCatching {
+                    val projection = arrayOf(MediaStore.MediaColumns._ID)
+                    resolver?.query(uri, projection, null, null, null)?.use { c ->
+                        if (c.moveToFirst()) {
+                            val idIndex = c.getColumnIndex(MediaStore.MediaColumns._ID)
+                            if (idIndex >= 0) {
+                                val id = c.getLong(idIndex)
+                                val deleteUri = ContentUris.withAppendedId(
+                                    MediaStore.Downloads.EXTERNAL_CONTENT_URI,
+                                    id
+                                )
+                                resolver.delete(deleteUri, null, null)
+                            }
+                        }
+                    }
                 }
-                c.close()
             } else {
                 val file = File(uri.path.toString())
                 val isDeleted = file.delete()

@@ -21,17 +21,28 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:installLocation="auto">
 
-    <uses-permission android:name="android.permission.INTERNET"/>
-    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>
-    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE"/>
-    <uses-permission android:name="android.permission.READ_MEDIA_IMAGES"/>
-    <uses-permission android:name="android.permission.ACCESS_MEDIA_LOCATION" />
-    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE"
+    <!-- Needed solely for the planned in-app Inspiration WebView; core editor remains offline -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission
+        android:name="android.permission.READ_EXTERNAL_STORAGE"
+        android:maxSdkVersion="28" />
+    <uses-permission
+        android:name="android.permission.WRITE_EXTERNAL_STORAGE"
         android:maxSdkVersion="28" />
 
     <application
         android:largeHeap="true"
-        android:supportsRtl="true">
+        android:localeConfig="@xml/locales_config"
+        android:supportsRtl="true"
+        tools:targetApi="33">
+        <service
+            android:name="androidx.appcompat.app.AppLocalesMetadataHolderService"
+            android:enabled="false"
+            android:exported="false">
+            <meta-data
+                android:name="autoStoreLocales"
+                android:value="true" />
+        </service>
         <provider
             android:name=".MyProvider"
             android:authorities="${applicationId}.fileprovider"
@@ -42,11 +53,6 @@
                 android:resource="@xml/filepaths"/>
         </provider>
 
-        <activity
-            android:exported="false"
-            android:name=".WelcomeActivity"
-            android:screenOrientation="portrait"
-            android:theme="@style/PocketPaintSplashTheme" />
         <activity
             android:name=".MainActivity"
             android:theme="@style/PocketPaintSplashTheme"

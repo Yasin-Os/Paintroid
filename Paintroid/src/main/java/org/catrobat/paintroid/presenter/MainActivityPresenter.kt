@@ -19,7 +19,6 @@
 package org.catrobat.paintroid.presenter
 
 import android.Manifest
-import android.annotation.TargetApi
 import android.app.Activity
 import android.content.ContentResolver
 import android.content.ContentUris
@@ -33,8 +32,6 @@ import android.graphics.Paint
 import android.graphics.PointF
 import android.net.Uri
 import android.os.CountDownTimer
-import android.net.ConnectivityManager
-import android.net.NetworkCapabilities
 import android.os.Build
 import android.os.Environment
 import android.provider.DocumentsContract
@@ -45,7 +42,7 @@ import android.view.Gravity
 import android.view.Menu
 import android.widget.Toast
 import androidx.core.view.GravityCompat
-import androidx.test.espresso.idling.CountingIdlingResource
+import com.yasin.mypainter.util.CountingIdlingResource
 import org.catrobat.paintroid.FileIO
 import org.catrobat.paintroid.MainActivity
 import org.catrobat.paintroid.R
@@ -71,9 +68,7 @@ import org.catrobat.paintroid.common.PERMISSION_EXTERNAL_STORAGE_SAVE_COPY
 import org.catrobat.paintroid.common.PERMISSION_REQUEST_CODE_IMPORT_PICTURE
 import org.catrobat.paintroid.common.PERMISSION_REQUEST_CODE_REPLACE_PICTURE
 import org.catrobat.paintroid.common.REQUEST_CODE_IMPORT_PNG
-import org.catrobat.paintroid.common.REQUEST_CODE_INTRO
 import org.catrobat.paintroid.common.REQUEST_CODE_LOAD_PICTURE
-import org.catrobat.paintroid.common.RESULT_INTRO_MW_NOT_SUPPORTED
 import org.catrobat.paintroid.common.SAVE_IMAGE_DEFAULT
 import org.catrobat.paintroid.common.SAVE_IMAGE_FINISH
 import org.catrobat.paintroid.common.SAVE_IMAGE_LOAD_NEW
@@ -249,14 +244,6 @@ open class MainActivityPresenter(
         navigator.startShareImageActivity(bitmap)
     }
 
-    private fun showLikeUsDialogIfFirstTimeSave() {
-        val dialogHasBeenShown = sharedPreferences.preferenceLikeUsDialogValue
-        if (!dialogHasBeenShown && !model.isOpenedFromCatroid) {
-            navigator.showLikeUsDialog()
-            sharedPreferences.setPreferenceLikeUsDialogValue()
-        }
-    }
-
     private fun countUpImageNumber() {
         var imageNumber = sharedPreferences.preferenceImageNumber
         imageNumber++
@@ -277,12 +264,12 @@ open class MainActivityPresenter(
         showSecurityQuestionBeforeExit()
     }
 
-    override fun showHelpClicked() {
-        navigator.startWelcomeActivity(REQUEST_CODE_INTRO)
-    }
-
     override fun showAboutClicked() {
         navigator.showAboutDialog()
+    }
+
+    override fun showLicencesClicked() {
+        navigator.showLicencesDialog()
     }
 
     override fun showZoomWindowSettingsClicked(sharedPreferences: UserPreferences) {
@@ -291,14 +278,6 @@ open class MainActivityPresenter(
 
     override fun showAdvancedSettingsClicked() {
         navigator.showAdvancedSettingsDialog()
-    }
-
-    override fun showRateUsDialog() {
-        navigator.showRateUsDialog()
-    }
-
-    override fun showFeedbackDialog() {
-        navigator.showFeedbackDialog()
     }
 
     override fun showOverwriteDialog(permissionCode: Int, isExport: Boolean) {
@@ -315,14 +294,6 @@ open class MainActivityPresenter(
 
     override fun showOraInformationDialog() {
         navigator.showOraInformationDialog()
-    }
-
-    override fun showCatrobatInformationDialog() {
-        navigator.showCatrobatInformationDialog()
-    }
-
-    override fun sendFeedback() {
-        navigator.sendFeedback()
     }
 
     override fun onNewImage() {
@@ -389,46 +360,24 @@ open class MainActivityPresenter(
             return
         }
 
-        @TargetApi(Build.VERSION_CODES.TIRAMISU)
-        if (navigator.isSdkAboveOrEqualT) {
-            if (!navigator.doIHavePermission(Manifest.permission.READ_MEDIA_IMAGES)) {
-                navigator.askForPermission(
-                        arrayOf(Manifest.permission.READ_MEDIA_IMAGES),
-                        requestCode
-                )
-            } else {
-                handleRequestPermissionsResult(
-                        requestCode,
-                        arrayOf(Manifest.permission.READ_MEDIA_IMAGES),
-                        intArrayOf(PackageManager.PERMISSION_GRANTED)
-                )
-            }
-        } else if (navigator.isSdkAboveOrEqualQ) {
-            if (!navigator.doIHavePermission(Manifest.permission.READ_EXTERNAL_STORAGE)) {
-                navigator.askForPermission(
-                    arrayOf(Manifest.permission.READ_EXTERNAL_STORAGE),
-                    requestCode
-                )
-            } else {
-                handleRequestPermissionsResult(
-                    requestCode,
-                    arrayOf(Manifest.permission.READ_EXTERNAL_STORAGE),
-                    intArrayOf(PackageManager.PERMISSION_GRANTED)
-                )
-            }
+        if (navigator.isSdkAboveOrEqualQ) {
+            // Android 10+ (API 29-36): MediaStore, Photo Picker, and SAF need no broad storage permission
+            handleRequestPermissionsResult(
+                requestCode,
+                arrayOf(Manifest.permission.WRITE_EXTERNAL_STORAGE),
+                intArrayOf(PackageManager.PERMISSION_GRANTED)
+            )
+        } else if (navigator.isSdkAboveOrEqualM && !navigator.doIHavePermission(Manifest.permission.WRITE_EXTERNAL_STORAGE)) {
+            navigator.askForPermission(
+                arrayOf(Manifest.permission.WRITE_EXTERNAL_STORAGE),
+                requestCode
+            )
         } else {
-            if (navigator.isSdkAboveOrEqualM && !navigator.doIHavePermission(Manifest.permission.WRITE_EXTERNAL_STORAGE)) {
-                navigator.askForPermission(
-                    arrayOf(Manifest.permission.WRITE_EXTERNAL_STORAGE),
-                    requestCode
-                )
-            } else {
-                handleRequestPermissionsResult(
-                    requestCode,
-                    arrayOf(Manifest.permission.WRITE_EXTERNAL_STORAGE),
-                    intArrayOf(PackageManager.PERMISSION_GRANTED)
-                )
-            }
+            handleRequestPermissionsResult(
+                requestCode,
+                arrayOf(Manifest.permission.WRITE_EXTERNAL_STORAGE),
+                intArrayOf(PackageManager.PERMISSION_GRANTED)
+            )
         }
     }
 
@@ -474,12 +423,6 @@ open class MainActivityPresenter(
                     commandSerializer
                 )
             }
-            REQUEST_CODE_INTRO -> if (resultCode == RESULT_INTRO_MW_NOT_SUPPORTED) {
-                navigator.showToast(
-                    R.string.pocketpaint_intro_split_screen_not_supported,
-                    Toast.LENGTH_LONG
-                )
-            }
             else -> view.superHandleActivityResult(requestCode, resultCode, data)
         }
     }
@@ -500,7 +443,6 @@ open class MainActivityPresenter(
                             FileIO.storeImageUri
                         )
                         checkForDefaultFilename()
-                        showLikeUsDialogIfFirstTimeSave()
                     }
                     PERMISSION_EXTERNAL_STORAGE_SAVE_CONFIRMED_FINISH -> {
                         saveImageConfirmClicked(
@@ -845,7 +787,7 @@ open class MainActivityPresenter(
                 setTool(type)
                 toolController.switchTool(type)
                 if (type === ToolType.IMPORTPNG) {
-                    showImportDialog()
+                    importFromGalleryClicked()
                 } else if (type == ToolType.CLIP) {
                     (toolController.currentTool as ClippingTool).copyBitmapOfCurrentLayer()
                 }
@@ -907,19 +849,6 @@ open class MainActivityPresenter(
     ) {
         if (result == null) {
             navigator.showLoadErrorDialog()
-            return
-        }
-        if (result.model != null) {
-            commandManager.loadCommandsCatrobatImage(result.model)
-            resetPerspectiveAfterNextCommand = true
-            setColorHistoryAfterLoadImage(result.colorHistory)
-            FileIO.fileType = FileIO.FileType.CATROBAT
-            if (uri != null) {
-                val name = getFileName(uri)
-                if (name != null) {
-                    FileIO.filename = name.substring(0, name.length - FileIO.fileType.toExtension().length)
-                }
-            }
             return
         }
         if (result.toBeScaled) {
@@ -1061,7 +990,7 @@ open class MainActivityPresenter(
 
     override fun actionCurrentToolClicked() {
         if (toolController.toolType === ToolType.IMPORTPNG) {
-            showImportDialog()
+            importFromGalleryClicked()
             return
         }
         if (bottomBarViewHolder.isVisible) {
@@ -1089,31 +1018,12 @@ open class MainActivityPresenter(
         return result
     }
 
-    override fun rateUsClicked() {
-        navigator.rateUsClicked()
-    }
-
     override fun setLayerAdapter(layerAdapter: LayerAdapter) {
         this.layerAdapter = layerAdapter
     }
 
     override fun importFromGalleryClicked() {
         switchBetweenVersions(PERMISSION_REQUEST_CODE_IMPORT_PICTURE)
-    }
-
-    override fun showImportDialog() {
-        navigator.showImageImportDialog()
-    }
-
-    override fun importStickersClicked() {
-        navigator.showCatroidMediaGallery()
-        if (!checkForInternet(context)) {
-            Toast.makeText(context, context.getString(R.string.no_connection_sticker), Toast.LENGTH_LONG).show()
-        }
-    }
-
-    override fun bitmapLoadedFromSource(loadedImage: Bitmap) {
-        toolController.setBitmapFromSource(loadedImage)
     }
 
     override fun setAntialiasingOnOkClicked() {
@@ -1238,24 +1148,6 @@ open class MainActivityPresenter(
                 cursor?.close()
             }
             return ""
-        }
-
-        private fun checkForInternet(context: Context): Boolean {
-            val connectivityManager = context.getSystemService(Context.CONNECTIVITY_SERVICE) as ConnectivityManager
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
-                val network = connectivityManager.activeNetwork ?: return false
-                val activeNetwork = connectivityManager.getNetworkCapabilities(network) ?: return false
-                return when {
-                    activeNetwork.hasTransport(NetworkCapabilities.TRANSPORT_WIFI) -> true
-                    activeNetwork.hasTransport(NetworkCapabilities.TRANSPORT_CELLULAR) -> true
-                    else -> false
-                }
-            } else {
-                @Suppress("DEPRECATION") val networkInfo =
-                        connectivityManager.activeNetworkInfo ?: return false
-                @Suppress("DEPRECATION")
-                return networkInfo.isConnected
-            }
         }
 
         private fun isExternalStorageDocument(uri: Uri): Boolean =

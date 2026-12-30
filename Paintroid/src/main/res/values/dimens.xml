@@ -22,14 +22,18 @@
     <dimen name="pocketpaint_bottom_navigation_icon_size">24dp</dimen>
     <dimen name="pocketpaint_main_top_bar_height">50dp</dimen>
 
-    <!-- PocketPaint WelcomeActivity -->
-    <dimen name="pocketpaint_welcome_dots_height">35dp</dimen>
-    <dimen name="pocketpaint_welcome_navigation_height">40dp</dimen>
-    <dimen name="pocketpaint_welcome_margin_side">50dp</dimen>
-    <dimen name="pocketpaint_welcome_margin_top">100dp</dimen>
-    <dimen name="pocketpaint_welcome_margin_top_possibilities">50dp</dimen>
-    <dimen name="pocketpaint_welcome_margin_top_text">25dp</dimen>
-
-    <!-- PocketPaint Zoom Window -->
+    <!-- Zoom Window -->
     <dimen name="pocketpaint_zoom_window_diameter">80dp</dimen>
+
+    <!-- My Painter Design System Tokens (Section 3) -->
+    <dimen name="mypainter_space_xs">4dp</dimen>
+    <dimen name="mypainter_space_sm">8dp</dimen>
+    <dimen name="mypainter_space_md">12dp</dimen>
+    <dimen name="mypainter_space_lg">16dp</dimen>
+    <dimen name="mypainter_space_xl">24dp</dimen>
+    <dimen name="mypainter_radius_chip">8dp</dimen>
+    <dimen name="mypainter_radius_card">12dp</dimen>
+    <dimen name="mypainter_radius_sheet">20dp</dimen>
+    <dimen name="mypainter_touch_target_min">48dp</dimen>
+    <dimen name="mypainter_icon_size">24dp</dimen>
 </resources>

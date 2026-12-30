@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+ * My Painter: A graphic design and image manipulation application for Android.
+ * Copyright (C) 2026 Yasin Adnan
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU Affero General Public License as
+ * published by the Free Software Foundation, either version 3 of the
+ * License, or (at your option) any later version.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+ * GNU Affero General Public License for more details.
+ *
+ * You should have received a copy of the GNU Affero General Public License
+ * along with this program. If not, see <https://www.gnu.org/licenses/>.
+-->
+<resources>
+    <!-- Spacing tokens (Section 3: 4, 8, 12, 16, 24 dp) -->
+    <dimen name="mypainter_space_xs">4dp</dimen>
+    <dimen name="mypainter_space_sm">8dp</dimen>
+    <dimen name="mypainter_space_md">12dp</dimen>
+    <dimen name="mypainter_space_lg">16dp</dimen>
+    <dimen name="mypainter_space_xl">24dp</dimen>
+
+    <!-- Corner radius tokens (Section 3: 8 chips, 12 cards, 20 sheets) -->
+    <dimen name="mypainter_radius_chip">8dp</dimen>
+    <dimen name="mypainter_radius_card">12dp</dimen>
+    <dimen name="mypainter_radius_sheet">20dp</dimen>
+
+    <!-- Touch target & icon tokens (Section 3: 48dp minimum, 24dp vectors) -->
+    <dimen name="mypainter_touch_target_min">48dp</dimen>
+    <dimen name="mypainter_icon_size">24dp</dimen>
+
+    <!-- Typography scale (Section 3: 20sp title, 16sp section, 14sp body, 12sp label; ~1.4x line height for Bengali) -->
+    <dimen name="mypainter_text_title">20sp</dimen>
+    <dimen name="mypainter_line_title">28sp</dimen>
+    <dimen name="mypainter_text_section">16sp</dimen>
+    <dimen name="mypainter_line_section">23sp</dimen>
+    <dimen name="mypainter_text_body">14sp</dimen>
+    <dimen name="mypainter_line_body">20sp</dimen>
+    <dimen name="mypainter_text_label">12sp</dimen>
+    <dimen name="mypainter_line_label">17sp</dimen>
+</resources>

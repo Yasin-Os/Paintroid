@@ -23,7 +23,7 @@ import android.content.Context
 import android.net.Uri
 import android.util.Log
 import android.webkit.MimeTypeMap
-import androidx.test.espresso.idling.CountingIdlingResource
+import com.yasin.mypainter.util.CountingIdlingResource
 import java.io.IOException
 import java.lang.ref.WeakReference
 import java.util.Locale
@@ -52,8 +52,8 @@ class LoadImage(
             return resolver.getType(uri)
         }
         val fileExtension = MimeTypeMap.getFileExtensionFromUrl(uri.toString())
-        if (fileExtension.equals("catrobat-image")) {
-            return "application/octet-stream"
+        if (fileExtension.equals("ora", ignoreCase = true)) {
+            return "application/zip"
         }
         return MimeTypeMap.getSingleton().getMimeTypeFromExtension(fileExtension.toLowerCase(Locale.US))
     }
@@ -63,17 +63,11 @@ class LoadImage(
         resolver: ContentResolver
     ): BitmapReturnValue {
         val mimeType: String? = getMimeType(uri, resolver)
-        return if (mimeType == "application/zip" || mimeType == "application/octet-stream") {
-            try {
-                val fileContent = commandSerializer.readFromFile(uri)
-                BitmapReturnValue(fileContent.commandModel, fileContent.colorHistory)
-            } catch (e: CommandSerializer.NotCatrobatImageException) {
-                Log.e(TAG, "Image might be an ora file instead")
-                OpenRasterFileFormatConversion.importOraFile(
-                    resolver,
-                    uri
-                )
-            }
+        return if (mimeType == "application/zip" || mimeType == "application/octet-stream" || mimeType == "image/openraster") {
+            OpenRasterFileFormatConversion.importOraFile(
+                resolver,
+                uri
+            )
         } else {
             if (scaleImage) {
                 FileIO.getScaledBitmapFromUri(resolver, uri, context.get())

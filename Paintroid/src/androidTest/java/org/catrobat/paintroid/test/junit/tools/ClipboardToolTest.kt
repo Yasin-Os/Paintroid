@@ -25,7 +25,9 @@ import android.util.DisplayMetrics
 import android.view.ViewConfiguration
 import android.view.ViewGroup
 import androidx.test.espresso.IdlingRegistry
-import androidx.test.espresso.idling.CountingIdlingResource
+import com.yasin.mypainter.test.register
+import com.yasin.mypainter.test.unregister
+import com.yasin.mypainter.util.CountingIdlingResource
 import androidx.test.platform.app.InstrumentationRegistry
 import androidx.test.rule.ActivityTestRule
 import com.nhaarman.mockitokotlin2.any

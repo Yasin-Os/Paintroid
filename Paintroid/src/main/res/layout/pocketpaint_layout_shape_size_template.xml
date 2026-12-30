@@ -28,10 +28,10 @@
     <com.google.android.material.chip.Chip
         android:id="@+id/pocketpaint_fill_shape_size_text"
         style="@style/ChipTheme"
-        android:theme="@style/Theme.MaterialComponents.Light"
+        android:theme="@style/Theme.MaterialComponents.DayNight"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:checkable="false"
         android:checked="false"
-        android:textColor="@android:color/black" />
+        android:textColor="@color/mypainter_text_primary" />
 </LinearLayout>

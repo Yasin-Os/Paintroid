@@ -21,7 +21,7 @@ package org.catrobat.paintroid.test.controller
 
 import android.graphics.Color
 import android.graphics.Paint
-import androidx.test.espresso.idling.CountingIdlingResource
+import com.yasin.mypainter.util.CountingIdlingResource
 import org.catrobat.paintroid.command.CommandManager
 import org.catrobat.paintroid.controller.DefaultToolController
 import org.catrobat.paintroid.tools.ContextCallback

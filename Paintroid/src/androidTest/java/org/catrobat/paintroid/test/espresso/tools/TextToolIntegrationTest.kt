@@ -27,17 +27,18 @@ import android.graphics.Paint
 import android.graphics.PointF
 import android.graphics.Typeface
 import android.widget.EditText
-import androidx.core.content.res.ResourcesCompat
 import androidx.recyclerview.widget.RecyclerView
 import androidx.test.espresso.Espresso
 import androidx.test.espresso.Espresso.onView
 import androidx.test.espresso.Espresso.pressBack
 import androidx.test.espresso.IdlingRegistry
+import com.yasin.mypainter.test.register
+import com.yasin.mypainter.test.unregister
 import androidx.test.espresso.action.ViewActions
 import androidx.test.espresso.action.ViewActions.click
 import androidx.test.espresso.assertion.ViewAssertions.matches
 import androidx.test.espresso.contrib.RecyclerViewActions
-import androidx.test.espresso.idling.CountingIdlingResource
+import com.yasin.mypainter.util.CountingIdlingResource
 import androidx.test.espresso.matcher.ViewMatchers
 import androidx.test.espresso.matcher.ViewMatchers.isDisplayed
 import androidx.test.espresso.matcher.ViewMatchers.withHint
@@ -377,8 +378,6 @@ class TextToolIntegrationTest {
         fonts.add(FontType.SERIF)
         fonts.add(FontType.SANS_SERIF)
         fonts.add(FontType.MONOSPACE)
-        fonts.add(FontType.DUBAI)
-        fonts.add(FontType.STC)
         checkTextBoxDimensionsAndDefaultPosition()
         for (font in fonts) {
             layerModel?.currentLayer?.bitmap?.eraseColor(Color.TRANSPARENT)
@@ -762,8 +761,6 @@ class TextToolIntegrationTest {
         val fonts = ArrayList<FontType>()
         fonts.add(FontType.SANS_SERIF)
         fonts.add(FontType.MONOSPACE)
-        fonts.add(FontType.DUBAI)
-        fonts.add(FontType.STC)
         for (font in fonts) {
             if (italicToggleButton!!.isChecked) {
                 selectFormatting(FormattingOptions.ITALIC)
@@ -806,7 +803,7 @@ class TextToolIntegrationTest {
             withId(R.id.pocketpaint_fill_shape_size_text)))
             .check(matches(ViewMatchers.withText(getShapeSizeText())))
 
-        selectFontType(FontType.STC)
+        selectFontType(FontType.SERIF)
 
         onView(
             Matchers.allOf(ViewMatchers.withParent(withId(R.id.pocketpaint_layout_text_tool_options_view_shape_size)),
@@ -848,11 +845,6 @@ class TextToolIntegrationTest {
         when (font) {
             FontType.SANS_SERIF -> textPaint.typeface = Typeface.create(Typeface.SANS_SERIF, style)
             FontType.SERIF -> textPaint.typeface = Typeface.create(Typeface.SERIF, style)
-            FontType.STC ->
-                textPaint.typeface =
-                    ResourcesCompat.getFont(launchActivityRule.activity, R.font.stc_regular)
-            FontType.DUBAI ->
-                textPaint.typeface = ResourcesCompat.getFont(launchActivityRule.activity, R.font.dubai)
             else -> textPaint.typeface = Typeface.create(Typeface.MONOSPACE, style)
         }
         val textDescent = textPaint.descent()
@@ -935,8 +927,6 @@ class TextToolIntegrationTest {
             FontType.SANS_SERIF -> activity.getString(R.string.text_tool_dialog_font_sans_serif)
             FontType.SERIF -> activity.getString(R.string.text_tool_dialog_font_serif)
             FontType.MONOSPACE -> activity.getString(R.string.text_tool_dialog_font_monospace)
-            FontType.STC -> activity.getString(R.string.text_tool_dialog_font_arabic_stc)
-            FontType.DUBAI -> activity.getString(R.string.text_tool_dialog_font_dubai)
             else -> null
         }
     }

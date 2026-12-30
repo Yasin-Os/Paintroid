@@ -24,7 +24,9 @@ import android.graphics.PointF
 import android.view.View
 import android.view.ViewGroup
 import androidx.test.espresso.IdlingRegistry
-import androidx.test.espresso.idling.CountingIdlingResource
+import com.yasin.mypainter.test.register
+import com.yasin.mypainter.test.unregister
+import com.yasin.mypainter.util.CountingIdlingResource
 import androidx.test.rule.ActivityTestRule
 import kotlinx.coroutines.isActive
 import org.catrobat.paintroid.MainActivity

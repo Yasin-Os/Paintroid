@@ -302,7 +302,7 @@ class DefaultCommandManagerTest {
     @Test
     fun testIsLastColorCommandUndone() {
         val firstCommand = Mockito.mock(Command::class.java)
-        val secondCommand = ColorChangedCommand(Mockito.mock(Tool::class.java), MainActivity(), Color.BLUE)
+        val secondCommand = ColorChangedCommand(Mockito.mock(Tool::class.java), Mockito.mock(MainActivity::class.java), Color.BLUE)
         val thirdCommand = Mockito.mock(Command::class.java)
         val currentLayer = Mockito.mock(LayerContracts.Layer::class.java)
 

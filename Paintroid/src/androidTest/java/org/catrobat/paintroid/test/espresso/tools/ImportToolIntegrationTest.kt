@@ -2,6 +2,7 @@
  * Paintroid: An image manipulation application for Android.
  * Copyright (C) 2010-2015 The Catrobat Team
  * (<http://developer.catrobat.org/credits>)
+ * Copyright (C) 2026 Yasin Adnan
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as
@@ -20,20 +21,22 @@
 
 package org.catrobat.paintroid.test.espresso.tools
 
-import androidx.test.espresso.Espresso
-import androidx.test.espresso.action.ViewActions
-import androidx.test.espresso.assertion.ViewAssertions
-import androidx.test.espresso.matcher.ViewMatchers
+import android.app.Activity
+import android.app.Instrumentation.ActivityResult
+import android.content.Intent
+import androidx.test.espresso.intent.Intents
+import androidx.test.espresso.intent.matcher.IntentMatchers.hasAction
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.rule.ActivityTestRule
 import org.catrobat.paintroid.MainActivity
-import org.catrobat.paintroid.R
-import org.catrobat.paintroid.test.espresso.rtl.util.RtlActivityTestRule
+import org.catrobat.paintroid.test.espresso.util.EspressoUtils.grantPermissionRulesVersionCheck
 import org.catrobat.paintroid.test.espresso.util.wrappers.ToolBarViewInteraction
 import org.catrobat.paintroid.test.utils.ScreenshotOnFailRule
 import org.catrobat.paintroid.tools.ToolType
+import org.junit.After
 import org.junit.Assert
 import org.junit.Before
+import org.junit.ClassRule
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -42,39 +45,33 @@ import org.junit.runner.RunWith
 class ImportToolIntegrationTest {
 
     @get:Rule
-    var launchActivityRule: ActivityTestRule<MainActivity> = RtlActivityTestRule(MainActivity::class.java, "ar")
+    var launchActivityRule: ActivityTestRule<MainActivity> = ActivityTestRule(MainActivity::class.java)
 
     @get:Rule
     var screenshotOnFailRule = ScreenshotOnFailRule()
     private var mainActivity: MainActivity? = null
+
     @Before
     fun setUp() {
+        Intents.init()
+        Intents.intending(hasAction(Intent.ACTION_GET_CONTENT))
+            .respondWith(ActivityResult(Activity.RESULT_CANCELED, Intent()))
         mainActivity = launchActivityRule.activity
+    }
+
+    @After
+    fun tearDown() {
+        Intents.release()
+    }
+
+    @Test
+    fun testGalleryIntentLaunchedOnImportToolSelected() {
         ToolBarViewInteraction.onToolBarView().performSelectTool(ToolType.IMPORTPNG)
-    }
-
-    @Test
-    fun testImportDialogShownOnImportToolSelected() {
-        Espresso.onView(ViewMatchers.withId(R.id.pocketpaint_dialog_import_stickers))
-            .check(ViewAssertions.matches(ViewMatchers.isDisplayed()))
-        Espresso.onView(ViewMatchers.withId(R.id.pocketpaint_dialog_import_gallery))
-            .check(ViewAssertions.matches(ViewMatchers.isDisplayed()))
-    }
-
-    @Test
-    fun testImportDialogDismissedOnCancelClicked() {
-        Espresso.onView(ViewMatchers.withText(R.string.pocketpaint_cancel))
-            .perform(ViewActions.click())
-        Espresso.onView(ViewMatchers.withId(R.id.pocketpaint_dialog_import_stickers))
-            .check(ViewAssertions.doesNotExist())
-        Espresso.onView(ViewMatchers.withId(R.id.pocketpaint_dialog_import_gallery))
-            .check(ViewAssertions.doesNotExist())
+        Intents.intended(hasAction(Intent.ACTION_GET_CONTENT))
     }
 
     @Test
     fun testImportDoesNotResetPerspectiveScale() {
-        Espresso.onView(ViewMatchers.withText(R.string.pocketpaint_cancel))
-            .perform(ViewActions.click())
         ToolBarViewInteraction.onToolBarView()
             .performSelectTool(ToolType.BRUSH)
         val scale = 2.0f
@@ -82,8 +79,12 @@ class ImportToolIntegrationTest {
         mainActivity?.refreshDrawingSurface()
         ToolBarViewInteraction.onToolBarView()
             .performSelectTool(ToolType.IMPORTPNG)
-        Espresso.onView(ViewMatchers.withText(R.string.pocketpaint_cancel))
-            .perform(ViewActions.click())
         mainActivity?.perspective?.let { Assert.assertEquals(scale, it.scale, Float.MIN_VALUE) }
+    }
+
+    companion object {
+        @JvmField
+        @ClassRule
+        var grantPermissionRule = grantPermissionRulesVersionCheck()
     }
 }

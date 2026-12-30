@@ -27,6 +27,8 @@ import android.os.Environment
 import android.view.View
 import androidx.test.espresso.Espresso
 import androidx.test.espresso.IdlingRegistry
+import com.yasin.mypainter.test.register
+import com.yasin.mypainter.test.unregister
 import androidx.test.espresso.action.ViewActions
 import androidx.test.espresso.assertion.ViewAssertions
 import androidx.test.espresso.intent.Intents
@@ -44,9 +46,6 @@ import org.catrobat.paintroid.R
 import org.catrobat.paintroid.colorpicker.HSVColorPickerView
 import org.catrobat.paintroid.colorpicker.PresetSelectorView
 import org.catrobat.paintroid.colorpicker.RgbSelectorView
-import org.catrobat.paintroid.common.CATROBAT_IMAGE_ENDING
-import org.catrobat.paintroid.common.PAINTROID_PICTURE_NAME
-import org.catrobat.paintroid.common.PAINTROID_PICTURE_PATH
 import org.catrobat.paintroid.test.espresso.util.DrawingSurfaceLocationProvider
 import org.catrobat.paintroid.test.espresso.util.EspressoUtils
 import org.catrobat.paintroid.test.espresso.util.UiInteractions
@@ -60,12 +59,10 @@ import org.catrobat.paintroid.tools.ToolReference
 import org.hamcrest.Matchers
 import org.hamcrest.core.AllOf.allOf
 import org.junit.Assert
-import org.junit.After
 import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
-import java.io.File
 import java.util.Objects
 
 @RunWith(AndroidJUnit4::class)
@@ -89,17 +86,6 @@ class ColorDialogIntegrationTest {
     @Before
     fun setUp() {
         toolReference = launchActivityRule.activity.toolReference
-    }
-
-    @After
-    fun tearDown() {
-        val imagesDirectory =
-                Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS).toString()
-        val pathToFile = imagesDirectory + File.separator + IMAGE_NAME + "." + CATROBAT_IMAGE_ENDING
-        val imageFile = File(pathToFile)
-        if (imageFile.exists()) {
-            imageFile.delete()
-        }
     }
 
     private fun getColorById(colorId: Int) =
@@ -1319,91 +1305,10 @@ class ColorDialogIntegrationTest {
         presetColors.recycle()
     }
 
-    @Test
-    fun testSaveColorHistoryInCatrobatFile() {
-        val idlingResource = launchActivityRule.activity.idlingResource
-        IdlingRegistry.getInstance().register(idlingResource)
-        val activity = launchActivityRule.activity
-        val resources = activity.resources
-        val presetColors =
-            resources.obtainTypedArray(R.array.pocketpaint_color_picker_preset_colors)
-        run {
-            var counterColors = 0
-            while (counterColors < presetColors.length() && counterColors < ColorPickerViewInteraction.MAXIMUM_COLORS_IN_HISTORY) {
-                ColorPickerViewInteraction.onColorPickerView()
-                    .performOpenColorPicker()
-                ColorPickerViewInteraction.onColorPickerView()
-                    .performClickColorPickerPresetSelectorButton(counterColors)
-                ColorPickerViewInteraction.onColorPickerView()
-                    .onPositiveButton()
-                    .perform(ViewActions.click())
-                counterColors++
-            }
-        }
-        saveCatrobatImage()
-        val uri = activity.model.savedPictureUri
-        launchActivityRule.finishActivity()
-        var intent = Intent()
-        intent.putExtra(PAINTROID_PICTURE_PATH, "")
-        intent.putExtra(PAINTROID_PICTURE_NAME, IMAGE_NAME)
-        launchActivityRuleWithIntent.launchActivity(intent)
-        intent = Intent()
-        intent.data = uri
-        val resultOK = ActivityResult(Activity.RESULT_OK, intent)
-        Intents.intending(IntentMatchers.hasAction(Intent.ACTION_GET_CONTENT)).respondWith(resultOK)
-        var counterColors = 0
-        while (counterColors + ColorPickerViewInteraction.MAXIMUM_COLORS_IN_HISTORY < presetColors.length() && counterColors < ColorPickerViewInteraction.MAXIMUM_COLORS_IN_HISTORY) {
-            ColorPickerViewInteraction.onColorPickerView()
-                .performOpenColorPicker()
-            ColorPickerViewInteraction.onColorPickerView()
-                .performClickColorPickerPresetSelectorButton(counterColors + ColorPickerViewInteraction.MAXIMUM_COLORS_IN_HISTORY)
-            ColorPickerViewInteraction.onColorPickerView()
-                .onPositiveButton()
-                .perform(ViewActions.click())
-            counterColors++
-        }
-        DrawingSurfaceInteraction.onDrawingSurfaceView()
-            .perform(UiInteractions.touchAt(DrawingSurfaceLocationProvider.MIDDLE))
-        TopBarViewInteraction.onTopBarView().performOpenMoreOptions()
-        Espresso.onView(withText(R.string.menu_load_image)).perform(ViewActions.click())
-        Espresso.onView(withText(R.string.menu_replace_image)).perform(ViewActions.click())
-        Espresso.onView(withText(R.string.discard_button_text)).perform(ViewActions.click())
-        ColorPickerViewInteraction.onColorPickerView()
-            .performOpenColorPicker()
-        ColorPickerViewInteraction.onColorPickerView()
-            .checkHistoryColor(3, presetColors.getColor(0, Color.BLACK))
-        presetColors.recycle()
-        IdlingRegistry.getInstance().unregister(idlingResource)
-    }
-
-    private fun saveCatrobatImage() {
-        TopBarViewInteraction.onTopBarView()
-            .performOpenMoreOptions()
-        Espresso.onView(withText(R.string.menu_save_image))
-            .perform(ViewActions.scrollTo(), ViewActions.click())
-        Espresso.onView(withId(R.id.pocketpaint_save_dialog_spinner))
-            .perform(ViewActions.click())
-        Espresso.onData(
-            allOf(
-                Matchers.`is`(
-                    Matchers.instanceOf<Any>(
-                        String::class.java
-                    )
-                ),
-                Matchers.`is`(CATROBAT_IMAGE_ENDING)
-            )
-        ).inRoot(RootMatchers.isPlatformPopup()).perform(ViewActions.click())
-        Espresso.onView(withId(R.id.pocketpaint_image_name_save_text))
-            .perform(ViewActions.replaceText(IMAGE_NAME))
-        Espresso.onView(withText(R.string.save_button_text))
-            .perform(ViewActions.click())
-    }
-
     companion object {
         private val TAB_VIEW_PRESET_SELECTOR_CLASS = PresetSelectorView::class.java.simpleName
         private val TAB_VIEW_HSV_SELECTOR_CLASS = HSVColorPickerView::class.java.simpleName
         private val TAB_VIEW_RGBA_SELECTOR_CLASS = RgbSelectorView::class.java.simpleName
-        private const val IMAGE_NAME = "colorDialogTestCatrobatImage"
         private const val TEXT_RGB_MIN = "0"
         private const val TEXT_RGB_MAX = "255"
         private const val TEXT_ALPHA_MIN = "0"

@@ -18,10 +18,13 @@
  */
 package org.catrobat.paintroid
 
+import android.app.Activity
 import android.content.ContentResolver
 import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
+import android.graphics.Bitmap
+import android.graphics.BitmapFactory
 import android.graphics.Color
 import android.graphics.Paint
 import android.graphics.PointF
@@ -35,21 +38,29 @@ import android.view.Menu
 import android.view.MenuItem
 import android.view.View
 import android.view.ViewGroup
-import android.view.WindowInsets
-import android.view.WindowManager
 import android.view.inputmethod.InputMethodManager
 import android.webkit.MimeTypeMap
 import android.widget.ImageButton
+import androidx.activity.OnBackPressedCallback
+import androidx.activity.result.PickVisualMediaRequest
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.annotation.VisibleForTesting
 import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.widget.Toolbar
 import androidx.appcompat.widget.TooltipCompat
 import androidx.core.content.ContextCompat
+import androidx.core.content.IntentCompat
+import androidx.core.os.BundleCompat
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowCompat
+import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.WindowInsetsControllerCompat
 import androidx.core.widget.ContentLoadingProgressBar
 import androidx.drawerlayout.widget.DrawerLayout
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
-import androidx.test.espresso.idling.CountingIdlingResource
+import com.yasin.mypainter.editor.EditorLaunchContract
+import com.yasin.mypainter.util.CountingIdlingResource
 import com.google.android.material.bottomnavigation.BottomNavigationView
 import com.google.android.material.navigation.NavigationView
 import kotlinx.coroutines.CoroutineScope
@@ -68,6 +79,8 @@ import org.catrobat.paintroid.command.serialization.CommandSerializer
 import org.catrobat.paintroid.common.CommonFactory
 import org.catrobat.paintroid.common.PAINTROID_PICTURE_NAME
 import org.catrobat.paintroid.common.PAINTROID_PICTURE_PATH
+import org.catrobat.paintroid.common.REQUEST_CODE_IMPORT_PNG
+import org.catrobat.paintroid.common.REQUEST_CODE_LOAD_PICTURE
 import org.catrobat.paintroid.contract.LayerContracts
 import org.catrobat.paintroid.contract.MainActivityContracts
 import org.catrobat.paintroid.contract.MainActivityContracts.MainView
@@ -116,7 +129,7 @@ private const val MILLI_SEC_TO_SEC = 1000
 private const val TEMP_IMAGE_SAVE_INTERVAL = 60
 private const val TEMP_IMAGE_IDLE_INTERVAL = 2 * TEMP_IMAGE_COROUTINE_DELAY_MILLI_SEC
 
-class MainActivity : AppCompatActivity(), MainView, CommandListener {
+open class MainActivity : AppCompatActivity(), MainView, CommandListener {
     @VisibleForTesting
     lateinit var perspective: Perspective
 
@@ -166,6 +179,39 @@ class MainActivity : AppCompatActivity(), MainView, CommandListener {
     @Volatile
     private var userInteraction = false
     private var isTemporaryFileSavingTest = false
+    private var pendingPickerRequestCode: Int = REQUEST_CODE_IMPORT_PNG
+    private var pendingOpenDocumentRequestCode: Int = REQUEST_CODE_LOAD_PICTURE
+    private var isOpenedFromHome = false
+    private var homeProjectId: String? = null
+    private var homeProjectTitle: String? = null
+
+    private val photoPickerLauncher = registerForActivityResult(
+        ActivityResultContracts.PickVisualMedia()
+    ) { uri: Uri? ->
+        if (uri != null) {
+            presenterMain.handleActivityResult(
+                pendingPickerRequestCode,
+                Activity.RESULT_OK,
+                Intent().setData(uri)
+            )
+        } else {
+            presenterMain.handleActivityResult(
+                pendingPickerRequestCode,
+                Activity.RESULT_CANCELED,
+                null
+            )
+        }
+    }
+
+    private val openDocumentLauncher = registerForActivityResult(
+        ActivityResultContracts.StartActivityForResult()
+    ) { result ->
+        presenterMain.handleActivityResult(
+            pendingOpenDocumentRequestCode,
+            result.resultCode,
+            result.data
+        )
+    }
 
     private val isRunningEspressoTests: Boolean by lazy {
         try {
@@ -187,8 +233,6 @@ class MainActivity : AppCompatActivity(), MainView, CommandListener {
         private const val SAVED_PICTURE_URI_KEY = "savedPictureUri"
         private const val CAMERA_IMAGE_URI_KEY = "cameraImageUri"
         private const val APP_FRAGMENT_KEY = "customActivityState"
-        private const val SHARED_PREFS_NAME = "preferences"
-        private const val FIRST_LAUNCH_AFTER_INSTALL = "firstLaunchAfterInstall"
     }
 
     override val presenter: MainActivityContracts.Presenter
@@ -206,6 +250,26 @@ class MainActivity : AppCompatActivity(), MainView, CommandListener {
     override val finishing: Boolean
         get() = isFinishing
 
+    fun launchPhotoPicker(requestCode: Int) {
+        pendingPickerRequestCode = requestCode
+        photoPickerLauncher.launch(
+            PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)
+        )
+    }
+
+    fun launchOpenDocument(requestCode: Int) {
+        pendingOpenDocumentRequestCode = requestCode
+        val intent = Intent(Intent.ACTION_OPEN_DOCUMENT).apply {
+            addCategory(Intent.CATEGORY_OPENABLE)
+            type = "*/*"
+            putExtra(
+                Intent.EXTRA_MIME_TYPES,
+                arrayOf("image/*", "application/octet-stream", "application/zip")
+            )
+        }
+        openDocumentLauncher.launch(intent)
+    }
+
     override fun onResume() {
         super.onResume()
         deferredRequestPermissionsResult?.let { result ->
@@ -217,7 +281,11 @@ class MainActivity : AppCompatActivity(), MainView, CommandListener {
 
     @SuppressWarnings("TooGenericExceptionCaught")
     private fun handleIntent(receivedIntent: Intent): Boolean {
-        var receivedUri = receivedIntent.getParcelableExtra<Uri>(Intent.EXTRA_STREAM)
+        var receivedUri = IntentCompat.getParcelableExtra(
+            receivedIntent,
+            Intent.EXTRA_STREAM,
+            Uri::class.java
+        )
 
         receivedUri = receivedUri ?: receivedIntent.data
 
@@ -225,38 +293,34 @@ class MainActivity : AppCompatActivity(), MainView, CommandListener {
             myContentResolver.getType(receivedUri)
         } else {
             val fileExtension = MimeTypeMap.getFileExtensionFromUrl(receivedUri?.toString())
-            MimeTypeMap.getSingleton()
-                .getMimeTypeFromExtension(fileExtension.toLowerCase(Locale.US))
+            if (fileExtension.equals("ora", ignoreCase = true)) {
+                "application/zip"
+            } else {
+                MimeTypeMap.getSingleton()
+                    .getMimeTypeFromExtension(fileExtension.lowercase(Locale.US))
+            }
         }
 
         receivedUri ?: return true
         try {
-            if (mimeType.equals("application/zip") || mimeType.equals("application/octet-stream")) {
-                try {
-                    val fileContent = commandSerializer.readFromFile(receivedUri)
-                    commandManager.loadCommandsCatrobatImage(fileContent.commandModel)
-                    presenterMain.setColorHistoryAfterLoadImage(fileContent.colorHistory)
-                    return false
-                } catch (e: CommandSerializer.NotCatrobatImageException) {
-                    Log.e(TAG, "Image might be an ora file instead")
-                    OpenRasterFileFormatConversion.mainActivity = this
-                    OpenRasterFileFormatConversion.importOraFile(
-                        myContentResolver,
-                        receivedUri
-                    ).layerList?.let { layerList ->
-                        commandManager.setInitialStateCommand(
-                            commandFactory.createInitCommand(
-                                layerList
-                            )
+            if (mimeType.equals("application/zip") || mimeType.equals("application/octet-stream") || mimeType.equals("image/openraster")) {
+                OpenRasterFileFormatConversion.mainActivity = this
+                OpenRasterFileFormatConversion.importOraFile(
+                    myContentResolver,
+                    receivedUri
+                ).layerList?.let { layerList ->
+                    commandManager.setInitialStateCommand(
+                        commandFactory.createInitCommand(
+                            layerList
                         )
-                    }
-                    val paint = Paint()
-                    val coordinate = PointF(0.0f, 0.0f)
-                    paint.color = Color.TRANSPARENT
-                    commandManager.addCommand(commandFactory.createPointCommand(paint, coordinate))
-                    commandManager.undo()
-                    commandManager.reset()
+                    )
                 }
+                val paint = Paint()
+                val coordinate = PointF(0.0f, 0.0f)
+                paint.color = Color.TRANSPARENT
+                commandManager.addCommand(commandFactory.createPointCommand(paint, coordinate))
+                commandManager.undo()
+                commandManager.reset()
             } else {
                 FileIO.filename = "image"
                 FileIO.getBitmapFromUri(myContentResolver, receivedUri, applicationContext)
@@ -285,12 +349,64 @@ class MainActivity : AppCompatActivity(), MainView, CommandListener {
             )
     }
 
+    @Suppress("DEPRECATION")
+    private fun setupEdgeToEdge() {
+        WindowCompat.setDecorFitsSystemWindows(window, false)
+        window.statusBarColor = Color.TRANSPARENT
+        window.navigationBarColor = Color.TRANSPARENT
+        WindowInsetsControllerCompat(window, window.decorView).apply {
+            isAppearanceLightStatusBars = false
+            isAppearanceLightNavigationBars = false
+        }
+        val mainLayout = findViewById<View>(R.id.pocketpaint_main_layout)
+        val layerNavView = findViewById<View>(R.id.pocketpaint_nav_view_layer)
+        ViewCompat.setOnApplyWindowInsetsListener(mainLayout) { view, windowInsets ->
+            val bars = windowInsets.getInsets(
+                WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.displayCutout()
+            )
+            view.setPadding(bars.left, bars.top, bars.right, bars.bottom)
+            layerNavView?.let { nav ->
+                val lp = nav.layoutParams as? ViewGroup.MarginLayoutParams
+                if (lp != null) {
+                    lp.topMargin = bars.top
+                    lp.bottomMargin = bars.bottom
+                    lp.rightMargin = bars.right
+                    nav.layoutParams = lp
+                }
+            }
+            windowInsets
+        }
+    }
+
+    private fun setupBackNavigation() {
+        onBackPressedDispatcher.addCallback(
+            this,
+            object : OnBackPressedCallback(true) {
+                override fun handleOnBackPressed() {
+                    if (supportFragmentManager.isStateSaved) {
+                        isEnabled = false
+                        onBackPressedDispatcher.onBackPressed()
+                        isEnabled = true
+                    } else if (!supportFragmentManager.popBackStackImmediate()) {
+                        presenterMain.onBackPressed()
+                    }
+                }
+            }
+        )
+    }
+
     public override fun onCreate(savedInstanceState: Bundle?) {
+        LanguageHelper.applySavedTheme(this)
         setTheme(R.style.PocketPaintTheme)
         super.onCreate(savedInstanceState)
+        isOpenedFromHome = intent.getBooleanExtra(EditorLaunchContract.EXTRA_OPENED_FROM_HOME, false)
+        homeProjectId = intent.getStringExtra(EditorLaunchContract.EXTRA_PROJECT_ID)
+        homeProjectTitle = intent.getStringExtra(EditorLaunchContract.EXTRA_PROJECT_TITLE)
         getAppFragment()
         PaintroidApplication.cacheDir = cacheDir
         setContentView(R.layout.activity_pocketpaint_main)
+        setupEdgeToEdge()
+        setupBackNavigation()
         onCreateGlobals()
         onCreateMainView()
         onCreateLayerMenu()
@@ -309,6 +425,29 @@ class MainActivity : AppCompatActivity(), MainView, CommandListener {
                 model.cameraImageUri = null
                 workspace.resetPerspective()
                 presenterMain.initializeFromCleanState(null, null)
+            }
+            isOpenedFromHome && savedInstanceState == null -> {
+                val projectFilePath = receivedIntent.getStringExtra(EditorLaunchContract.EXTRA_PROJECT_FILE)
+                if (!projectFilePath.isNullOrBlank()) {
+                    val file = File(projectFilePath)
+                    if (file.exists()) {
+                        val decoded = BitmapFactory.decodeFile(file.absolutePath)
+                        if (decoded != null) {
+                            val mutable = if (decoded.isMutable && decoded.config == Bitmap.Config.ARGB_8888) {
+                                decoded
+                            } else {
+                                decoded.copy(Bitmap.Config.ARGB_8888, true).also { decoded.recycle() }
+                            }
+                            commandManager.setInitialStateCommand(commandFactory.createInitCommand(mutable))
+                            commandManager.reset()
+                        }
+                    }
+                }
+                model.savedPictureUri = null
+                model.cameraImageUri = null
+                presenterMain.initializeFromCleanState(null, null)
+                workspace.perspective.setBitmapDimensions(layerModel.width, layerModel.height)
+                workspace.resetPerspective()
             }
             savedInstanceState == null -> {
                 val intent = intent
@@ -334,8 +473,16 @@ class MainActivity : AppCompatActivity(), MainView, CommandListener {
                 val isOpenedFromFormulaEditorInCatroid = savedInstanceState.getBoolean(
                     IS_OPENED_FROM_FORMULA_EDITOR_IN_CATROID_KEY, false
                 )
-                val savedPictureUri = savedInstanceState.getParcelable<Uri>(SAVED_PICTURE_URI_KEY)
-                val cameraImageUri = savedInstanceState.getParcelable<Uri>(CAMERA_IMAGE_URI_KEY)
+                val savedPictureUri = BundleCompat.getParcelable(
+                    savedInstanceState,
+                    SAVED_PICTURE_URI_KEY,
+                    Uri::class.java
+                )
+                val cameraImageUri = BundleCompat.getParcelable(
+                    savedInstanceState,
+                    CAMERA_IMAGE_URI_KEY,
+                    Uri::class.java
+                )
                 presenterMain.restoreState(
                     isFullscreen, isSaved, isOpenedFromCatroid, isOpenedFromFormulaEditorInCatroid,
                     savedPictureUri, cameraImageUri
@@ -349,26 +496,20 @@ class MainActivity : AppCompatActivity(), MainView, CommandListener {
             startAutoSaveCoroutine()
         }
         presenterMain.finishInitialize()
+    }
 
-        if (!BuildConfig.DEBUG) {
-            val prefs = getSharedPreferences(SHARED_PREFS_NAME, 0)
-
-            if (prefs.getBoolean(FIRST_LAUNCH_AFTER_INSTALL, true)) {
-                prefs.edit().putBoolean(FIRST_LAUNCH_AFTER_INSTALL, false).apply()
-                presenterMain.showHelpClicked()
-            }
-        }
+    override fun onPause() {
+        super.onPause()
+        persistHomeProjectSnapshot(async = true)
     }
 
     override fun onWindowFocusChanged(hasFocus: Boolean) {
         super.onWindowFocusChanged(hasFocus)
         if (!hasFocus) {
             presenterMain.saveNewTemporaryImage()
+            persistHomeProjectSnapshot(async = true)
             minuteTemporaryCopiesCounter = 0
             userInteraction = false
-        }
-        this.window.decorView.apply {
-            systemUiVisibility = View.SYSTEM_UI_FLAG_VISIBLE or View.SYSTEM_UI_FLAG_FULLSCREEN
         }
     }
 
@@ -391,17 +532,22 @@ class MainActivity : AppCompatActivity(), MainView, CommandListener {
                 perspective.mainActivity = this
                 presenterMain.enterHideButtonsClicked()
             }
-            R.id.pocketpaint_options_rate_us -> presenterMain.rateUsClicked()
-            R.id.pocketpaint_options_help -> presenterMain.showHelpClicked()
             R.id.pocketpaint_options_about -> presenterMain.showAboutClicked()
+            R.id.pocketpaint_options_licences -> presenterMain.showLicencesClicked()
             R.id.pocketpaint_share_image_button -> presenterMain.shareImageClicked()
-            R.id.pocketpaint_options_feedback -> presenterMain.sendFeedback()
             R.id.pocketpaint_zoom_window_settings ->
                 presenterMain.showZoomWindowSettingsClicked(
                     UserPreferences(getPreferences(MODE_PRIVATE))
                 )
             R.id.pocketpaint_advanced_settings -> presenterMain.showAdvancedSettingsClicked()
-            android.R.id.home -> presenterMain.backToPocketCodeClicked()
+            android.R.id.home -> {
+                if (isOpenedFromHome) {
+                    persistHomeProjectSnapshot(async = false)
+                    finish()
+                } else {
+                    presenterMain.backToPocketCodeClicked()
+                }
+            }
             else -> return false
         }
         return true
@@ -427,11 +573,22 @@ class MainActivity : AppCompatActivity(), MainView, CommandListener {
         val currentCommandManager = appFragment.commandManager
         if (currentCommandManager == null) {
             val metrics = resources.displayMetrics
+            val requestedW = intent.getIntExtra(EditorLaunchContract.EXTRA_CANVAS_WIDTH, 0)
+            val requestedH = intent.getIntExtra(EditorLaunchContract.EXTRA_CANVAS_HEIGHT, 0)
+            val initWidth = if (requestedW in EditorLaunchContract.MIN_CANVAS_PX..EditorLaunchContract.MAX_CANVAS_PX) {
+                requestedW
+            } else {
+                metrics.widthPixels
+            }
+            val initHeight = if (requestedH in EditorLaunchContract.MIN_CANVAS_PX..EditorLaunchContract.MAX_CANVAS_PX) {
+                requestedH
+            } else {
+                metrics.heightPixels
+            }
             val synchronousCommandManager: CommandManager =
                 DefaultCommandManager(CommonFactory(), layerModel)
             commandManager = AsyncCommandManager(synchronousCommandManager, layerModel)
-            val initCommand =
-                commandFactory.createInitCommand(metrics.widthPixels, metrics.heightPixels)
+            val initCommand = commandFactory.createInitCommand(initWidth, initHeight)
             commandManager.setInitialStateCommand(initCommand)
             commandManager.reset()
             appFragment.commandManager = commandManager
@@ -665,9 +822,36 @@ class MainActivity : AppCompatActivity(), MainView, CommandListener {
         setSupportActionBar(toolbar)
         supportActionBar?.apply {
             setDisplayShowTitleEnabled(!isOpenedFromCatroid)
-            setDisplayHomeAsUpEnabled(isOpenedFromCatroid)
+            setDisplayHomeAsUpEnabled(isOpenedFromCatroid || isOpenedFromHome)
             setHomeButtonEnabled(true)
             setDisplayShowHomeEnabled(false)
+            if (isOpenedFromHome && !homeProjectTitle.isNullOrBlank()) {
+                title = homeProjectTitle
+            }
+        }
+    }
+
+    private fun persistHomeProjectSnapshot(async: Boolean) {
+        val projectId = homeProjectId ?: return
+        if (!this::workspace.isInitialized) return
+        val mergedBitmap = runCatching { workspace.bitmapOfAllLayers }.getOrNull() ?: return
+        val safeCopy = runCatching { mergedBitmap.copy(Bitmap.Config.ARGB_8888, false) }.getOrNull() ?: return
+        val projectTitle = homeProjectTitle ?: getString(R.string.pocketpaint_app_name)
+        val appContext = applicationContext
+        if (async) {
+            CoroutineScope(Dispatchers.IO).launch {
+                try {
+                    EditorLaunchContract.persistProjectSnapshot(appContext, projectId, projectTitle, safeCopy)
+                } finally {
+                    safeCopy.recycle()
+                }
+            }
+        } else {
+            try {
+                EditorLaunchContract.persistProjectSnapshot(appContext, projectId, projectTitle, safeCopy)
+            } finally {
+                safeCopy.recycle()
+            }
         }
     }
 
@@ -682,7 +866,11 @@ class MainActivity : AppCompatActivity(), MainView, CommandListener {
 
     override fun onDestroy() {
         commandManager.removeCommandListener(this)
-        presenterMain.saveNewTemporaryImage()
+        if (isOpenedFromHome) {
+            persistHomeProjectSnapshot(async = false)
+        } else {
+            presenterMain.saveNewTemporaryImage()
+        }
         if (finishing) {
             commandManager.shutdown()
             appFragment.currentTool = null
@@ -707,19 +895,13 @@ class MainActivity : AppCompatActivity(), MainView, CommandListener {
         }
     }
 
-    override fun onBackPressed() {
-        if (supportFragmentManager.isStateSaved) {
-            super.onBackPressed()
-        } else if (!supportFragmentManager.popBackStackImmediate()) {
-            presenterMain.onBackPressed()
-        }
-    }
-
+    @Suppress("DEPRECATION")
     public override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         super.onActivityResult(requestCode, resultCode, data)
         presenterMain.handleActivityResult(requestCode, resultCode, data)
     }
 
+    @Suppress("DEPRECATION")
     override fun superHandleActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         super.onActivityResult(requestCode, resultCode, data)
     }
@@ -755,17 +937,16 @@ class MainActivity : AppCompatActivity(), MainView, CommandListener {
     }
 
     override fun enterHideButtons() {
-        if (VERSION.SDK_INT >= Build.VERSION_CODES.R) {
-            window.insetsController?.hide(WindowInsets.Type.statusBars())
-        } else {
-            window.addFlags(WindowManager.LayoutParams.FLAG_FULLSCREEN)
-            window.clearFlags(WindowManager.LayoutParams.FLAG_FORCE_NOT_FULLSCREEN)
+        WindowInsetsControllerCompat(window, window.decorView).let { controller ->
+            controller.systemBarsBehavior =
+                WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
+            controller.hide(WindowInsetsCompat.Type.systemBars())
         }
     }
 
     override fun exitHideButtons() {
-        window.addFlags(WindowManager.LayoutParams.FLAG_FORCE_NOT_FULLSCREEN)
-        window.clearFlags(WindowManager.LayoutParams.FLAG_FULLSCREEN)
+        WindowInsetsControllerCompat(window, window.decorView)
+            .show(WindowInsetsCompat.Type.systemBars())
     }
 
     override fun getUriFromFile(file: File): Uri = Uri.fromFile(file)

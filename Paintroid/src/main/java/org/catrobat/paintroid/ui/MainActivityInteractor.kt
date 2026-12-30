@@ -20,7 +20,7 @@ package org.catrobat.paintroid.ui
 
 import android.content.Context
 import android.net.Uri
-import androidx.test.espresso.idling.CountingIdlingResource
+import com.yasin.mypainter.util.CountingIdlingResource
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import org.catrobat.paintroid.command.serialization.CommandSerializer

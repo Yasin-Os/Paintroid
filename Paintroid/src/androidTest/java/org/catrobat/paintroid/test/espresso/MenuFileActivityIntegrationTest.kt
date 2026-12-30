@@ -34,12 +34,14 @@ import androidx.test.espresso.Espresso.onData
 import androidx.test.espresso.Espresso.onView
 import androidx.test.espresso.Espresso.pressBack
 import androidx.test.espresso.IdlingRegistry
+import com.yasin.mypainter.test.register
+import com.yasin.mypainter.test.unregister
 import androidx.test.espresso.action.ViewActions.click
 import androidx.test.espresso.action.ViewActions.pressMenuKey
 import androidx.test.espresso.action.ViewActions.replaceText
 import androidx.test.espresso.assertion.ViewAssertions.doesNotExist
 import androidx.test.espresso.assertion.ViewAssertions.matches
-import androidx.test.espresso.idling.CountingIdlingResource
+import com.yasin.mypainter.util.CountingIdlingResource
 import androidx.test.espresso.intent.Intents
 import androidx.test.espresso.intent.matcher.IntentMatchers.hasAction
 import androidx.test.espresso.intent.rule.IntentsTestRule
@@ -190,12 +192,6 @@ class MenuFileActivityIntegrationTest {
         onView(withText(R.string.menu_load_image)).perform(click())
         pressBack()
         onDrawingSurfaceView().check(matches(isDisplayed()))
-    }
-
-    @Test
-    fun testOnHelpDisabled() {
-        onTopBarView().performOpenMoreOptions()
-        onView(withText(R.string.help_title)).check(matches(IsNot.not(isClickable())))
     }
 
     @Test
@@ -620,40 +616,6 @@ class MenuFileActivityIntegrationTest {
 
         assertEquals(newFileName, "testORA.ora")
         addUriToDeletionFileList(activity.model.savedPictureUri)
-    }
-
-    @Test
-    fun testSameFileNameAfterOverwriteCatrobatImage() {
-        val name = "testCI"
-        FileIO.filename = name
-        FileIO.fileType = FileIO.FileType.CATROBAT
-        FileIO.compressFormat = Bitmap.CompressFormat.PNG
-        onTopBarView().performOpenMoreOptions()
-        onView(withText(R.string.menu_save_image)).perform(click())
-        onView(withId(R.id.pocketpaint_image_name_save_text))
-            .perform(replaceText(name))
-        onView(withText(R.string.save_button_text)).perform(click())
-        onView(isRoot()).perform(waitFor(500))
-        onDrawingSurfaceView().perform(touchAt(MIDDLE))
-        onTopBarView().performOpenMoreOptions()
-        onView(withText(R.string.menu_save_image)).perform(click())
-        onView(withText(R.string.save_button_text)).perform(click())
-        onView(isRoot()).perform(waitFor(500))
-        onView(withText(R.string.overwrite_button_text)).check(matches(isDisplayed()))
-        onView(withText(R.string.overwrite_button_text)).perform(click())
-        onView(isRoot()).perform(waitFor(500))
-
-        val uri = activity.model.savedPictureUri
-        val oldFileName = uri?.path?.let { File(it).name }
-        val newFileName = activity.model.savedPictureUri?.path?.let { File(it).name }
-
-        assertEquals(oldFileName, newFileName)
-
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-            addFileToDeletionFileList(name, FileIO.fileType.value, Environment.DIRECTORY_DOWNLOADS)
-        } else {
-            addUriToDeletionFileList(activity.model.savedPictureUri)
-        }
     }
 
     private fun addUriToDeletionFileList(uri: Uri?) {

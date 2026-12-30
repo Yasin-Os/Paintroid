@@ -22,7 +22,7 @@ import android.graphics.Bitmap
 import android.graphics.PointF
 import android.os.Bundle
 import android.view.View
-import androidx.test.espresso.idling.CountingIdlingResource
+import com.yasin.mypainter.util.CountingIdlingResource
 import org.catrobat.paintroid.colorpicker.OnColorPickedListener
 import org.catrobat.paintroid.command.CommandManager
 import org.catrobat.paintroid.tools.ContextCallback

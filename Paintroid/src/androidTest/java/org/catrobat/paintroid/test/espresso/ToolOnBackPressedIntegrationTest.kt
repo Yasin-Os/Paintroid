@@ -70,7 +70,7 @@ class ToolOnBackPressedIntegrationTest {
     var screenshotOnFailRule = ScreenshotOnFailRule()
     private var saveFile: File? = null
     private var toolReference: ToolReference? = null
-    private val defaultPictureName = "catroidTemp"
+    private val defaultPictureName = "mypainterTemp"
     @Before
     fun setUp() {
         val activity = launchActivityRule.activity

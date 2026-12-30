@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+ * My Painter: A graphic design and image manipulation application for Android.
+ * Copyright (C) 2026 Yasin Adnan
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU Affero General Public License as
+ * published by the Free Software Foundation, either version 3 of the
+ * License, or (at your option) any later version.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+ * GNU Affero General Public License for more details.
+ *
+ * You should have received a copy of the GNU Affero General Public License
+ * along with this program. If not, see <https://www.gnu.org/licenses/>.
+-->
+<resources>
+    <!-- Emerald & Gold Light Theme Tokens (docs/final-plan.md Section 3) -->
+    <color name="mypainter_design_primary">#0F6B5C</color>
+    <color name="mypainter_design_on_primary">#FFFFFF</color>
+    <color name="mypainter_design_primary_container">#D5EDE7</color>
+    <color name="mypainter_design_on_primary_container">#062E27</color>
+    <!-- Gold is an accent only; never use gold for text or thin icons on light surfaces (2.2:1) -->
+    <color name="mypainter_design_accent">#D9A62E</color>
+    <color name="mypainter_design_on_accent">#1B1F1E</color>
+    <color name="mypainter_design_surface">#FFFFFF</color>
+    <color name="mypainter_design_surface_variant">#F4F7F6</color>
+    <color name="mypainter_design_canvas_backdrop">#EEF1F0</color>
+    <color name="mypainter_design_text_primary">#1B1F1E</color>
+    <color name="mypainter_design_text_secondary">#5E6764</color>
+    <color name="mypainter_design_outline">#C7D0CD</color>
+    <color name="mypainter_design_error">#D92D20</color>
+</resources>
