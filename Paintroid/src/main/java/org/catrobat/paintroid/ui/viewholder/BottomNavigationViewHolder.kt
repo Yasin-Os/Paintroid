@@ -23,9 +23,8 @@ import android.content.Context
 import android.content.pm.ActivityInfo
 import android.graphics.Color
 import android.view.View
+import android.view.ViewGroup
 import android.widget.ImageView
-import com.google.android.material.bottomnavigation.BottomNavigationItemView
-import com.google.android.material.bottomnavigation.BottomNavigationMenuView
 import com.google.android.material.bottomnavigation.BottomNavigationView
 import org.catrobat.paintroid.R
 import org.catrobat.paintroid.contract.MainActivityContracts
@@ -44,15 +43,13 @@ class BottomNavigationViewHolder(
     val bottomNavigationView: BottomNavigationView =
         layout.findViewById(R.id.pocketpaint_bottom_navigation)
     private val bottomNavigation: BottomNavigationAppearance
-    private val colorButton: ImageView
-    private val colorItemView: BottomNavigationItemView
+    private val colorItemView: View?
+    private val colorButton: ImageView?
 
     init {
         bottomNavigation = setAppearance(context)
-        val bottomNavigationMenuView =
-            bottomNavigationView.getChildAt(0) as BottomNavigationMenuView
-        colorItemView = bottomNavigationMenuView.getChildAt(2) as BottomNavigationItemView
-        colorButton = colorItemView.findViewById(R.id.icon)
+        colorItemView = resolveColorItemView(bottomNavigationView)
+        colorButton = resolveColorButton(colorItemView)
         initColorButton()
     }
 
@@ -69,15 +66,15 @@ class BottomNavigationViewHolder(
     }
 
     override fun enableColorItemView(show: Boolean) {
-        colorItemView.isClickable = show
+        colorItemView?.isClickable = show
     }
 
     override fun setColorButtonColor(color: Int) {
-        colorButton.setColorFilter(color)
+        colorButton?.setColorFilter(color)
     }
 
     private fun initColorButton() {
-        colorButton.apply {
+        colorButton?.apply {
             scaleType = ImageView.ScaleType.FIT_XY
             setBackgroundColor(Color.WHITE)
             setPadding(2, 2, 2, 2)
@@ -90,4 +87,31 @@ class BottomNavigationViewHolder(
         } else {
             BottomNavigationLandscape(context, bottomNavigationView)
         }
+
+    companion object {
+        internal fun resolveColorItemView(bottomNavigationView: BottomNavigationView): View? {
+            bottomNavigationView.findViewById<View>(R.id.action_color_picker)?.let { return it }
+            val menuView = bottomNavigationView.getChildAt(0) as? ViewGroup
+            return menuView?.takeIf { it.childCount > 2 }?.getChildAt(2)
+        }
+
+        internal fun resolveColorButton(itemView: View?): ImageView? {
+            if (itemView == null) return null
+            itemView.findViewById<ImageView>(
+                com.google.android.material.R.id.navigation_bar_item_icon_view
+            )?.let { return it }
+            itemView.findViewById<ImageView>(R.id.icon)?.let { return it }
+            return findFirstImageView(itemView)
+        }
+
+        private fun findFirstImageView(view: View): ImageView? {
+            if (view is ImageView) return view
+            if (view is ViewGroup) {
+                for (i in 0 until view.childCount) {
+                    findFirstImageView(view.getChildAt(i))?.let { return it }
+                }
+            }
+            return null
+        }
+    }
 }
