@@ -173,4 +173,12 @@
     <string name="dialog_scale_title">ছবিটি লোড করার জন্য খুব বড়</string>
     <string name="dialog_scale_message">ছবিটি লোড করার জন্য খুব বড়। ছবিটি স্বয়ংক্রিয়ভাবে ছোট করতে “ঠিক আছে”-তে আলতো চাপুন।</string>
     <string name="zoom_window_description">আঁকার জায়গার একটি বড় করা অংশ দেখাতে ব্যবহৃত হয়</string>
+    <string name="mypainter_settings_language">ভাষা</string>
+    <string name="mypainter_settings_language_system">সিস্টেম ডিফল্ট</string>
+    <string name="mypainter_settings_language_en">English</string>
+    <string name="mypainter_settings_language_bn">বাংলা</string>
+    <string name="mypainter_settings_theme">থিম</string>
+    <string name="mypainter_settings_theme_system">সিস্টেম ডিফল্ট</string>
+    <string name="mypainter_settings_theme_light">হালকা</string>
+    <string name="mypainter_settings_theme_dark">গাঢ়</string>
 </resources>

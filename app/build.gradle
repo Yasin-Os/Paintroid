@@ -117,5 +117,6 @@ tasks.withType(Detekt).configureEach {
 }
 
 dependencies {
+    implementation project(':design')
     implementation project(':Paintroid')
 }

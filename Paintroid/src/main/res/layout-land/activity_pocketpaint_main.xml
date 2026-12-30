@@ -79,7 +79,7 @@
             android:orientation="horizontal"
             android:layout_alignParentEnd="true"
             android:layout_above="@+id/pocketpaint_main_bottom_navigation"
-            android:background="@android:color/background_light"
+            android:background="@color/mypainter_surface"
             android:visibility="gone">
 
             <include layout="@layout/pocketpaint_layout_bottom_bar"/>

@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+ * My Painter: A graphic design and image manipulation application for Android.
+ * Copyright (C) 2026 Yasin Adnan
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU Affero General Public License as
+ * published by the Free Software Foundation, either version 3 of the
+ * License, or (at your option) any later version.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+ * GNU Affero General Public License for more details.
+ *
+ * You should have received a copy of the GNU Affero General Public License
+ * along with this program. If not, see <https://www.gnu.org/licenses/>.
+-->
+<resources>
+    <!-- My Painter Emerald & Gold semantic tokens (Dark) -->
+    <color name="pocketpaint_colorPrimary">#0F4C42</color>
+    <color name="pocketpaint_colorPrimaryDark">#082B25</color>
+    <color name="pocketpaint_colorAccent">#6FD6C0</color>
+    <color name="pocketpaint_colorAccentAlpha60">#996FD6C0</color>
+    <color name="pocketpaint_text_color_link">#6FD6C0</color>
+    <color name="mypainter_accent_gold">#E8BE5A</color>
+    <color name="mypainter_dialog_accent">#6FD6C0</color>
+    <color name="mypainter_surface">#181C1B</color>
+    <color name="mypainter_surface_variant">#222826</color>
+    <color name="mypainter_text_primary">#E6EBE9</color>
+    <color name="mypainter_text_secondary">#A9B3B0</color>
+    <color name="mypainter_outline">#3D4643</color>
+    <color name="mypainter_error">#FFB4AB</color>
+
+    <color name="pocketpaint_main_separator_color">#0F4C42</color>
+    <color name="pocketpaint_main_bottom_bar_selected">#082B25</color>
+    <color name="pocketpaint_main_drawing_surface_background">#0E1110</color>
+    <color name="pocketpaint_main_rectangle_tool_accent_color">#996FD6C0</color>
+    <color name="pocketpaint_main_rectangle_tool_highlight_color">#99E8BE5A</color>
+
+    <color name="pocketpaint_lighter_gray">#2A312F</color>
+    <color name="pocketpaint_color_merge_layer">#6FD6C0</color>
+    <color name="pocketpaint_chip_selected_background_color">#0F6B5C</color>
+</resources>

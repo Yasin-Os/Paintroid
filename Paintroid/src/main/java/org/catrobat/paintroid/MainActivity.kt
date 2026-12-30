@@ -390,6 +390,7 @@ open class MainActivity : AppCompatActivity(), MainView, CommandListener {
     }
 
     public override fun onCreate(savedInstanceState: Bundle?) {
+        LanguageHelper.applySavedTheme(this)
         setTheme(R.style.PocketPaintTheme)
         super.onCreate(savedInstanceState)
         getAppFragment()

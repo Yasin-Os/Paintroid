@@ -210,4 +210,13 @@
 
     <string name="zoom_window_description">Used to display a zoomed in part of the drawing surface</string>
 
+    <string name="mypainter_settings_language">Language</string>
+    <string name="mypainter_settings_language_system">System default</string>
+    <string name="mypainter_settings_language_en">English</string>
+    <string name="mypainter_settings_language_bn">বাংলা</string>
+    <string name="mypainter_settings_theme">Theme</string>
+    <string name="mypainter_settings_theme_system">System default</string>
+    <string name="mypainter_settings_theme_light">Light</string>
+    <string name="mypainter_settings_theme_dark">Dark</string>
+
 </resources>

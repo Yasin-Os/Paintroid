@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+ * My Painter: A graphic design and image manipulation application for Android.
+ * Copyright (C) 2026 Yasin Adnan
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU Affero General Public License as
+ * published by the Free Software Foundation, either version 3 of the
+ * License, or (at your option) any later version.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+ * GNU Affero General Public License for more details.
+ *
+ * You should have received a copy of the GNU Affero General Public License
+ * along with this program. If not, see <https://www.gnu.org/licenses/>.
+-->
+<resources xmlns:tools="http://schemas.android.com/tools">
+
+    <style name="Theme.MyPainter" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/mypainter_design_primary</item>
+        <item name="colorPrimaryVariant">@color/mypainter_design_primary_container</item>
+        <item name="colorOnPrimary">@color/mypainter_design_on_primary</item>
+        <item name="colorSecondary">@color/mypainter_design_primary</item>
+        <item name="colorOnSecondary">@color/mypainter_design_on_primary</item>
+        <item name="colorSurface">@color/mypainter_design_surface</item>
+        <item name="colorOnSurface">@color/mypainter_design_text_primary</item>
+        <item name="colorError">@color/mypainter_design_error</item>
+        <item name="android:colorBackground">@color/mypainter_design_surface</item>
+        <item name="android:textColorPrimary">@color/mypainter_design_text_primary</item>
+        <item name="android:textColorSecondary">@color/mypainter_design_text_secondary</item>
+        <item name="materialAlertDialogTheme">@style/ThemeOverlay.MyPainter.AlertDialog</item>
+    </style>
+
+    <style name="ThemeOverlay.MyPainter.AlertDialog" parent="ThemeOverlay.MaterialComponents.MaterialAlertDialog">
+        <item name="colorSurface">@color/mypainter_design_surface</item>
+        <item name="colorOnSurface">@color/mypainter_design_text_primary</item>
+        <item name="colorPrimary">@color/mypainter_design_primary</item>
+    </style>
+
+    <style name="TextAppearance.MyPainter.Title" parent="TextAppearance.MaterialComponents.Headline6">
+        <item name="android:textSize">@dimen/mypainter_text_title</item>
+        <item name="android:lineHeight" tools:targetApi="p">@dimen/mypainter_line_title</item>
+        <item name="android:textColor">@color/mypainter_design_text_primary</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="TextAppearance.MyPainter.Section" parent="TextAppearance.MaterialComponents.Subtitle1">
+        <item name="android:textSize">@dimen/mypainter_text_section</item>
+        <item name="android:lineHeight" tools:targetApi="p">@dimen/mypainter_line_section</item>
+        <item name="android:textColor">@color/mypainter_design_text_primary</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="TextAppearance.MyPainter.Body" parent="TextAppearance.MaterialComponents.Body2">
+        <item name="android:textSize">@dimen/mypainter_text_body</item>
+        <item name="android:lineHeight" tools:targetApi="p">@dimen/mypainter_line_body</item>
+        <item name="android:textColor">@color/mypainter_design_text_primary</item>
+    </style>
+
+    <style name="TextAppearance.MyPainter.Label" parent="TextAppearance.MaterialComponents.Caption">
+        <item name="android:textSize">@dimen/mypainter_text_label</item>
+        <item name="android:lineHeight" tools:targetApi="p">@dimen/mypainter_line_label</item>
+        <item name="android:textColor">@color/mypainter_design_text_secondary</item>
+    </style>
+
+</resources>

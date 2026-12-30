@@ -24,4 +24,16 @@
 
     <!-- Zoom Window -->
     <dimen name="pocketpaint_zoom_window_diameter">80dp</dimen>
+
+    <!-- My Painter Design System Tokens (Section 3) -->
+    <dimen name="mypainter_space_xs">4dp</dimen>
+    <dimen name="mypainter_space_sm">8dp</dimen>
+    <dimen name="mypainter_space_md">12dp</dimen>
+    <dimen name="mypainter_space_lg">16dp</dimen>
+    <dimen name="mypainter_space_xl">24dp</dimen>
+    <dimen name="mypainter_radius_chip">8dp</dimen>
+    <dimen name="mypainter_radius_card">12dp</dimen>
+    <dimen name="mypainter_radius_sheet">20dp</dimen>
+    <dimen name="mypainter_touch_target_min">48dp</dimen>
+    <dimen name="mypainter_icon_size">24dp</dimen>
 </resources>

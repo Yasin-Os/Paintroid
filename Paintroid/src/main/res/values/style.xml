@@ -20,15 +20,18 @@
 <resources xmlns:android="http://schemas.android.com/apk/res/android" xmlns:tools="http://schemas.android.com/tools">
 
     <style name="PocketPaintTitleTextStyle">
-    <item name="android:textColor">@color/pocketpaint_colorAccent</item>
-    <item name="android:textAppearance">@style/TextAppearance.AppCompat.Title</item>
+        <item name="android:textColor">@color/mypainter_dialog_accent</item>
+        <item name="android:textAppearance">@style/TextAppearance.AppCompat.Title</item>
     </style>
 
-    <style name="PocketPaintAlertDialog" parent="Theme.AppCompat.Light.Dialog.Alert">
+    <style name="PocketPaintAlertDialog" parent="Theme.AppCompat.DayNight.Dialog.Alert">
         <item name="android:windowTitleStyle">@style/PocketPaintTitleTextStyle</item>
-        <item name="android:textColor">@color/pocketpaint_colorAccent</item>
+        <item name="android:windowBackground">@color/mypainter_surface</item>
+        <item name="android:textColor">@color/mypainter_dialog_accent</item>
+        <item name="android:textColorPrimary">@color/mypainter_text_primary</item>
+        <item name="android:textColorSecondary">@color/mypainter_text_secondary</item>
         <item name="android:textColorLink">@color/pocketpaint_text_color_link</item>
-        <item name="colorAccent">@color/pocketpaint_colorAccent</item>
+        <item name="colorAccent">@color/mypainter_dialog_accent</item>
     </style>
 
     <style name="PocketPaintProgressDialog" parent="PocketPaintAlertDialog">
@@ -37,7 +40,7 @@
         <item name="android:windowMinWidthMinor">0%</item>
     </style>
 
-    <style name="PocketPaintSplashTheme" parent="Theme.AppCompat.Light.NoActionBar">
+    <style name="PocketPaintSplashTheme" parent="Theme.AppCompat.DayNight.NoActionBar">
         <item name="android:windowBackground">@drawable/pocketpaint_splash</item>
         <item name="android:windowTranslucentStatus">true</item>
         <item name="android:windowTranslucentNavigation">true</item>
@@ -51,8 +54,8 @@
         <item name="android:windowSharedElementExitTransition">@android:transition/move</item>
         <item name="bottomNavigationStyle">@style/AppBottomNavigation</item>
         <item name="appBarLayoutStyle">@style/appBarLayout</item>
-        <item name="android:textColor">@android:color/black</item>
-        <item name="android:textColorHint">@android:color/tab_indicator_text</item>
+        <item name="android:textColor">@color/mypainter_text_primary</item>
+        <item name="android:textColorHint">@color/mypainter_text_secondary</item>
     </style>
 
     <style name="TextFieldTheme" parent="Widget.MaterialComponents.TextInputLayout.OutlinedBox.Dense">
@@ -60,7 +63,7 @@
     </style>
 
     <style name="ChipTheme" parent="Widget.MaterialComponents.Chip.Choice">
-        <item name="chipStrokeColor">@color/pocketpaint_color_picker_gray</item>
+        <item name="chipStrokeColor">@color/mypainter_outline</item>
         <item name="chipStrokeWidth">1dp</item>
         <item name="chipIconVisible">true</item>
         <item name="textStartPadding">0dp</item>
@@ -73,8 +76,11 @@
 
     <style name="appBarLayout" parent="Widget.MaterialComponents.AppBarLayout.Primary" />
 
-    <style name="DropdownMenu" parent="Theme.MaterialComponents.Light">
-        <item name="colorSecondary">@android:color/white</item>
+    <style name="DropdownMenu" parent="Theme.MaterialComponents.DayNight">
+        <item name="colorSurface">@color/mypainter_surface</item>
+        <item name="android:popupBackground">@color/mypainter_surface</item>
+        <item name="android:textColor">@color/mypainter_text_primary</item>
+        <item name="android:textColorPrimary">@color/mypainter_text_primary</item>
     </style>
 
     <style name="PocketPaintSelectableButton" parent="Base.Widget.AppCompat.Button.Borderless">
@@ -87,18 +93,20 @@
 
     <style name="CustomSwitchTheme" parent="@style/ThemeOverlay.MaterialComponents">
         <item name="colorSwitchThumbNormal">@color/pocketpaint_lighter_gray</item>
-        <item name="android:colorForeground">@android:color/darker_gray</item>
+        <item name="android:colorForeground">@color/mypainter_text_secondary</item>
     </style>
 
 
-    <style name="PocketPaintTheme.Base" parent="Theme.MaterialComponents.NoActionBar.Bridge">
+    <style name="PocketPaintTheme.Base" parent="Theme.MaterialComponents.DayNight.NoActionBar.Bridge">
         <item name="android:windowBackground">@color/pocketpaint_colorPrimary</item>
         <item name="dialogTheme">@style/PocketPaintAlertDialog</item>
+        <item name="alertDialogTheme">@style/PocketPaintAlertDialog</item>
         <item name="colorPrimary">@color/pocketpaint_colorPrimary</item>
         <item name="colorPrimaryDark">@color/pocketpaint_colorPrimaryDark</item>
-        <item name="colorAccent">@color/pocketpaint_colorAccent</item>
+        <item name="colorAccent">@color/mypainter_dialog_accent</item>
         <item name="actionBarStyle">@style/ThemeOverlay.AppCompat.Dark.ActionBar</item>
-        <item name="colorSurface">@color/design_default_color_surface</item>
+        <item name="colorSurface">@color/mypainter_surface</item>
+        <item name="colorOnSurface">@color/mypainter_text_primary</item>
         <item name="seekBarStyle">@style/CustomSeekBarStyle</item>
         <item name="editTextStyle">@style/CustomEditTextStyle</item>
         <item name="spinnerStyle">@style/CustomSpinnerStyle</item>
@@ -108,7 +116,6 @@
         <item name="colorControlActivated">?colorAccent</item>
         <item name="bottomNavigationStyle">@style/CustomBottomNavigationViewStyle</item>
         <item name="colorButtonNormal">@color/pocketpaint_lighter_gray</item>
-        <item name="android:forceDarkAllowed" tools:targetApi="q">false</item>
     </style>
 
     <style name="CustomBottomNavigationViewStyle" parent="Widget.MaterialComponents.BottomNavigationView">
@@ -116,31 +123,31 @@
     </style>
 
     <style name="CustomToggleButtonStyle" parent="android:Widget.Material.Light.Button.Toggle">
-        <item name="android:textColor">@android:color/black</item>
+        <item name="android:textColor">@color/mypainter_text_primary</item>
         <item name="background">@drawable/btn_toggle_material_background</item>
     </style>
 
     <style name="CustomButtonStyle" parent="Widget.AppCompat.Button">
-        <item name="android:textColor">@android:color/black</item>
+        <item name="android:textColor">@color/mypainter_text_primary</item>
         <item name="backgroundTint">@color/pocketpaint_lighter_gray</item>
     </style>
 
     <style name="CustomTextViewStyle" parent="Widget.AppCompat.TextView">
-        <item name="android:textColor">@android:color/black</item>
+        <item name="android:textColor">@color/mypainter_text_primary</item>
     </style>
     <style name="CustomSpinnerStyle" parent="Widget.AppCompat.Spinner">
-        <item name="backgroundTint">@android:color/darker_gray</item>
-        <item name="android:popupBackground">@android:color/white</item>
+        <item name="backgroundTint">@color/mypainter_text_secondary</item>
+        <item name="android:popupBackground">@color/mypainter_surface</item>
     </style>
 
     <style name="CustomEditTextStyle" parent="Widget.AppCompat.EditText">
         <item name="backgroundTint">?colorAccent</item>
-        <item name="android:textColor">@android:color/black</item>
-        <item name="android:textColorHint">@android:color/darker_gray</item>
+        <item name="android:textColor">@color/mypainter_text_primary</item>
+        <item name="android:textColorHint">@color/mypainter_text_secondary</item>
     </style>
 
     <style name="CustomSeekBarStyle" parent="Widget.AppCompat.SeekBar">
-        <item name="android:progressBackgroundTint">@color/pocketpaint_color_picker_gray</item>
+        <item name="android:progressBackgroundTint">@color/mypainter_outline</item>
         <item name="android:progressTint">?attr/colorAccent</item>
         <item name="android:colorControlActivated">?attr/colorAccent</item>
     </style>
@@ -166,14 +173,14 @@
     <style name="PocketPaintToolSelectionButtonImageView">
         <item name="android:layout_width">wrap_content</item>
         <item name="android:layout_height">wrap_content</item>
-        <item name="android:tint">@android:color/black</item>
+        <item name="android:tint">@color/mypainter_text_primary</item>
     </style>
 
     <style name="PocketPaintToolSelectionButtonTextView">
         <item name="android:layout_width">wrap_content</item>
         <item name="android:layout_height">wrap_content</item>
         <item name="android:textSize">12sp</item>
-        <item name="android:textColor">@android:color/black</item>
+        <item name="android:textColor">@color/mypainter_text_primary</item>
     </style>
 
     <style name="PocketPaintToolSubtitle">
@@ -184,7 +191,7 @@
         <item name="android:layout_width">wrap_content</item>
         <item name="android:layout_height">wrap_content</item>
         <item name="android:textAllCaps">true</item>
-        <item name="android:textColor">@color/pocketpaint_colorAccent</item>
+        <item name="android:textColor">@color/mypainter_dialog_accent</item>
         <item name="android:textStyle">bold</item>
     </style>
 
@@ -218,7 +225,7 @@
     <style name="PocketpaintSpinnerTheme" parent="@android:style/Widget.Holo.DropDownItem.Spinner">
         <item name="android:background">@drawable/ic_pocketpaint_dropdown_arrow_modified</item>
         <item name="android:gravity">right</item>
-        <item name="android:textColor">@android:color/black</item>
+        <item name="android:textColor">@color/mypainter_text_primary</item>
     </style>
 
     <style name="CircularToggleButtonStyle" parent="@style/Widget.MaterialComponents.Button.OutlinedButton">
