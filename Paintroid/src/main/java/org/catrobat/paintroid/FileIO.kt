@@ -129,8 +129,13 @@ object FileIO {
 
     @Throws(IOException::class)
     fun saveBitmapToUri(uri: Uri, bitmap: Bitmap?, context: Context): Uri {
-        writeBitmapToUri(uri, bitmap, context.contentResolver)
-        return uri
+        return try {
+            writeBitmapToUri(uri, bitmap, context.contentResolver)
+            uri
+        } catch (e: SecurityException) {
+            Log.w("FileIO", "URI is read-only; saving to a new MediaStore entry instead.", e)
+            saveBitmapToFile(defaultFileName, bitmap, context.contentResolver, context)
+        }
     }
 
     @Throws(IOException::class)

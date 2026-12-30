@@ -32,6 +32,7 @@ import android.view.Menu
 import android.widget.Toast
 import androidx.core.view.GravityCompat
 import com.nhaarman.mockitokotlin2.any
+import com.yasin.mypainter.util.CountingIdlingResource
 import org.catrobat.paintroid.FileIO
 import org.catrobat.paintroid.MainActivity
 import org.catrobat.paintroid.R
@@ -145,8 +146,8 @@ class MainActivityPresenterTest {
         layerModel.addLayerAt(0, Layer(bitmap!!))
         Mockito.`when`(workspace!!.layerModel)
             .thenReturn(layerModel)
-        val activity = MainActivity()
-        val idlingResource = activity.idlingResource
+        val activity = Mockito.mock(MainActivity::class.java)
+        val idlingResource = CountingIdlingResource("TestIdleResource")
         presenter = MainActivityPresenter(
             activity,
             view!!,
@@ -1606,5 +1607,21 @@ class MainActivityPresenterTest {
         presenter!!.onLoadImagePostExecute(LOAD_IMAGE_IMPORT_PNG, null, bmr)
         Mockito.verify<MainActivityContracts.Navigator?>(navigator)
             .showScaleImageRequestDialog(null, LOAD_IMAGE_IMPORT_PNG)
+    }
+
+    @Test
+    fun testScopedStorageOnAndroid10PlusDoesNotAskForStoragePermission() {
+        Mockito.`when`(navigator!!.isSdkAboveOrEqualM).thenReturn(true)
+        Mockito.`when`(navigator.isSdkAboveOrEqualQ).thenReturn(true)
+        presenter!!.switchBetweenVersions(PERMISSION_EXTERNAL_STORAGE_SAVE)
+        Mockito.verify(navigator, Mockito.never()).askForPermission(
+            any(),
+            Mockito.anyInt()
+        )
+        Mockito.verify<Interactor?>(interactor).saveImage(
+            presenter!!, SAVE_IMAGE_DEFAULT, workspace!!.layerModel,
+            commandSerializer!!, FileIO.storeImageUri,
+            context!!
+        )
     }
 }

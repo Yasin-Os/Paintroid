@@ -20,7 +20,8 @@
 <RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
-    android:layout_height="match_parent">
+    android:layout_height="match_parent"
+    android:background="@color/pocketpaint_colorPrimaryDark">
 
     <androidx.drawerlayout.widget.DrawerLayout
         android:id="@+id/pocketpaint_drawer_layout"
@@ -30,8 +31,7 @@
     <RelativeLayout
         android:id="@+id/pocketpaint_main_layout"
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:fitsSystemWindows="true">
+        android:layout_height="match_parent">
 
         <include
             android:id="@+id/pocketpaint_layout_top_bar"

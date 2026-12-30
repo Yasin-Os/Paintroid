@@ -37,13 +37,12 @@ if (!project.hasProperty("signingKeystore")) {
 }
 
 android {
-    compileSdkVersion rootProject.ext.androidCompileSdkVersion
+    compileSdk = rootProject.ext.androidCompileSdkVersion
 
     defaultConfig {
         applicationId = appId
-        minSdkVersion rootProject.ext.androidMinSdkVersion
-        //noinspection OldTargetApi
-        targetSdkVersion rootProject.ext.androidTargetSdkVersion
+        minSdk = rootProject.ext.androidMinSdkVersion
+        targetSdk = rootProject.ext.androidTargetSdkVersion
         versionCode = rootProject.ext.androidVersionCode
         versionName = rootProject.ext.androidVersionName
         manifestPlaceholders += [appName: appName]

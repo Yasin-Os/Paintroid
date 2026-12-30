@@ -164,19 +164,11 @@ class MainActivityNavigator(
     }
 
     override fun startLoadImageActivity(@ActivityRequestCode requestCode: Int) {
-        val intent = Intent(Intent.ACTION_GET_CONTENT).apply {
-            type = "*/*"
-            flags = Intent.FLAG_ACTIVITY_NEW_DOCUMENT
-        }
-        mainActivity.startActivityForResult(intent, requestCode)
+        mainActivity.launchOpenDocument(requestCode)
     }
 
     override fun startImportImageActivity(@ActivityRequestCode requestCode: Int) {
-        val intent = Intent(Intent.ACTION_GET_CONTENT).apply {
-            type = "image/*"
-            flags = Intent.FLAG_ACTIVITY_NEW_DOCUMENT
-        }
-        mainActivity.startActivityForResult(intent, requestCode)
+        mainActivity.launchPhotoPicker(requestCode)
     }
 
     override fun startShareImageActivity(bitmap: Bitmap?) {
@@ -374,9 +366,13 @@ class MainActivityNavigator(
     }
 
     override fun broadcastAddPictureToGallery(uri: Uri) {
-        val mediaScanIntent = Intent(Intent.ACTION_MEDIA_SCANNER_SCAN_FILE)
-        mediaScanIntent.data = uri
-        mainActivity.sendBroadcast(mediaScanIntent)
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q) {
+            @Suppress("DEPRECATION")
+            val mediaScanIntent = Intent(Intent.ACTION_MEDIA_SCANNER_SCAN_FILE).apply {
+                data = uri
+            }
+            mainActivity.sendBroadcast(mediaScanIntent)
+        }
     }
 
     override fun restoreFragmentListeners() {

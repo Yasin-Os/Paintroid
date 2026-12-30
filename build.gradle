@@ -36,8 +36,8 @@ plugins {
 }
 
 ext {
-    androidCompileSdkVersion = 35
-    androidTargetSdkVersion = 35
+    androidCompileSdkVersion = 36
+    androidTargetSdkVersion = 36
     androidMinSdkVersion = 24
 
     androidVersionCode = 1

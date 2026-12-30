@@ -19,7 +19,6 @@
 package org.catrobat.paintroid.presenter
 
 import android.Manifest
-import android.annotation.TargetApi
 import android.app.Activity
 import android.content.ContentResolver
 import android.content.ContentUris
@@ -361,46 +360,24 @@ open class MainActivityPresenter(
             return
         }
 
-        @TargetApi(Build.VERSION_CODES.TIRAMISU)
-        if (navigator.isSdkAboveOrEqualT) {
-            if (!navigator.doIHavePermission(Manifest.permission.READ_MEDIA_IMAGES)) {
-                navigator.askForPermission(
-                        arrayOf(Manifest.permission.READ_MEDIA_IMAGES),
-                        requestCode
-                )
-            } else {
-                handleRequestPermissionsResult(
-                        requestCode,
-                        arrayOf(Manifest.permission.READ_MEDIA_IMAGES),
-                        intArrayOf(PackageManager.PERMISSION_GRANTED)
-                )
-            }
-        } else if (navigator.isSdkAboveOrEqualQ) {
-            if (!navigator.doIHavePermission(Manifest.permission.READ_EXTERNAL_STORAGE)) {
-                navigator.askForPermission(
-                    arrayOf(Manifest.permission.READ_EXTERNAL_STORAGE),
-                    requestCode
-                )
-            } else {
-                handleRequestPermissionsResult(
-                    requestCode,
-                    arrayOf(Manifest.permission.READ_EXTERNAL_STORAGE),
-                    intArrayOf(PackageManager.PERMISSION_GRANTED)
-                )
-            }
+        if (navigator.isSdkAboveOrEqualQ) {
+            // Android 10+ (API 29-36): MediaStore, Photo Picker, and SAF need no broad storage permission
+            handleRequestPermissionsResult(
+                requestCode,
+                arrayOf(Manifest.permission.WRITE_EXTERNAL_STORAGE),
+                intArrayOf(PackageManager.PERMISSION_GRANTED)
+            )
+        } else if (navigator.isSdkAboveOrEqualM && !navigator.doIHavePermission(Manifest.permission.WRITE_EXTERNAL_STORAGE)) {
+            navigator.askForPermission(
+                arrayOf(Manifest.permission.WRITE_EXTERNAL_STORAGE),
+                requestCode
+            )
         } else {
-            if (navigator.isSdkAboveOrEqualM && !navigator.doIHavePermission(Manifest.permission.WRITE_EXTERNAL_STORAGE)) {
-                navigator.askForPermission(
-                    arrayOf(Manifest.permission.WRITE_EXTERNAL_STORAGE),
-                    requestCode
-                )
-            } else {
-                handleRequestPermissionsResult(
-                    requestCode,
-                    arrayOf(Manifest.permission.WRITE_EXTERNAL_STORAGE),
-                    intArrayOf(PackageManager.PERMISSION_GRANTED)
-                )
-            }
+            handleRequestPermissionsResult(
+                requestCode,
+                arrayOf(Manifest.permission.WRITE_EXTERNAL_STORAGE),
+                intArrayOf(PackageManager.PERMISSION_GRANTED)
+            )
         }
     }
 
