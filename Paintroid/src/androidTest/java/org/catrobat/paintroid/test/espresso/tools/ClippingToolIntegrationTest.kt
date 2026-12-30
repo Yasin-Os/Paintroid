@@ -3,7 +3,9 @@ package org.catrobat.paintroid.test.espresso.tools
 import android.graphics.Color
 import android.graphics.PointF
 import androidx.test.espresso.IdlingRegistry
-import androidx.test.espresso.idling.CountingIdlingResource
+import com.yasin.mypainter.test.register
+import com.yasin.mypainter.test.unregister
+import com.yasin.mypainter.util.CountingIdlingResource
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.rule.ActivityTestRule
 import org.catrobat.paintroid.MainActivity

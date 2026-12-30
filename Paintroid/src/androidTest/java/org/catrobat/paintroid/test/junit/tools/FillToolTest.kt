@@ -18,7 +18,7 @@
  */
 package org.catrobat.paintroid.test.junit.tools
 
-import androidx.test.espresso.idling.CountingIdlingResource
+import com.yasin.mypainter.util.CountingIdlingResource
 import androidx.test.rule.ActivityTestRule
 import org.catrobat.paintroid.MainActivity
 import org.catrobat.paintroid.command.CommandFactory

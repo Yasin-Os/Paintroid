@@ -34,7 +34,7 @@ import android.util.DisplayMetrics
 import android.view.View
 import androidx.annotation.ColorRes
 import androidx.annotation.VisibleForTesting
-import androidx.test.espresso.idling.CountingIdlingResource
+import com.yasin.mypainter.util.CountingIdlingResource
 import org.catrobat.paintroid.R
 import org.catrobat.paintroid.command.CommandManager
 import org.catrobat.paintroid.common.INVALID_RESOURCE_ID

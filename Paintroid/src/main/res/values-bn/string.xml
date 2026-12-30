@@ -107,8 +107,6 @@
     <string name="text_tool_dialog_font_monospace">মনোস্পেস</string>
     <string name="text_tool_dialog_font_serif">সেরিফ</string>
     <string name="text_tool_dialog_font_sans_serif">স্যান্স সেরিফ</string>
-    <string name="text_tool_dialog_font_dubai">Dubai</string>
-    <string name="text_tool_dialog_font_arabic_stc">STC</string>
     <string name="shape_tool_dialog_rect_title">আয়তক্ষেত্র</string>
     <string name="shape_tool_dialog_ellipse_title">উপবৃত্ত</string>
     <string name="shape_tool_dialog_star_title">তারা</string>

@@ -23,7 +23,7 @@ import android.content.Context
 import android.net.Uri
 import android.util.Log
 import android.webkit.MimeTypeMap
-import androidx.test.espresso.idling.CountingIdlingResource
+import com.yasin.mypainter.util.CountingIdlingResource
 import java.io.IOException
 import java.lang.ref.WeakReference
 import java.util.Locale

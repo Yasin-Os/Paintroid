@@ -23,7 +23,6 @@ import android.graphics.Typeface
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import androidx.core.content.res.ResourcesCompat
 import androidx.recyclerview.widget.RecyclerView
 import com.google.android.material.chip.Chip
 import org.catrobat.paintroid.R
@@ -40,16 +39,6 @@ class FontListAdapter internal constructor(
     private val sansSerif = Typeface.create(Typeface.SANS_SERIF, Typeface.NORMAL)
     private val monospace = Typeface.create(Typeface.MONOSPACE, Typeface.NORMAL)
     private val serif = Typeface.create(Typeface.SERIF, Typeface.NORMAL)
-    private val dubai = ResourcesCompat.getFont(context, R.font.dubai)
-    private val stc = ResourcesCompat.getFont(context, R.font.stc_regular)
-
-    private val typeFaces = arrayOf(
-        sansSerif,
-        monospace,
-        serif,
-        dubai,
-        stc
-    )
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ViewHolder {
         val view: View = mInflater.inflate(R.layout.pocketpaint_item_font, parent, false)
@@ -59,7 +48,11 @@ class FontListAdapter internal constructor(
     override fun onBindViewHolder(holder: ViewHolder, position: Int) {
         val font = fontTypes[position]
         holder.fontChip.setText(font.nameResource)
-        holder.fontChip.typeface = typeFaces[position]
+        holder.fontChip.typeface = when (font) {
+            FontType.SANS_SERIF -> sansSerif
+            FontType.SERIF -> serif
+            FontType.MONOSPACE -> monospace
+        }
         holder.fontChip.isChecked = position == selectedIndex
     }
 

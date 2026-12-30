@@ -24,9 +24,11 @@ import android.graphics.PointF
 import android.widget.SeekBar
 import androidx.test.espresso.Espresso.onView
 import androidx.test.espresso.IdlingRegistry
+import com.yasin.mypainter.test.register
+import com.yasin.mypainter.test.unregister
 import androidx.test.espresso.PerformException
 import androidx.test.espresso.assertion.ViewAssertions
-import androidx.test.espresso.idling.CountingIdlingResource
+import com.yasin.mypainter.util.CountingIdlingResource
 import androidx.test.espresso.matcher.ViewMatchers.isEnabled
 import androidx.test.espresso.matcher.ViewMatchers.withId
 import androidx.test.espresso.matcher.ViewMatchers.withText

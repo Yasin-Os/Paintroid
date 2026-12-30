@@ -27,6 +27,8 @@ import android.os.Environment
 import android.view.View
 import androidx.test.espresso.Espresso
 import androidx.test.espresso.IdlingRegistry
+import com.yasin.mypainter.test.register
+import com.yasin.mypainter.test.unregister
 import androidx.test.espresso.action.ViewActions
 import androidx.test.espresso.assertion.ViewAssertions
 import androidx.test.espresso.intent.Intents

@@ -294,9 +294,10 @@ Then commit and stop.
 - **Accept:** no old name, logo or link on any screen except Licences; saving PNG, JPG and ORA works; no crash after removed menu items.
 
 ### T03 Diet
-- **Scope:** remove Falcon, Universal Image Loader, Compressor, `support-core-utils`, runtime `androidx.test` dependencies (replace their uses first); remove network permissions; drop extra locales and their drawables, Dubai and STC fonts; minSdk 24; R8 full mode.
+- **Scope:** remove Falcon, Universal Image Loader, Compressor, `support-core-utils`, runtime `androidx.test` dependencies (replace their uses first); drop unused network libraries while keeping `android.permission.INTERNET` solely for the planned in-app **Inspiration WebView** (core editor stays offline); drop extra locales and their drawables, Dubai and STC fonts; minSdk 24; R8 full mode.
 - **Files:** all `build.gradle`, `gradle.properties`, `proguard-rules.pro`, `PT/AndroidManifest.xml`, `PT/res/values-*`, `PT/res/drawable-{ar,fa,sd,ur}-*`, `PT/res/font/`, `tools/FontType.kt`, `tools/implementation/TextTool.kt`
-- **Accept:** merged release manifest has no `INTERNET`; release build passes paint smoke test (draw, undo, text, save, reopen); size recorded and below T00.
+- **Accept:** unused runtime dependencies removed; release build passes paint smoke test (draw, undo, text, save, reopen); size recorded and below T00.
+- **Planned follow-up feature note (2026-12-30):** My Painter will pair an easy interface and full basic-to-advanced design/paint features with a built-in template gallery **plus** an in-app **Inspiration** section (opening Pinterest-like design/inspiration sites inside the app's own WebView, not an external browser). `android.permission.INTERNET` is retained strictly for that in-app WebView while all core editing tools work offline.
 
 ### T04 Modern Android
 - **Scope:** target and compile SDK 36, update AndroidX and Material, edge-to-edge, photo picker, scoped storage cleanup.

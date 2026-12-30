@@ -30,12 +30,14 @@ import org.catrobat.paintroid.tools.options.ToolOptionsViewController
 import org.catrobat.paintroid.tools.ContextCallback
 import android.util.DisplayMetrics
 import org.catrobat.paintroid.tools.implementation.ImportTool
-import androidx.test.espresso.idling.CountingIdlingResource
+import com.yasin.mypainter.util.CountingIdlingResource
 import androidx.test.rule.ActivityTestRule
 import org.catrobat.paintroid.MainActivity
 import androidx.test.annotation.UiThreadTest
 import org.junit.Before
 import androidx.test.espresso.IdlingRegistry
+import com.yasin.mypainter.test.register
+import com.yasin.mypainter.test.unregister
 import org.mockito.Mockito
 import org.catrobat.paintroid.ui.Perspective
 import android.graphics.Bitmap

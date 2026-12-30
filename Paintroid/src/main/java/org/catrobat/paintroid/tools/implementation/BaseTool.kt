@@ -25,7 +25,7 @@ import android.graphics.Point
 import android.graphics.PointF
 import android.os.Bundle
 import androidx.annotation.ColorInt
-import androidx.test.espresso.idling.CountingIdlingResource
+import com.yasin.mypainter.util.CountingIdlingResource
 import org.catrobat.paintroid.command.CommandFactory
 import org.catrobat.paintroid.command.CommandManager
 import org.catrobat.paintroid.command.implementation.DefaultCommandFactory

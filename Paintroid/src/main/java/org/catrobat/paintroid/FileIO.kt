@@ -38,7 +38,6 @@ import android.util.Log
 import androidx.annotation.RequiresApi
 import androidx.core.content.FileProvider
 import androidx.exifinterface.media.ExifInterface
-import id.zelory.compressor.Compressor
 import org.catrobat.paintroid.command.serialization.CommandSerializer
 import org.catrobat.paintroid.common.Constants.DOWNLOADS_DIRECTORY
 import org.catrobat.paintroid.common.Constants.PICTURES_DIRECTORY
@@ -48,7 +47,6 @@ import org.catrobat.paintroid.common.TEMP_IMAGE_ENDING
 import org.catrobat.paintroid.common.TEMP_IMAGE_NAME
 import org.catrobat.paintroid.common.TEMP_IMAGE_PATH
 import org.catrobat.paintroid.common.TEMP_IMAGE_TEMP_PATH
-import org.catrobat.paintroid.common.TEMP_PICTURE_NAME
 import org.catrobat.paintroid.contract.MainActivityContracts
 import org.catrobat.paintroid.iotasks.BitmapReturnValue
 import org.catrobat.paintroid.iotasks.WorkspaceReturnValue
@@ -60,7 +58,6 @@ import java.io.IOException
 import java.io.InputStream
 import java.io.OutputStream
 import java.util.Locale
-import java.util.UUID
 import kotlin.math.min
 import kotlin.math.sqrt
 
@@ -132,81 +129,47 @@ object FileIO {
 
     @Throws(IOException::class)
     fun saveBitmapToUri(uri: Uri, bitmap: Bitmap?, context: Context): Uri {
-        val uid = UUID.randomUUID()
-        val cachedImageUri = saveBitmapToCache(bitmap, context as MainActivity, uid.toString())
-        var cachedFile: File? = null
-        cachedImageUri?.let {
-            cachedFile = File(MainActivityPresenter.getPathFromUri(context, it))
-        }
-
-        try {
-            if (cachedFile == null || !compress(context, cachedFile, uri)) {
-                throw IOException("Can not open URI.")
-            }
-        } finally {
-            cachedFile?.let {
-                if (it.exists()) {
-                    it.delete()
-                }
-            }
-        }
+        writeBitmapToUri(uri, bitmap, context.contentResolver)
         return uri
     }
 
-    fun compress(mainActivity: MainActivity, fileToCompress: File?, destination: Uri): Boolean {
-        fileToCompress ?: return false
-        val compressor = Compressor(mainActivity)
-        compressor.setQuality(compressQuality)
-        compressor.setCompressFormat(compressFormat)
-        val tempFileName = TEMP_PICTURE_NAME
-        return if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-            var compressed: File? = null
-            try {
-                val cachePath = File(mainActivity.cacheDir, cacheChildFolder)
-                cachePath.mkdirs()
-                compressor.setDestinationDirectoryPath(cachePath.path)
-                compressed = compressor.compressToFile(fileToCompress, tempFileName + fileType.toExtension())
-                val os = mainActivity.contentResolver.openOutputStream(destination)
-                os?.let { copyStreams(FileInputStream(compressed), it) }
-                true
-            } catch (e: IOException) {
-                Log.e("Compression", "Can not compress image file.", e)
-                false
-            } finally {
-                if (compressed != null && compressed.exists()) {
-                    compressed.delete()
-                }
+    @Throws(IOException::class)
+    private fun writeBitmapToUri(uri: Uri, bitmap: Bitmap?, resolver: ContentResolver?) {
+        if (uri.scheme == ContentResolver.SCHEME_FILE) {
+            val path = uri.path ?: throw IOException("Can not open file URI.")
+            val targetFile = File(path)
+            targetFile.parentFile?.mkdirs()
+            FileOutputStream(targetFile).use { stream ->
+                saveBitmapToStream(stream, bitmap)
             }
         } else {
-            try {
-                destination.path?.let {
-                    val file = File(it).parentFile
-                    if (file != null) {
-                        compressor.setDestinationDirectoryPath(file.path)
-                    }
-                }
-                compressor.compressToFile(fileToCompress, destination.lastPathSegment)
-                true
-            } catch (e: IOException) {
-                Log.e("Compression", "Can not compress image file", e)
-                false
+            val outputStream = resolver?.openOutputStream(uri)
+                ?: throw IOException("Can not open URI.")
+            outputStream.use { stream ->
+                saveBitmapToStream(stream, bitmap)
             }
         }
     }
 
+    @Throws(IOException::class)
     fun saveBitmapToFile(
         fileName: String,
         bitmap: Bitmap?,
         resolver: ContentResolver?,
         context: Context
     ): Uri {
-        val imageUri: Uri? = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+        val mimeType = when (compressFormat) {
+            CompressFormat.JPEG -> "image/jpeg"
+            else -> "image/png"
+        }
+        val imageUri: Uri = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
             val contentValues = ContentValues().apply {
                 put(MediaStore.Images.Media.DISPLAY_NAME, fileName)
-                put(MediaStore.Images.Media.MIME_TYPE, "image/*")
+                put(MediaStore.Images.Media.MIME_TYPE, mimeType)
                 put(MediaStore.Images.Media.RELATIVE_PATH, Environment.DIRECTORY_PICTURES)
             }
             resolver?.insert(MediaStore.Images.Media.EXTERNAL_CONTENT_URI, contentValues)
+                ?: throw IOException("Can not create MediaStore entry.")
         } else {
             if (!(PICTURES_DIRECTORY.exists() || PICTURES_DIRECTORY.mkdirs())) {
                 throw IOException("Can not create media directory.")
@@ -214,29 +177,8 @@ object FileIO {
             Uri.fromFile(File(PICTURES_DIRECTORY, fileName))
         }
 
-        val cachedImageUri =
-            saveBitmapToCache(bitmap, context as MainActivity, UUID.randomUUID().toString())
-        var cachedFile: File? = null
-        cachedImageUri?.let {
-            cachedFile = File(MainActivityPresenter.getPathFromUri(context, it))
-        }
-        try {
-            if (imageUri == null || cachedFile == null || !compress(
-                    context,
-                    cachedFile,
-                    imageUri
-                )
-            ) {
-                throw IOException("Can not compress image file.")
-            }
-            return imageUri
-        } finally {
-            cachedFile?.let {
-                if (it.exists()) {
-                    it.delete()
-                }
-            }
-        }
+        writeBitmapToUri(imageUri, bitmap, resolver ?: context.contentResolver)
+        return imageUri
     }
 
     fun saveBitmapToCache(bitmap: Bitmap?, mainActivity: MainActivity, fileName: String): Uri? {

@@ -23,14 +23,13 @@ import android.graphics.Paint
 import android.graphics.PointF
 import android.graphics.Typeface
 import android.util.Log
-import androidx.core.content.res.ResourcesCompat
 import com.esotericsoftware.kryo.Kryo
 import com.esotericsoftware.kryo.io.Input
 import com.esotericsoftware.kryo.io.Output
-import org.catrobat.paintroid.R
 import org.catrobat.paintroid.command.implementation.TextToolCommand
 import org.catrobat.paintroid.tools.FontType
 
+@Suppress("UnusedPrivateMember")
 class TextToolCommandSerializer(version: Int, private val activityContext: Context) : VersionSerializer<TextToolCommand>(version) {
     override fun write(kryo: Kryo, output: Output, command: TextToolCommand) {
         with(kryo) {
@@ -73,8 +72,6 @@ class TextToolCommandSerializer(version: Int, private val activityContext: Conte
                         FontType.SANS_SERIF -> Typeface.create(Typeface.SANS_SERIF, style)
                         FontType.SERIF -> Typeface.create(Typeface.SERIF, style)
                         FontType.MONOSPACE -> Typeface.create(Typeface.MONOSPACE, style)
-                        FontType.STC -> ResourcesCompat.getFont(activityContext, R.font.stc_regular)
-                        FontType.DUBAI -> ResourcesCompat.getFont(activityContext, R.font.dubai)
                     }
                 } catch (e: Exception) {
                     Log.e("LoadImageAsync", "Typeface not supported on this mobile phone")

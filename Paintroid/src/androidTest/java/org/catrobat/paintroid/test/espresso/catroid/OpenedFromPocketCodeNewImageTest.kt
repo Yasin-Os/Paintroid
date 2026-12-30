@@ -47,7 +47,9 @@ import android.graphics.Canvas
 import android.graphics.Color
 import android.net.Uri
 import androidx.test.espresso.IdlingRegistry
-import androidx.test.espresso.idling.CountingIdlingResource
+import com.yasin.mypainter.test.register
+import com.yasin.mypainter.test.unregister
+import com.yasin.mypainter.util.CountingIdlingResource
 import androidx.test.espresso.intent.Intents
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import org.junit.ClassRule

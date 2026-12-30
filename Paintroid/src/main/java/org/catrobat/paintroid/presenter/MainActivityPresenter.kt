@@ -43,7 +43,7 @@ import android.view.Gravity
 import android.view.Menu
 import android.widget.Toast
 import androidx.core.view.GravityCompat
-import androidx.test.espresso.idling.CountingIdlingResource
+import com.yasin.mypainter.util.CountingIdlingResource
 import org.catrobat.paintroid.FileIO
 import org.catrobat.paintroid.MainActivity
 import org.catrobat.paintroid.R

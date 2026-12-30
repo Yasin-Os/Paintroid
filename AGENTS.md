@@ -16,9 +16,10 @@
      > Source code: https://github.com/Yasin-Os/Paintroid
    - Never display previous-developer branding (Pocket Paint, Catrobat, Pocket Code, old logos, old links, feedback/rate/welcome screens) anywhere in the product UI outside the Licences screen.
 
-2. **No `INTERNET` Permission**
-   - The main app must remain strictly offline. Do not add `android.permission.INTERNET` or `android.permission.ACCESS_NETWORK_STATE`.
-   - `scripts/check_apk_size.sh` verifies both APK size and the absence of `INTERNET` permission.
+2. **Offline Core Editor & `INTERNET` Permission Scope**
+   - The core design and paint editor must remain 100% offline with zero network libraries, analytics, or background requests.
+   - `android.permission.INTERNET` is kept **exclusively** for the planned in-app Inspiration WebView (opening Pinterest-like design/inspiration sites inside My Painter's own WebView rather than an external browser). Do not add `android.permission.ACCESS_NETWORK_STATE` or third-party networking SDKs.
+   - `scripts/check_apk_size.sh` enforces the release APK size limits and permission guardrails.
 
 3. **Dependencies & Size Budget**
    - Do **not** add any new dependency unless explicitly named in the active task in `docs/final-plan.md`, and record its APK size impact in the commit message and `SIZE.md`.

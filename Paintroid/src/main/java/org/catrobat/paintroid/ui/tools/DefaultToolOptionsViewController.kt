@@ -22,7 +22,7 @@ import android.app.Activity
 import android.view.View
 import android.view.ViewGroup
 import android.view.animation.TranslateAnimation
-import androidx.test.espresso.idling.CountingIdlingResource
+import com.yasin.mypainter.util.CountingIdlingResource
 import org.catrobat.paintroid.MainActivity
 import org.catrobat.paintroid.R
 import org.catrobat.paintroid.common.ANIMATION_DURATION
