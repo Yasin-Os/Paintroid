@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+ * My Painter: Copyright (C) 2026 Yasin Adnan. GNU AGPL v3.0 or later.
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@color/mypainter_design_surface"
+    android:orientation="vertical"
+    android:padding="20dp">
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/mypainter_settings_title"
+        android:textAppearance="@style/TextAppearance.MyPainter.Title" />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:text="@string/mypainter_language_label"
+        android:textAppearance="@style/TextAppearance.MyPainter.Label"
+        android:textStyle="bold" />
+
+    <com.google.android.material.chip.ChipGroup
+        android:id="@+id/mypainter_settings_lang_group"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="6dp"
+        app:selectionRequired="true"
+        app:singleSelection="true">
+
+        <com.google.android.material.chip.Chip
+            android:id="@+id/mypainter_lang_bn"
+            style="@style/Widget.MaterialComponents.Chip.Choice"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/mypainter_language_bengali" />
+
+        <com.google.android.material.chip.Chip
+            android:id="@+id/mypainter_lang_en"
+            style="@style/Widget.MaterialComponents.Chip.Choice"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/mypainter_language_english" />
+
+        <com.google.android.material.chip.Chip
+            android:id="@+id/mypainter_lang_system"
+            style="@style/Widget.MaterialComponents.Chip.Choice"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/mypainter_language_system" />
+    </com.google.android.material.chip.ChipGroup>
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="14dp"
+        android:text="@string/mypainter_theme_label"
+        android:textAppearance="@style/TextAppearance.MyPainter.Label"
+        android:textStyle="bold" />
+
+    <com.google.android.material.chip.ChipGroup
+        android:id="@+id/mypainter_settings_theme_group"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="6dp"
+        app:selectionRequired="true"
+        app:singleSelection="true">
+
+        <com.google.android.material.chip.Chip
+            android:id="@+id/mypainter_theme_light"
+            style="@style/Widget.MaterialComponents.Chip.Choice"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/mypainter_theme_light" />
+
+        <com.google.android.material.chip.Chip
+            android:id="@+id/mypainter_theme_dark"
+            style="@style/Widget.MaterialComponents.Chip.Choice"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/mypainter_theme_dark" />
+
+        <com.google.android.material.chip.Chip
+            android:id="@+id/mypainter_theme_system"
+            style="@style/Widget.MaterialComponents.Chip.Choice"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/mypainter_theme_system" />
+    </com.google.android.material.chip.ChipGroup>
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:layout_marginTop="16dp"
+        android:layout_marginBottom="10dp"
+        android:background="@color/mypainter_design_outline" />
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/mypainter_settings_open_editor"
+        style="@style/Widget.MaterialComponents.Button.TextButton"
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        android:gravity="start|center_vertical"
+        android:text="@string/mypainter_settings_open_editor"
+        android:textAllCaps="false"
+        android:textColor="@color/mypainter_design_text_primary" />
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/mypainter_settings_about"
+        style="@style/Widget.MaterialComponents.Button.TextButton"
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        android:gravity="start|center_vertical"
+        android:text="@string/mypainter_settings_about"
+        android:textAllCaps="false"
+        android:textColor="@color/mypainter_design_text_primary" />
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/mypainter_settings_licences"
+        style="@style/Widget.MaterialComponents.Button.TextButton"
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        android:gravity="start|center_vertical"
+        android:text="@string/mypainter_settings_licences"
+        android:textAllCaps="false"
+        android:textColor="@color/mypainter_design_primary"
+        android:textStyle="bold" />
+</LinearLayout>

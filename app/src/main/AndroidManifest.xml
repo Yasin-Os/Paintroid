@@ -29,8 +29,11 @@
         tools:ignore="GoogleAppIndexingWarning,UnusedAttribute">
 
         <activity
-            android:name="org.catrobat.paintroid.MainActivity"
-            android:exported="true">
+            android:name="com.yasin.mypainter.home.HomeActivity"
+            android:exported="true"
+            android:theme="@style/Theme.MyPainter"
+            android:windowSoftInputMode="adjustResize"
+            tools:replace="android:exported">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />

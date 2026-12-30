@@ -111,7 +111,7 @@ class AdvancedSettingsDialog : MainActivityDialogFragment() {
                     AppLanguage.SYSTEM
                 }
                 LanguageHelper.setThemeMode(requireContext(), selectedTheme)
-                LanguageHelper.applyLanguage(selectedLanguage)
+                LanguageHelper.setLanguage(requireContext(), selectedLanguage)
                 dismiss()
             }
             .setNegativeButton(R.string.cancel_button_text) { _, _ ->

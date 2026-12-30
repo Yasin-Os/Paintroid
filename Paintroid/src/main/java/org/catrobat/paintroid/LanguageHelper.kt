@@ -29,6 +29,7 @@ import java.util.Locale
 object LanguageHelper {
     private const val PREFS_NAME = "mypainter_ui_preferences"
     private const val KEY_THEME_MODE = "theme_mode"
+    private const val KEY_LANGUAGE_INITIALIZED = "language_initialized"
 
     enum class AppLanguage(val tag: String) {
         SYSTEM(""),
@@ -71,6 +72,17 @@ object LanguageHelper {
         return AppLanguage.fromTag(locales.toLanguageTags())
     }
 
+    fun isBengaliActive(context: Context): Boolean {
+        return when (getCurrentLanguage()) {
+            AppLanguage.BENGALI -> true
+            AppLanguage.ENGLISH -> false
+            AppLanguage.SYSTEM -> {
+                val locale = context.resources.configuration.locales[0]
+                locale?.language?.lowercase(Locale.US)?.startsWith("bn") == true
+            }
+        }
+    }
+
     fun applyLanguage(language: AppLanguage) {
         val localeList = if (language == AppLanguage.SYSTEM) {
             LocaleListCompat.getEmptyLocaleList()
@@ -79,6 +91,24 @@ object LanguageHelper {
         }
         if (AppCompatDelegate.getApplicationLocales() != localeList) {
             AppCompatDelegate.setApplicationLocales(localeList)
+        }
+    }
+
+    fun setLanguage(context: Context, language: AppLanguage) {
+        context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
+            .edit()
+            .putBoolean(KEY_LANGUAGE_INITIALIZED, true)
+            .apply()
+        applyLanguage(language)
+    }
+
+    fun ensureDefaultBengaliIfUnset(context: Context) {
+        val prefs = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
+        if (!prefs.getBoolean(KEY_LANGUAGE_INITIALIZED, false)) {
+            prefs.edit().putBoolean(KEY_LANGUAGE_INITIALIZED, true).apply()
+            if (AppCompatDelegate.getApplicationLocales().isEmpty) {
+                applyLanguage(AppLanguage.BENGALI)
+            }
         }
     }
 

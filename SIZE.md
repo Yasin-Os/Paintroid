@@ -15,6 +15,7 @@
 | **T04** (`compileSdk`/`targetSdk 36`, AndroidX/Material upgrade, edge-to-edge, Photo Picker, scoped storage) | 6,499,652 B (6.20 MB) | 1,895,363 B (1.81 MB) | `+315,879 B` (`+0.30 MB`) from AppCompat `1.7.0`, Activity-KTX `1.9.3`, Material `1.12.0`, Core-KTX `1.13.1`, Coroutines `1.7.3`, ExifInterface `1.3.7`; zero broad storage permissions on Android 10–16 |
 | **T05** (`:design` module, Emerald & Gold Light/Dark tokens, `en`/`bn` language & theme switch) | 7,122,772 B (6.79 MB) | 1,897,095 B (1.81 MB) | Created `:design` library module, DayNight tokens across `:design`/`:Paintroid`/`:colorpicker`, `locales_config.xml`, in-app `en`/`bn` & Light/Dark switch |
 | **Crash Fix** (Material 1.12.0 `BottomNavigationViewHolder` icon ID) | 6,488,363 B (6.19 MB) | 1,897,123 B (1.81 MB) | Fixed startup NPE by resolving `navigation_bar_item_icon_view` with safe fallbacks; verified release DEX/XML IDs and v2 APK signature |
+| **Home Screen** (Canva-like Emerald/Gold Home, Bengali-first UI, presets, 8 templates, My Designs, in-app Inspiration WebView) | 7,173,813 B (6.84 MB) | 1,966,826 B (1.88 MB) | `+69,703 B` (`+0.07 MB`) release delta; zero new dependencies; single-pass whole-program R8; `HomeActivity` launcher + `MainActivity` editor bridge |
 
 ## Unit Test Results
 
@@ -26,3 +27,4 @@
 | **T04** | `./gradlew testDebugUnitTest` | 17 | 255 | 0 | 0 | 0 |
 | **T05** | `./gradlew testDebugUnitTest` | 18 | 257 | 0 | 0 | 0 |
 | **Crash Fix** | `./gradlew testDebugUnitTest` | 19 | 260 | 0 | 0 | 0 |
+| **Home Screen** | `./gradlew testDebugUnitTest` | 20 | 264 | 0 | 0 | 0 |

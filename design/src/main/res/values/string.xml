@@ -18,6 +18,103 @@
 -->
 <resources>
     <string name="mypainter_design_title">My Painter Studio</string>
+    <string name="mypainter_home_brand">My Painter</string>
+    <string name="mypainter_home_tagline">Easy design &amp; paint studio</string>
+    <string name="mypainter_home_search_hint">Search templates or designs…</string>
+    <string name="mypainter_home_new_design">New design</string>
+    <string name="mypainter_home_open_photo">Open photo</string>
+    <string name="mypainter_home_sizes_section">Canvas sizes</string>
+    <string name="mypainter_home_templates_section">Templates</string>
+    <string name="mypainter_home_see_all">See all</string>
+    <string name="mypainter_home_recent_section">My designs</string>
+    <string name="mypainter_home_recent_empty_title">No designs yet</string>
+    <string name="mypainter_home_recent_empty_subtitle">Start with a preset size or tap a template above to create your first design.</string>
+    <string name="mypainter_home_recent_empty_cta">Start designing</string>
+    <string name="mypainter_home_inspiration_section">Inspiration</string>
+    <string name="mypainter_home_inspiration_subtitle">Browse design ideas inside My Painter</string>
+    <string name="mypainter_home_inspiration_search">Search ideas</string>
+    <string name="mypainter_home_lang_toggle_to_en">EN</string>
+    <string name="mypainter_home_lang_toggle_to_bn">বাংলা</string>
+    <string name="mypainter_home_settings_cd">Settings</string>
+    <string name="mypainter_home_more_cd">More options</string>
+    <string name="mypainter_home_no_matches">No matching templates or designs found.</string>
+
+    <!-- Canvas Presets -->
+    <string name="mypainter_preset_square">Square Post</string>
+    <string name="mypainter_preset_portrait">Portrait Post</string>
+    <string name="mypainter_preset_story">Story / Status</string>
+    <string name="mypainter_preset_fb_cover">Facebook Cover</string>
+    <string name="mypainter_preset_yt_thumb">YouTube Thumb</string>
+    <string name="mypainter_preset_a4">A4 Print</string>
+    <string name="mypainter_preset_custom">Custom Size</string>
+    <string name="mypainter_preset_custom_sub">Any W × H</string>
+
+    <!-- Custom size & New design dialogs -->
+    <string name="mypainter_custom_size_title">Custom canvas size</string>
+    <string name="mypainter_custom_size_width">Width (px)</string>
+    <string name="mypainter_custom_size_height">Height (px)</string>
+    <string name="mypainter_custom_size_title_hint">Design name (optional)</string>
+    <string name="mypainter_custom_size_create">Create</string>
+    <string name="mypainter_custom_size_invalid">Enter width and height between 64 and 4096 px.</string>
+    <string name="mypainter_new_design_sheet_title">Choose canvas size</string>
+
+    <!-- Template categories & names -->
+    <string name="mypainter_tpl_cat_all">All</string>
+    <string name="mypainter_tpl_cat_islamic">Islamic</string>
+    <string name="mypainter_tpl_cat_social">Social</string>
+    <string name="mypainter_tpl_cat_business">Business</string>
+    <string name="mypainter_tpl_eid">Eid Mubarak</string>
+    <string name="mypainter_tpl_ramadan">Ramadan Mubarak</string>
+    <string name="mypainter_tpl_jumuah">Jumu\'ah Mubarak</string>
+    <string name="mypainter_tpl_greeting">Warm Greeting</string>
+    <string name="mypainter_tpl_sale">Special Offer</string>
+    <string name="mypainter_tpl_youtube">YouTube Thumbnail</string>
+    <string name="mypainter_tpl_quote">Minimal Quote</string>
+    <string name="mypainter_tpl_event">Event Banner</string>
+    <string name="mypainter_tpl_use">Use template</string>
+    <string name="mypainter_tpl_all_title">All templates</string>
+
+    <!-- Recent project actions -->
+    <string name="mypainter_project_open">Open in editor</string>
+    <string name="mypainter_project_rename">Rename</string>
+    <string name="mypainter_project_duplicate">Duplicate</string>
+    <string name="mypainter_project_delete">Delete</string>
+    <string name="mypainter_project_rename_title">Rename design</string>
+    <string name="mypainter_project_delete_title">Delete design?</string>
+    <string name="mypainter_project_delete_message">This will permanently remove \"%1$s\" from My Designs.</string>
+    <string name="mypainter_project_duplicated">Design duplicated</string>
+    <string name="mypainter_project_deleted">Design deleted</string>
+    <string name="mypainter_project_default_name">Untitled Design</string>
+    <string name="mypainter_project_copy_suffix">Copy</string>
+    <string name="mypainter_action_cancel">Cancel</string>
+    <string name="mypainter_action_save">Save</string>
+    <string name="mypainter_action_ok">OK</string>
+
+    <!-- Inspiration & In-app WebView -->
+    <string name="mypainter_insp_pinterest_posters">Pinterest Posters</string>
+    <string name="mypainter_insp_pinterest_posters_sub">Trending poster ideas</string>
+    <string name="mypainter_insp_islamic_art">Islamic Art</string>
+    <string name="mypainter_insp_islamic_art_sub">Calligraphy &amp; geometric frames</string>
+    <string name="mypainter_insp_bangla_type">Bangla Typography</string>
+    <string name="mypainter_insp_bangla_type_sub">Bangla lettering &amp; layouts</string>
+    <string name="mypainter_insp_behance">Behance</string>
+    <string name="mypainter_insp_behance_sub">Graphic design showcase</string>
+    <string name="mypainter_insp_dribbble">Dribbble</string>
+    <string name="mypainter_insp_dribbble_sub">Illustration &amp; branding</string>
+    <string name="mypainter_insp_search_dialog_title">Search design inspiration</string>
+    <string name="mypainter_insp_search_dialog_hint">e.g. Eid poster, Bangla typography…</string>
+    <string name="mypainter_insp_search_go">Explore</string>
+    <string name="mypainter_webview_title">Inspiration</string>
+    <string name="mypainter_webview_back_cd">Back</string>
+    <string name="mypainter_webview_forward_cd">Forward</string>
+    <string name="mypainter_webview_reload_cd">Reload</string>
+    <string name="mypainter_webview_close_cd">Close</string>
+    <string name="mypainter_webview_error_title">Could not load page</string>
+    <string name="mypainter_webview_error_subtitle">Check your internet connection and try again. Core editing tools work offline.</string>
+    <string name="mypainter_webview_retry">Try again</string>
+    <string name="mypainter_webview_blocked_scheme">Only web pages (http/https) can be opened here.</string>
+
+    <!-- Settings / About / Licences -->
     <string name="mypainter_theme_label">Theme</string>
     <string name="mypainter_theme_system">System default</string>
     <string name="mypainter_theme_light">Light</string>
@@ -26,4 +123,9 @@
     <string name="mypainter_language_system">System default</string>
     <string name="mypainter_language_english">English</string>
     <string name="mypainter_language_bengali">বাংলা</string>
+    <string name="mypainter_settings_title">Settings</string>
+    <string name="mypainter_settings_about">About My Painter</string>
+    <string name="mypainter_settings_licences">Licences (GNU AGPL v3)</string>
+    <string name="mypainter_settings_open_editor">Open blank paint canvas</string>
+    <string name="mypainter_about_summary">My Painter %1$s\nBy Yasin Adnan\n\nOffline-first design &amp; paint studio with Bengali-first tools and an in-app Inspiration viewer.</string>
 </resources>

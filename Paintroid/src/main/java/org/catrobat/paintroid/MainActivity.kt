@@ -23,6 +23,8 @@ import android.content.ContentResolver
 import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
+import android.graphics.Bitmap
+import android.graphics.BitmapFactory
 import android.graphics.Color
 import android.graphics.Paint
 import android.graphics.PointF
@@ -57,6 +59,7 @@ import androidx.core.widget.ContentLoadingProgressBar
 import androidx.drawerlayout.widget.DrawerLayout
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
+import com.yasin.mypainter.editor.EditorLaunchContract
 import com.yasin.mypainter.util.CountingIdlingResource
 import com.google.android.material.bottomnavigation.BottomNavigationView
 import com.google.android.material.navigation.NavigationView
@@ -178,6 +181,9 @@ open class MainActivity : AppCompatActivity(), MainView, CommandListener {
     private var isTemporaryFileSavingTest = false
     private var pendingPickerRequestCode: Int = REQUEST_CODE_IMPORT_PNG
     private var pendingOpenDocumentRequestCode: Int = REQUEST_CODE_LOAD_PICTURE
+    private var isOpenedFromHome = false
+    private var homeProjectId: String? = null
+    private var homeProjectTitle: String? = null
 
     private val photoPickerLauncher = registerForActivityResult(
         ActivityResultContracts.PickVisualMedia()
@@ -393,6 +399,9 @@ open class MainActivity : AppCompatActivity(), MainView, CommandListener {
         LanguageHelper.applySavedTheme(this)
         setTheme(R.style.PocketPaintTheme)
         super.onCreate(savedInstanceState)
+        isOpenedFromHome = intent.getBooleanExtra(EditorLaunchContract.EXTRA_OPENED_FROM_HOME, false)
+        homeProjectId = intent.getStringExtra(EditorLaunchContract.EXTRA_PROJECT_ID)
+        homeProjectTitle = intent.getStringExtra(EditorLaunchContract.EXTRA_PROJECT_TITLE)
         getAppFragment()
         PaintroidApplication.cacheDir = cacheDir
         setContentView(R.layout.activity_pocketpaint_main)
@@ -416,6 +425,29 @@ open class MainActivity : AppCompatActivity(), MainView, CommandListener {
                 model.cameraImageUri = null
                 workspace.resetPerspective()
                 presenterMain.initializeFromCleanState(null, null)
+            }
+            isOpenedFromHome && savedInstanceState == null -> {
+                val projectFilePath = receivedIntent.getStringExtra(EditorLaunchContract.EXTRA_PROJECT_FILE)
+                if (!projectFilePath.isNullOrBlank()) {
+                    val file = File(projectFilePath)
+                    if (file.exists()) {
+                        val decoded = BitmapFactory.decodeFile(file.absolutePath)
+                        if (decoded != null) {
+                            val mutable = if (decoded.isMutable && decoded.config == Bitmap.Config.ARGB_8888) {
+                                decoded
+                            } else {
+                                decoded.copy(Bitmap.Config.ARGB_8888, true).also { decoded.recycle() }
+                            }
+                            commandManager.setInitialStateCommand(commandFactory.createInitCommand(mutable))
+                            commandManager.reset()
+                        }
+                    }
+                }
+                model.savedPictureUri = null
+                model.cameraImageUri = null
+                presenterMain.initializeFromCleanState(null, null)
+                workspace.perspective.setBitmapDimensions(layerModel.width, layerModel.height)
+                workspace.resetPerspective()
             }
             savedInstanceState == null -> {
                 val intent = intent
@@ -466,10 +498,16 @@ open class MainActivity : AppCompatActivity(), MainView, CommandListener {
         presenterMain.finishInitialize()
     }
 
+    override fun onPause() {
+        super.onPause()
+        persistHomeProjectSnapshot(async = true)
+    }
+
     override fun onWindowFocusChanged(hasFocus: Boolean) {
         super.onWindowFocusChanged(hasFocus)
         if (!hasFocus) {
             presenterMain.saveNewTemporaryImage()
+            persistHomeProjectSnapshot(async = true)
             minuteTemporaryCopiesCounter = 0
             userInteraction = false
         }
@@ -502,7 +540,14 @@ open class MainActivity : AppCompatActivity(), MainView, CommandListener {
                     UserPreferences(getPreferences(MODE_PRIVATE))
                 )
             R.id.pocketpaint_advanced_settings -> presenterMain.showAdvancedSettingsClicked()
-            android.R.id.home -> presenterMain.backToPocketCodeClicked()
+            android.R.id.home -> {
+                if (isOpenedFromHome) {
+                    persistHomeProjectSnapshot(async = false)
+                    finish()
+                } else {
+                    presenterMain.backToPocketCodeClicked()
+                }
+            }
             else -> return false
         }
         return true
@@ -528,11 +573,22 @@ open class MainActivity : AppCompatActivity(), MainView, CommandListener {
         val currentCommandManager = appFragment.commandManager
         if (currentCommandManager == null) {
             val metrics = resources.displayMetrics
+            val requestedW = intent.getIntExtra(EditorLaunchContract.EXTRA_CANVAS_WIDTH, 0)
+            val requestedH = intent.getIntExtra(EditorLaunchContract.EXTRA_CANVAS_HEIGHT, 0)
+            val initWidth = if (requestedW in EditorLaunchContract.MIN_CANVAS_PX..EditorLaunchContract.MAX_CANVAS_PX) {
+                requestedW
+            } else {
+                metrics.widthPixels
+            }
+            val initHeight = if (requestedH in EditorLaunchContract.MIN_CANVAS_PX..EditorLaunchContract.MAX_CANVAS_PX) {
+                requestedH
+            } else {
+                metrics.heightPixels
+            }
             val synchronousCommandManager: CommandManager =
                 DefaultCommandManager(CommonFactory(), layerModel)
             commandManager = AsyncCommandManager(synchronousCommandManager, layerModel)
-            val initCommand =
-                commandFactory.createInitCommand(metrics.widthPixels, metrics.heightPixels)
+            val initCommand = commandFactory.createInitCommand(initWidth, initHeight)
             commandManager.setInitialStateCommand(initCommand)
             commandManager.reset()
             appFragment.commandManager = commandManager
@@ -766,9 +822,36 @@ open class MainActivity : AppCompatActivity(), MainView, CommandListener {
         setSupportActionBar(toolbar)
         supportActionBar?.apply {
             setDisplayShowTitleEnabled(!isOpenedFromCatroid)
-            setDisplayHomeAsUpEnabled(isOpenedFromCatroid)
+            setDisplayHomeAsUpEnabled(isOpenedFromCatroid || isOpenedFromHome)
             setHomeButtonEnabled(true)
             setDisplayShowHomeEnabled(false)
+            if (isOpenedFromHome && !homeProjectTitle.isNullOrBlank()) {
+                title = homeProjectTitle
+            }
+        }
+    }
+
+    private fun persistHomeProjectSnapshot(async: Boolean) {
+        val projectId = homeProjectId ?: return
+        if (!this::workspace.isInitialized) return
+        val mergedBitmap = runCatching { workspace.bitmapOfAllLayers }.getOrNull() ?: return
+        val safeCopy = runCatching { mergedBitmap.copy(Bitmap.Config.ARGB_8888, false) }.getOrNull() ?: return
+        val projectTitle = homeProjectTitle ?: getString(R.string.pocketpaint_app_name)
+        val appContext = applicationContext
+        if (async) {
+            CoroutineScope(Dispatchers.IO).launch {
+                try {
+                    EditorLaunchContract.persistProjectSnapshot(appContext, projectId, projectTitle, safeCopy)
+                } finally {
+                    safeCopy.recycle()
+                }
+            }
+        } else {
+            try {
+                EditorLaunchContract.persistProjectSnapshot(appContext, projectId, projectTitle, safeCopy)
+            } finally {
+                safeCopy.recycle()
+            }
         }
     }
 
@@ -783,7 +866,11 @@ open class MainActivity : AppCompatActivity(), MainView, CommandListener {
 
     override fun onDestroy() {
         commandManager.removeCommandListener(this)
-        presenterMain.saveNewTemporaryImage()
+        if (isOpenedFromHome) {
+            persistHomeProjectSnapshot(async = false)
+        } else {
+            presenterMain.saveNewTemporaryImage()
+        }
         if (finishing) {
             commandManager.shutdown()
             appFragment.currentTool = null
