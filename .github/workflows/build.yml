@@ -25,11 +25,11 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: my-painter-debug-apk
-          path: app/build/outputs/apk/debug/*.apk
+          path: app/build/outputs/apk/release/*.apk
       - name: Publish APK to release
         if: github.event_name == 'push'
         uses: softprops/action-gh-release@v2
         with:
           tag_name: my-painter-debug
-          name: My Painter (debug test build)
-          files: app/build/outputs/apk/debug/*.apk
+          name: My Painter (test build)
+          files: app/build/outputs/apk/release/*.apk
