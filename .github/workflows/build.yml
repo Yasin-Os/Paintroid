@@ -32,4 +32,6 @@ jobs:
         with:
           tag_name: my-painter-debug
           name: My Painter (test build)
-          files: app/build/outputs/apk/release/*.apk
+          files: |
+            app/build/outputs/apk/release/*.apk
+            app/build/outputs/apk/debug/*.apk
